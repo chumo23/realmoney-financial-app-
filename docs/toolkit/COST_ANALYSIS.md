@@ -14,13 +14,12 @@
 | Crossref, arXiv | RM0 | Rate limits |
 | Context7 | RM0 | 1,000 calls a month, then 20 a day |
 | GitHub read-only server | RM0 | Normal API limits |
-| Disk space | RM0 | About 230 MB of Python downloads, plus npm packages and a test browser. Allow 3 GB (estimate) |
+| Disk space | RM0 | Measured on the PC: 687 MB for Python, 398 MB for web packages, 743 MB for the test browser, plus download caches |
 
 ## Costs to watch
 | Item | Why it matters |
 |---|---|
 | Claude plan usage | Security Guidance, Superpowers and review tools use your allowance. If you hit limits, first set `ENABLE_STOP_REVIEW=0`, which keeps commit checks |
-| **Bursa Malaysia price data** | The one real cost if you want genuine KLSE replay. No quote obtained. The 2019 guidelines mention discretionary waivers for students and academics |
 | OpenAlex past the free allowance | Prepaid, and only if you choose to add funds |
 | Code signing for a Windows installer | Only if you share the app publicly. Not priced |
 

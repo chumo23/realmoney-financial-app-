@@ -39,7 +39,7 @@ description: Estimate model parameters from real data. Use when a model marked A
 
 ### Build order
 1. **First, before any model code:** research-paper-verification, equation-extraction, financial-ledger-engineering, real-to-virtual-synchronisation, financial-data-security, stock-flow-consistency.
-2. **With the stock and portfolio models:** literature review, model selection, calibration, validation, Monte Carlo, backtesting, portfolio, risk.
+2. **With the stock and portfolio models:** literature review, model selection, calibration, validation, Monte Carlo, backtesting, portfolio, risk, agent-based modelling.
 3. **With each feature:** the rest.
 
 Each skill is tested on two or three sample requests, including one where it should not activate.
@@ -102,8 +102,8 @@ Each skill is tested on two or three sample requests, including one where it sho
 
 | Part | Design |
 |---|---|
-| Purpose | Estimate parameters from real data |
-| Activates when | A model is APPROVED and data exist |
+| Purpose | Set parameters from public data, or label them as hypothetical |
+| Activates when | A model is APPROVED and needs parameter values |
 | Workflow | Fix the sample and test split first → estimate → standard errors → diagnostics → sensitivity → record |
 | Required tools | statsmodels, arch, SciPy, SALib |
 | Inputs | Approved model, dataset with checksum |
@@ -115,11 +115,11 @@ Each skill is tested on two or three sample requests, including one where it sho
 
 | Part | Design |
 |---|---|
-| Purpose | Test a model against criteria set beforehand |
-| Activates when | A calibrated model is to be released |
-| Workflow | Write pass criteria → run out of sample → compare with benchmark → publish passes and failures |
+| Purpose | Test whether the virtual economy behaves in economically meaningful ways |
+| Activates when | A model or a change to it is to be released |
+| Workflow | Write pass criteria → run many seeds and extreme cases → compare emergent behaviour with published findings → publish passes and failures |
 | Required tools | SciPy, statsmodels, pytest |
-| Inputs | Calibrated model, held-out data |
+| Inputs | Model, seeds, published findings; public data where useful |
 | Outputs | VALIDATION_REPORT.md entry |
 | Validation | Criteria are dated before the results |
 | Restrictions | No criterion changes after seeing results without a dated note |
@@ -141,14 +141,14 @@ Each skill is tested on two or three sample requests, including one where it sho
 
 | Part | Design |
 |---|---|
-| Purpose | Replay a strategy on past data honestly |
-| Activates when | A strategy or rule is tested on history |
-| Workflow | Check licence and known-from dates → apply dated costs → walk forward → compare with equal weight and buy-and-hold |
+| Purpose | Test a strategy honestly on virtual market history |
+| Activates when | A strategy or rule is tested on past virtual prices, or on optional public data |
+| Workflow | Generate or load the history → apply the fees in force → walk forward → repeat over many seeds → compare with equal weight and buy-and-hold |
 | Required tools | pandas, DuckDB |
-| Inputs | Licensed data, rules, fee schedule |
+| Inputs | Virtual price history with seeds, rules, fee schedule |
 | Outputs | Report with costs, drawdown and number of trials |
 | Validation | A strategy that peeks at the future must be caught by a test |
-| Restrictions | No unlicensed prices. State survivorship and look-ahead limits |
+| Restrictions | Never needs real prices. A result in the virtual market says nothing about real returns |
 
 #### macroeconomic-analysis
 
@@ -184,7 +184,7 @@ Each skill is tested on two or three sample requests, including one where it sho
 | Activates when | An asset or idea is studied |
 | Workflow | Business → accounts → valuation range → risks → what would change the view |
 | Required tools | pandas, edgartools (if added) |
-| Inputs | Licensed or user-supplied data |
+| Inputs | Virtual company accounts, or public documents the user supplies |
 | Outputs | Research note with ranges and unknowns |
 | Validation | Every figure has a source and date |
 | Restrictions | Education only. No personal recommendation and no orders |
@@ -210,7 +210,7 @@ Each skill is tested on two or three sample requests, including one where it sho
 | Activates when | Allocation lessons or comparisons (PRT-04) |
 | Workflow | Equal weight first → shrunk covariance → solve in CVXPY → out-of-sample comparison |
 | Required tools | CVXPY, scikit-learn |
-| Inputs | Return data, constraints |
+| Inputs | Virtual return data, constraints |
 | Outputs | Weights, constraints and comparison with equal weight |
 | Validation | Weights sum to 1; matches a hand-solved small case |
 | Restrictions | Never present optimised weights as better without evidence |
@@ -232,14 +232,14 @@ Each skill is tested on two or three sample requests, including one where it sho
 
 | Part | Design |
 |---|---|
-| Purpose | Build agent models when simpler ones fail |
-| Activates when | An agent model is APPROVED |
-| Workflow | Write the agent rules with sources → small model → emergent behaviour tests → sensitivity |
-| Required tools | Mesa (added on approval), SALib |
+| Purpose | Build the virtual economy from interacting agents |
+| Activates when | Work on companies, consumers, investors, banks or markets as agents, once the model is APPROVED |
+| Workflow | Look for an established model and open-source code first → write the agent rules with sources → small model → balance checks → emergent behaviour tests → sensitivity |
+| Required tools | NumPy, SALib, Mesa (needs approval) |
 | Inputs | Rules with evidence labels |
 | Outputs | Model description and test results |
 | Validation | Same seed gives the same run; accounts balance |
-| Restrictions | Not the default. A stock-flow core comes first |
+| Restrictions | Every flow goes through the stock-flow accounts. Prices come from agents trading, never from a copied real price series |
 
 #### stock-flow-consistency
 

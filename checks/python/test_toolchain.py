@@ -2,6 +2,7 @@
 
 import importlib
 import sys
+from typing import Any
 
 import numpy as np
 import pytest
@@ -55,8 +56,8 @@ def test_gjr_garch_recovers_known_parameters():
     rng = np.random.default_rng(20261224)
     model = ConstantMean(volatility=GARCH(1, 1, 1), distribution=StudentsT(seed=rng))
     returns = model.simulate(true, 20_000)["data"]
-    fit = arch_model(returns, p=1, o=1, q=1, dist="t", mean="Constant").fit(disp="off")
-    z = (fit.params.to_numpy() - true) / fit.std_err.to_numpy()
+    fit = arch_model(returns, p=1, o=1, q=1, dist="t", mean="constant").fit(disp="off")
+    z = (np.asarray(fit.params) - true) / np.asarray(fit.std_err)
     assert np.all(np.abs(z) < 4), z
     assert abs(fit.params["beta[1]"] - 0.85) < 0.03
 
@@ -68,14 +69,16 @@ def test_cvxpy_matches_two_asset_formula():
     cov = np.array([[s1**2, rho * s1 * s2], [rho * s1 * s2, s2**2]])
     exact = (s2**2 - cov[0, 1]) / (s1**2 + s2**2 - 2 * cov[0, 1])
     w = cp.Variable(2)
-    problem = cp.Problem(cp.Minimize(cp.quad_form(w, cov)), [cp.sum(w) == 1, w >= 0])
+    constraints: Any = [cp.sum(w) == 1, w >= 0]
+    problem = cp.Problem(cp.Minimize(cp.quad_form(w, cov)), constraints)
     problem.solve()
     assert problem.status == "optimal"
+    assert w.value is not None
     assert w.value[0] == pytest.approx(exact, abs=1e-5)
 
 
 def test_encrypted_database(tmp_path):
-    from sqlcipher3 import dbapi2 as sql
+    sql: Any = importlib.import_module("sqlcipher3.dbapi2")
 
     path = tmp_path / "ledger.db"
     con = sql.connect(str(path))
@@ -104,7 +107,7 @@ def test_data_gov_my():
     import httpx
 
     r = httpx.get(
-        "https://api.data.gov.my/data-catalogue", params={"id": "epf_dividend", "limit": 3}, timeout=30
+        "https://api.data.gov.my/data-catalogue/", params={"id": "epf_dividend", "limit": 3}, timeout=30
     )
     r.raise_for_status()
     rows = r.json()

@@ -30,7 +30,7 @@ Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, 
 CVXPY, scikit-learn. If one is not in the approved install list, ask the owner before adding it.
 
 ## Inputs
-Return data, constraints. If an input is missing, stop and name it.
+Virtual return data, constraints. If an input is missing, stop and name it.
 
 ## Outputs
 Weights, constraints and comparison with equal weight.

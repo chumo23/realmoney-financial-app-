@@ -1,15 +1,15 @@
 ---
 name: parameter-calibration
-description: Estimate parameters from real data. Use when a model is APPROVED and data exist.
+description: Set parameters from public data, or label them as hypothetical. Use when a model is APPROVED and needs parameter values.
 ---
 
 # Parameter calibration
 
 ## Purpose
-Estimate parameters from real data.
+Set parameters from public data, or label them as hypothetical.
 
 ## When to use
-A model is APPROVED and data exist.
+A model is APPROVED and needs parameter values.
 
 **Not when:** The model is not yet APPROVED in MODEL_REGISTRY.md. Stop and say so.
 
@@ -25,6 +25,7 @@ Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, 
 6. Record.
 
 ## Guidance
+- With no suitable public data, use a documented hypothetical value and mark the mechanism as uncalibrated. Do not buy data.
 - `arch` works best with returns in percent. Record the scaling beside every parameter.
 - GJR-GARCH is stationary when alpha + gamma/2 + beta is below 1, for symmetric shocks. Check it.
 - First recover known parameters from simulated data. If that fails, do not fit real data.

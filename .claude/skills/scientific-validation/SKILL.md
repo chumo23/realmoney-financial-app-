@@ -1,15 +1,15 @@
 ---
 name: scientific-validation
-description: Test a model against criteria set beforehand. Use when a calibrated model is to be released.
+description: Test whether the virtual economy behaves in economically meaningful ways. Use when a model or a change to it is to be released.
 ---
 
 # Scientific validation
 
 ## Purpose
-Test a model against criteria set beforehand.
+Test whether the virtual economy behaves in economically meaningful ways.
 
 ## When to use
-A calibrated model is to be released.
+A model or a change to it is to be released.
 
 **Not when:** Criteria have not been written yet. Write and date them first.
 
@@ -18,11 +18,14 @@ Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, 
 
 ## Workflow
 1. Write pass criteria.
-2. Run out of sample.
-3. Compare with benchmark.
+2. Run many seeds and extreme cases.
+3. Compare emergent behaviour with published findings.
 4. Publish passes and failures.
 
 ## Guidance
+- Do not require a match with any real security. Matching a real price is not a pass criterion.
+- Cover: accounting, supply and demand, price formation, competition, profitability, feedback loops, liquidity, credit, volatility, cycles, bankruptcy, contagion, long-run stability and extreme conditions.
+- Say "empirically validated" only when the evidence is there. Otherwise say what was tested.
 - Test the features the model claims: tails, clustering, autocorrelation, VaR breaches.
 - Allow for multiple testing when many checks are run.
 
@@ -30,7 +33,7 @@ Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, 
 SciPy, statsmodels, pytest. If one is not in the approved install list, ask the owner before adding it.
 
 ## Inputs
-Calibrated model, held-out data. If an input is missing, stop and name it.
+Model, seeds, published findings; public data where useful. If an input is missing, stop and name it.
 
 ## Outputs
 VALIDATION_REPORT.md entry.

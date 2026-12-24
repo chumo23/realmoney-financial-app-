@@ -1,6 +1,6 @@
 # Simulation architecture
 
-**Proposal v0.1, 24 December 2026.**
+**v0.2, approved 24 December 2026.** Only the market, portfolio and ledger parts have a prototype.
 
 ## Recommendation
 Use a **stock-flow consistent core with groups of households and firms**, and attach the market model to it. Do not begin with a full agent-based economy.

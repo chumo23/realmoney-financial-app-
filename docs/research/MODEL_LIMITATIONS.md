@@ -17,10 +17,15 @@
 | PRT-04 | Optimised weights are unreliable | Compared with an equal split every time |
 | PRT-05 | Small input changes move the value a lot | Shown as a range |
 
+## Found by the prototype
+- **Long-term ranges assume a stable average return.** Version 0.2.0 corrected ranges that were too narrow. In simulated worlds they now hold 88% to 94% of outcomes instead of 90%. If the true average drifts over decades, they will be too narrow again. The game should say "about 90%".
+- **Volatility memory fades.** The size of daily moves was barely related after 100 days (0.01). Real markets usually show longer memory, so test V3 may fail.
+- **The market model breaks down in extreme starts.** At ten times normal daily volatility it produced returns below −100%, and the safety limit stopped the run.
+
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.
-- 47 of 61 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
-- 34 were read in text or substantial extract, through an automated page reader. 18 were read as an abstract, record page or reliable description. 9 were only located or are still to be looked up.
+- 49 of 64 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
+- 35 were read in text or substantial extract, through an automated page reader. 19 were read as an abstract, record page or reliable description. 10 were only located or are still to be looked up.
 - Several Malaysian papers could not be opened.
 
 ## Mechanisms marked UNVALIDATED

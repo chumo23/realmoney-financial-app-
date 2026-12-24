@@ -31,7 +31,7 @@ Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, 
 pandas, edgartools (if added). If one is not in the approved install list, ask the owner before adding it.
 
 ## Inputs
-Licensed or user-supplied data. If an input is missing, stop and name it.
+Virtual company accounts, or public documents the user supplies. If an input is missing, stop and name it.
 
 ## Outputs
 Research note with ranges and unknowns.

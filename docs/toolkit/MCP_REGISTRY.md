@@ -29,7 +29,7 @@ A model must be rebuilt later from the same inputs. Project code can store the s
 5. Leave out Bursa prices and Securities Commission tables. Both need permission.
 6. Wrap the module as a read-only MCP server if it proves useful.
 
-**Still to confirm:** BNM's API did not answer from the research environment, so it needs one test call from your PC.
+Both official APIs answered test calls on 24 December 2026.
 
 ## All candidates
 

@@ -2,7 +2,7 @@
 
 **Version 0.2, 24 December 2026.** Stocks and portfolios are reviewed in depth. Other areas are surveyed enough to design the architecture and need their own review before any of their models is built. Bracketed codes refer to `references.csv`, which records how closely each source was read. Text was read through an automated page extractor, so equations need a check against the PDF before implementation.
 
-This is a targeted review, not a systematic one. Papers were found by web search, so relevant work may be missing. 47 of 61 references were matched to Crossref or OpenAlex, and OpenAlex flags none of the 42 it could check as retracted. One, [CAIANI16], has a corrigendum that must be read before use.
+This is a targeted review, not a systematic one. Papers were found by web search, so relevant work may be missing. 49 of 64 references were matched to Crossref or OpenAlex, and OpenAlex flags none of the 42 it could check as retracted. One, [CAIANI16], has a corrigendum that must be read before use.
 
 ## 1. Stock prices and returns
 
@@ -46,7 +46,7 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 
 **Risk measures.** VaR gives a threshold and says nothing about losses beyond it. CVaR averages those losses, and Rockafellar and Uryasev [ROCKUR00] show it can be calculated and optimised as a linear programme.
 
-**Long-term projection.** Simulating from resampled blocks of history [POLROM94] keeps the observed shape of returns and short-term dependence. It cannot produce anything worse than the building blocks in the sample.
+**Long-term projection.** Simulating from resampled blocks of history [POLROM94] keeps the observed shape of returns and short-term dependence. It cannot produce anything worse than the building blocks in the sample. It also treats the historical average as certain. Pástor and Stambaugh [PASSTA12] find that uncertainty about expected returns makes shares substantially more volatile for long-term investors, so our ranges now include it.
 
 **Investor behaviour.** US households that traded most earned about 11% a year against about 18% for the market from 1991 to 1996 [BARODE00]. Transaction costs must be visible in the game.
 
@@ -70,4 +70,4 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 - **Business.** Demand estimation [BLP95] and distress prediction [ALTMAN17] were located but not read.
 
 ## 7. Gaps to close
-1. Read the original of [MARKO52] and find a primary source for the Sharpe ratio. 2. Read other sources at level `A`, `B` or `U` before relying on them. 3. Malaysian equity premium, small-cap costs and factor returns. 4. Malaysian house price dynamics, vacancy and rent. 5. Full reviews for business, housing and human capital. 6. Liquidity, price discovery and sentiment, which have only been touched on.
+1. Read the original of [MARKO52]. 2. Read other sources at level `A`, `B` or `U` before relying on them. 3. Malaysian equity premium, small-cap costs and factor returns. 4. Malaysian house price dynamics, vacancy and rent. 5. Full reviews for business, housing and human capital. 6. Liquidity, price discovery and sentiment, which have only been touched on.

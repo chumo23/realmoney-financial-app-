@@ -86,7 +86,7 @@
 | Polars | Open source | **Optional** | Fast, but a second table library adds conversion bugs. DuckDB covers large files |
 | linearmodels | Open source | **Optional** | No proposed model needs panel data yet |
 | Riskfolio-Lib | Open source | **Optional** | Useful as an independent check, not as the engine. A new major version came out two days ago |
-| Mesa | Open source | **Optional** | The model thread recommends a stock-flow core first and agents later |
+| Mesa | Open source | **Optional** | Now the leading candidate for the agent-based economy, as an option beside plain NumPy. The model thread compares them, and the owner approves before it is installed |
 | SimPy | Open source | **Optional** | Add when the business models are approved |
 | PyMC | Open source | **Optional** | Heavy, and slow without a C compiler. Add when a model needs priors |
 | QuantLib | Open source | **Optional** | Large and complex. No proposed model needs it |
@@ -162,7 +162,7 @@
 | SEC EDGAR | Public data | **Optional** | US companies only. Add with `edgartools` (MIT, 6.7.0) when that lesson is built |
 | GDELT | Public data | **Optional** | Noisy. News must not drive simulated prices without evidence |
 | Semantic Scholar API | Public data | **Optional** | The licence blocks later commercial use |
-| Bursa Malaysia market data | Paid licence | **Rejected** | The 2019 guidelines require a licence for distribution and for any use beyond display, end-of-day data included. No scraping. Ask Bursa about an academic waiver |
+| Bursa Malaysia market data | Paid licence | **Rejected** | The 2019 guidelines require a licence for distribution and for any use beyond display, end-of-day data included. No scraping. The simulation does not need it, and the owner decided on 24 Dec 2026 not to buy data or contact Bursa at this stage |
 | FRED API | Public data | **Rejected** | **Its terms bar storing or caching data, and bar any use in developing or training machine learning**, without written consent. A reproducible model has to store its inputs |
 | Yahoo Finance through yfinance | Unofficial access | **Rejected** | Its README says the Yahoo API is meant for personal use only. Prices with no licence cannot be the base of the app |
 
@@ -924,7 +924,7 @@
 | CapitalWorld use cases | Give Claude checked Malaysian statistics with source and date |
 | Alternatives | Call the data module from scripts |
 | Recommendation | Feasible at no cost. Build the module first and add the MCP layer only if it helps |
-| Verification status | data.gov.my returned live data on 24 Dec 2026. BNM not yet reached |
+| Verification status | Both data.gov.my and BNM returned live data on 24 Dec 2026 |
 
 #### Other MCP servers already on your PC: Rejected
 
@@ -1767,7 +1767,7 @@
 | Overlap with existing tools | None |
 | CapitalWorld use cases | Agent-based comparison model and “how bubbles form” lesson |
 | Alternatives | Plain NumPy |
-| Recommendation | The model thread recommends a stock-flow core first and agents later |
+| Recommendation | Now the leading candidate for the agent-based economy, as an option beside plain NumPy. The model thread compares them, and the owner approves before it is installed |
 | Verification status | PyPI metadata read; Windows + Python 3.13 resolution tested |
 
 #### SimPy: Optional
@@ -3008,7 +3008,7 @@
 | CapitalWorld use cases | Prices, output, jobs, incomes, exchange rates, EPF dividends |
 | Alternatives | CSV and Parquet downloads |
 | Recommendation | Best Malaysian source: free, licensed and machine-readable |
-| Verification status | **Live API call succeeded** (EPF dividends, 24 Dec 2026). Terms and limits read |
+| Verification status | **Live API call succeeded** (EPF dividends, 24 Dec 2026). Use `/data-catalogue/` with the final slash, because the address without it redirects. Terms and limits read |
 
 #### Bank Negara Malaysia OpenAPI: Essential
 
@@ -3036,7 +3036,7 @@
 | CapitalWorld use cases | Policy rate, base rates, exchange rates, interbank rates |
 | Alternatives | data.gov.my copies |
 | Recommendation | Primary source for monetary data. Needs the header `Accept: application/vnd.BNM.API.v1+json` |
-| Verification status | Terms and dataset list read. Header taken from an open-source client. **Live call not yet confirmed** |
+| Verification status | Terms and dataset list read. **Live policy-rate call succeeded** from the PC on 24 Dec 2026 |
 
 #### NAPIC / JPPH: Recommended
 
@@ -3136,7 +3136,7 @@
 | Installation requirements | No install. HTTPS request or file download |
 | API key requirements | Licence |
 | Free-tier limitations | No free feed found |
-| Hidden or recurring costs | Quote needed. The 2019 guidelines mention discretionary waivers for students and academics |
+| Hidden or recurring costs | Not being bought |
 | Local or cloud execution | Cloud source, cached locally |
 | CPU and RAM requirements | None |
 | Security risks | Treat every response as untrusted input. Validate the schema before storing |
@@ -3145,9 +3145,9 @@
 | Compatibility with Windows | Yes |
 | Compatibility with Claude Code | Yes, through project code |
 | Overlap with existing tools | None |
-| CapitalWorld use cases | Would power real KLSE replay |
+| CapitalWorld use cases | None. The virtual economy makes its own prices |
 | Alternatives | Your own broker statements; simulated prices |
-| Recommendation | The 2019 guidelines require a licence for distribution and for any use beyond display, end-of-day data included. No scraping. Ask Bursa about an academic waiver |
+| Recommendation | The 2019 guidelines require a licence for distribution and for any use beyond display, end-of-day data included. No scraping. The simulation does not need it, and the owner decided on 24 Dec 2026 not to buy data or contact Bursa at this stage |
 | Verification status | Official 2019 guidelines read. A newer version may exist |
 
 #### Your own CSV imports: Essential

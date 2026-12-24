@@ -1,33 +1,36 @@
 ---
 name: agent-based-economic-modelling
-description: Build agent models when simpler ones fail. Use when an agent model is APPROVED.
+description: Build the virtual economy from interacting agents. Use when work on companies, consumers, investors, banks or markets as agents, once the model is APPROVED.
 ---
 
 # Agent based economic modelling
 
 ## Purpose
-Build agent models when simpler ones fail.
+Build the virtual economy from interacting agents.
 
 ## When to use
-An agent model is APPROVED.
+Work on companies, consumers, investors, banks or markets as agents, once the model is APPROVED.
 
-**Not when:** A stock-flow model with groups answers the question.
+**Not when:** The task is a single formula or a ledger entry.
 
 ## Before starting
 Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, find its ID in `docs/research/MODEL_REGISTRY.md`. For a new dependency or data source, check `docs/toolkit/`.
 
 ## Workflow
-1. Write the agent rules with sources.
-2. Small model.
-3. Emergent behaviour tests.
-4. Sensitivity.
+1. Look for an established model and open-source code first.
+2. Write the agent rules with sources.
+3. Small model.
+4. Balance checks.
+5. Emergent behaviour tests.
+6. Sensitivity.
 
 ## Guidance
+- The world is an independent artificial economy, not a copy of Bursa Malaysia or a forecast.
 - Mesa is not in the approved install list. Ask before adding it.
 - Keep decision rules few, and source each one.
 
 ## Required tools
-Mesa (added on approval), SALib. If one is not in the approved install list, ask the owner before adding it.
+NumPy, SALib, Mesa (needs approval). If one is not in the approved install list, ask the owner before adding it.
 
 ## Inputs
 Rules with evidence labels. If an input is missing, stop and name it.
@@ -40,7 +43,7 @@ Model description and test results.
 - Report failures and unknowns beside the successes.
 
 ## Restrictions
-- Not the default. A stock-flow core comes first.
+- Every flow goes through the stock-flow accounts. Prices come from agents trading, never from a copied real price series.
 - Use synthetic financial data only. Never open real records.
 - Compute with the approved libraries. Never supply a number from the language model.
 - Label equations and parameters with the evidence labels in the research policy.

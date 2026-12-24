@@ -1,26 +1,27 @@
 ---
 name: historical-backtesting
-description: Replay a strategy on past data honestly. Use when a strategy or rule is tested on history.
+description: Test a strategy honestly on virtual market history. Use when a strategy or rule is tested on past virtual prices, or on optional public data.
 ---
 
 # Historical backtesting
 
 ## Purpose
-Replay a strategy on past data honestly.
+Test a strategy honestly on virtual market history.
 
 ## When to use
-A strategy or rule is tested on history.
+A strategy or rule is tested on past virtual prices, or on optional public data.
 
-**Not when:** No licensed or user-owned price data are available. Say so, and offer a synthetic scenario.
+**Not when:** The aim is to predict or copy a real share price. That is outside this project.
 
 ## Before starting
 Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, find its ID in `docs/research/MODEL_REGISTRY.md`. For a new dependency or data source, check `docs/toolkit/`.
 
 ## Workflow
-1. Check licence and known-from dates.
-2. Apply dated costs.
+1. Generate or load the history.
+2. Apply the fees in force.
 3. Walk forward.
-4. Compare with equal weight and buy-and-hold.
+4. Repeat over many seeds.
+5. Compare with equal weight and buy-and-hold.
 
 ## Guidance
 - Decide at the close of day t, trade no earlier than day t+1.
@@ -31,7 +32,7 @@ Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, 
 pandas, DuckDB. If one is not in the approved install list, ask the owner before adding it.
 
 ## Inputs
-Licensed data, rules, fee schedule. If an input is missing, stop and name it.
+Virtual price history with seeds, rules, fee schedule. If an input is missing, stop and name it.
 
 ## Outputs
 Report with costs, drawdown and number of trials.
@@ -41,7 +42,7 @@ Report with costs, drawdown and number of trials.
 - Report failures and unknowns beside the successes.
 
 ## Restrictions
-- No unlicensed prices. State survivorship and look-ahead limits.
+- Never needs real prices. A result in the virtual market says nothing about real returns.
 - Use synthetic financial data only. Never open real records.
 - Compute with the approved libraries. Never supply a number from the language model.
 - Label equations and parameters with the evidence labels in the research policy.

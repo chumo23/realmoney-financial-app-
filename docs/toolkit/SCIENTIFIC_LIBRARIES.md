@@ -45,7 +45,7 @@ Every calculation runs in tested library code. A language model never estimates 
 | Polars | MIT | 2.2.0 (24 Nov 2026) | Very large tables | Light. Runs on one CPU core (estimate) | **Optional** | Fast, but a second table library adds conversion bugs. DuckDB covers large files |
 | linearmodels | NCSA (permissive) | 7.1 (16 Oct 2026) | Panel data and asset-pricing tests | Light. Runs on one CPU core (estimate) | **Optional** | No proposed model needs panel data yet |
 | Riskfolio-Lib | BSD-3-Clause | 8.0.0 (22 Dec 2026) | Cross-check of CVaR portfolios | Light. Runs on one CPU core (estimate) | **Optional** | Useful as an independent check, not as the engine. A new major version came out two days ago |
-| Mesa | Apache-2.0 | 3.5.5 (21 Dec 2026) | Agent-based comparison model and “how bubbles form” lesson | Light. Runs on one CPU core (estimate) | **Optional** | The model thread recommends a stock-flow core first and agents later |
+| Mesa | Apache-2.0 | 3.5.5 (21 Dec 2026) | Agent-based comparison model and “how bubbles form” lesson | Light. Runs on one CPU core (estimate) | **Optional** | Now the leading candidate for the agent-based economy, as an option beside plain NumPy. The model thread compares them, and the owner approves before it is installed |
 | SimPy | MIT | 4.1.2 (24 May 2026) | Queues and stock for business simulation (BUS-04) | Light. Runs on one CPU core (estimate) | **Optional** | Add when the business models are approved |
 | PyMC | Apache-2.0 | 6.5.1 (19 Dec 2026) | Bayesian calibration with uncertain parameters | Minutes to hours per fit, 2 to 8 GB (estimate) | **Optional** | Heavy, and slow without a C compiler. Add when a model needs priors |
 | QuantLib | BSD-3-Clause | 1.44.1 (17 Dec 2026) | Bond and sukuk pricing checks | Light. Runs on one CPU core (estimate) | **Optional** | Large and complex. No proposed model needs it |
@@ -56,5 +56,5 @@ Every calculation runs in tested library code. A language model never estimates 
 | PyTorch | Mostly BSD-3-Clause | 2.16.0 (17 Dec 2026) | None | Windows CPU wheel is 132 MB; GPU builds are larger | **Rejected** | No proposed model uses a neural network. Local AI runs through Ollama, which does not need it |
 
 ## Not solved by any library
-- **Bursa price history.** No free licensed source was found.
+- **The agent-based economy itself.** Mesa supplies scheduling and data collection, not economics. Established models must be found and checked first.
 - **Reading equations from PDFs.** Automatic tools are dormant or heavy. Use the arXiv source, rebuild in SymPy and compare by eye.

@@ -1,6 +1,6 @@
 # Mathematical model specifications
 
-**Version 0.2, 24 December 2026. All models are proposals awaiting approval.** Eight specifications cover the stocks and portfolios build. Models in other areas will each get one before they are built.
+**Version 0.3, 24 December 2026. Approved for a research prototype on simulated data.** The prototype is in `research_prototype/`. Eight specifications cover the stocks and portfolios build. Models in other areas will each get one before they are built.
 
 Bracketed codes refer to `references.csv`. Labels such as `PUBLISHED` and `ADAPTED` are defined in `RESEARCH_POLICY.md`. Where a source's equations were garbled in extraction, the form shown is the standard one and must be checked against the PDF before coding. No parameter below is a calibrated value.
 
@@ -123,7 +123,7 @@ for each day:
 **Equations.** `ACCOUNTING`:
 ```
 cost = max(brokerage_min, brokerage_rate·N) + min(clearing_rate·N, clearing_cap)
-     + min(stamp_rate·N, stamp_cap) + half_spread·N
+     + min(stamp_rate·ceil(N/1000)·1000, stamp_cap) + half_spread·N
 ```
 `PUBLISHED`, switched off by default:
 ```
@@ -166,7 +166,7 @@ cost = brokerage(rules, N) + clearing(rules, N) + stamp(rules, N) + half_spread*
 
 **Simulation purpose.** Measure investment decisions separately from money added or spent in real life.
 
-**Original research.** CFA Institute, GIPS standards (2020), rules 2.A.23 and 2.A.24: value at large cash flows and link sub-periods geometrically [GIPS20]. A primary source for the Sharpe ratio still has to be recorded.
+**Original research.** CFA Institute, GIPS standards (2020), rules 2.A.23 and 2.A.24: value at large cash flows and link sub-periods geometrically [GIPS20]. Sharpe ratio: Sharpe (1994) [SHARPE94], who notes that the sample standard deviation can be used.
 
 **DOI or source.** [GIPS standards](https://www.gipsstandards.org/wp-content/uploads/2021/03/2020_gips_standards_firms.pdf).
 
@@ -224,14 +224,19 @@ on external_flow or day_end:
 block length L ~ Geometric(p), mean 1/p
 block start    ~ Uniform over the sample, wrapping at the end
 ```
+`ADAPTED`, uncertainty about the average return, one draw per path:
+```
+s = (mean(x*) − mean(x)) · sqrt(v/χ²(v)) / sqrt(1 − 2b/n),   v = n/(2b) − 1
+```
 `ACCOUNTING`:
 ```
-W[t+1] = W[t] · (1 + r[t+1]) + C[t+1] − cost[t+1]
+W[t+1] = max(W[t] · (1 + r[t+1] + s) + C[t+1], 0)
 ```
+`x` is the return history of length `n`, `x*` a resampled history and `b` the mean block length. Including this uncertainty follows Pástor and Stambaugh (2012) [PASSTA12]. Barberis (2000) [BARB00] is listed for reading. The formula is our own small-sample adaptation and assumes nearly uncorrelated returns.
 
 **Variables.** `W` wealth; `C` contribution or withdrawal; `r` resampled real portfolio return.
 
-**Parameters and units.** `p` per month. Mean block length starts from the Politis-White rule with its 2009 correction [PATTON09], then is tested at 6, 12, 24 and 60 months.
+**Parameters and units.** `p` per month. Mean block length starts from the Politis-White rule with its 2009 correction [PATTON09], then is tested. Default 6 months after test V9b.
 
 **Estimation.** None beyond block length. The median premium can be re-centred, with the change shown.
 
@@ -243,7 +248,7 @@ W[t+1] = W[t] · (1 + r[t+1]) + C[t+1] − cost[t+1]
 
 **Empirical evidence.** Coverage must be tested by us.
 
-**Known limitations.** Cannot create an event worse than its building blocks. A short Malaysian history gives few independent decades. History from surviving markets is optimistic.
+**Known limitations.** Assumes the true average return is stable over time. Cannot create an event worse than its building blocks. A short Malaysian history gives few independent decades. History from surviving markets is optimistic.
 
 **Computational complexity.** O(paths × months).
 
@@ -258,7 +263,7 @@ i = random_index()
 for each month:
     if rng() < p: i = random_index()
     else: i = (i + 1) mod n
-    W = W * (1 + r[i]) + C - cost
+    W = max(W * (1 + r[i] + s) + C, 0)      # s drawn once per path
 ```
 
 **Tests required.** Unit: average block length equals 1/p; same seed, same result. Integration: compare ranges with FIN-01 and explain gaps; test V9.

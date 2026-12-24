@@ -85,7 +85,7 @@ Project packages live in `.venv` and `node_modules`, so deleting those two folde
 ## Missing capabilities
 | Gap | Plan |
 |---|---|
-| Licensed Bursa prices | Your decision. Simulated prices until then |
+| Agent-based economy framework | Mesa or plain NumPy. The model thread compares them, then you approve |
 | NAPIC reuse terms | Email NAPIC before publishing anything |
 | Automatic equation reading | Manual, checked in SymPy |
 | Stock-flow package | Own code with balance tests |

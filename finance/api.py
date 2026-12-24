@@ -1,0 +1,292 @@
+"""Local web service. It answers only this PC, only with the session token, and logs no request data."""
+
+import hmac
+import logging
+import mimetypes
+import tempfile
+from collections.abc import Callable
+from datetime import date
+from pathlib import Path
+from typing import Annotated, Any, Literal
+
+from fastapi import Depends, FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+from finance import ledger, reports
+from finance.errors import UserError
+from finance.store import Store, sql
+
+log = logging.getLogger("finance")
+# Windows takes file types from the registry, where another program may have changed them.
+for ending, kind in ((".js", "text/javascript"), (".css", "text/css"), (".svg", "image/svg+xml")):
+    mimetypes.add_type(kind, ending)
+MAX_BACKUP = 500_000_000
+HEADERS = {
+    "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-store",
+}
+
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
+Month = Annotated[str, StringConstraints(pattern=r"^\d{4}-(0[1-9]|1[0-2])$")]
+Sen = Annotated[int, Field(strict=True, ge=-ledger.MAX_SEN, le=ledger.MAX_SEN)]
+
+
+class Body(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class NewAccount(Body):
+    name: Name
+    type: Literal["cash", "bank", "ewallet", "card", "loan", "savings"]
+    opening_sen: Sen
+    date: str
+
+
+class AccountChange(Body):
+    name: Name
+    archived: bool
+
+
+class Balance(Body):
+    actual_sen: Sen
+
+
+class NewCategory(Body):
+    name: Name
+    kind: Literal["income", "expense"]
+
+
+class CategoryChange(Body):
+    name: Name
+    archived: bool
+
+
+class Limit(Body):
+    month: Month
+    limit_sen: Annotated[int, Field(strict=True, gt=0, le=ledger.MAX_SEN)] | None
+
+
+class EntryFields(Body):
+    date: str
+    amount_sen: Sen
+    account_id: int
+    to_account_id: int | None = None
+    category_id: int | None = None
+    fee_sen: Sen = 0
+    refund_of: str | None = None
+    note: Annotated[str, StringConstraints(max_length=300)] = ""
+
+
+class NewEntry(EntryFields):
+    kind: Literal["income", "expense", "transfer", "refund"]
+    entry_id: Annotated[str, StringConstraints(pattern=r"^[0-9a-f-]{36}$")]
+
+
+class EntryChange(EntryFields):
+    kind: Literal["income", "expense", "transfer", "refund", "opening"]
+    version: int
+
+
+class Passphrase(Body):
+    passphrase: Annotated[str, StringConstraints(max_length=1000)]
+
+
+class Erase(Body):
+    confirm: Literal["ERASE"]
+
+
+def create_app(
+    store: Store, token: str, port: int, web: Path | None = None, today: Callable[[], date] = date.today
+) -> FastAPI:
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    host = f"127.0.0.1:{port}"
+
+    @app.middleware("http")
+    async def guard(request: Request, call_next: Any) -> Response:
+        origin = request.headers.get("origin")
+        if request.headers.get("host") != host or origin not in (None, f"http://{host}"):
+            response: Response = JSONResponse({"error": "Refused."}, 403)
+        elif request.url.path.startswith("/api/") and not hmac.compare_digest(
+            request.headers.get("x-session-token", "").encode(), token.encode()
+        ):
+            response = JSONResponse({"error": "Open the app again from its shortcut."}, 401)
+        else:
+            try:
+                response = await call_next(request)
+            except Exception as error:  # noqa: BLE001
+                # The type only: an error's text could hold an amount or a note.
+                log.error("Request failed: %s", type(error).__name__)
+                response = JSONResponse({"error": "Something went wrong. Nothing was saved."}, 500)
+        response.headers.update(HEADERS)
+        return response
+
+    @app.exception_handler(UserError)
+    def user_error(_: Request, error: UserError) -> JSONResponse:
+        return JSONResponse({"error": str(error)}, error.status)
+
+    @app.exception_handler(RequestValidationError)
+    def invalid(_: Request, __: RequestValidationError) -> JSONResponse:
+        return JSONResponse({"error": "Check the form. Something is missing or not valid."}, 422)
+
+    def rename(con: Any, statement: str, values: tuple[Any, ...]) -> None:
+        try:
+            if con.execute(statement, values).rowcount == 0:
+                raise UserError("That item no longer exists.", 404)
+        except sql.IntegrityError:
+            raise UserError("That name is already used.") from None
+
+    @app.get("/api/setup")
+    def setup() -> dict[str, Any]:
+        with store.read() as con:
+            sums = ledger.balances(con)
+            opened = {
+                r["account_id"]: dict(r)
+                for r in con.execute("SELECT * FROM current_entry WHERE kind = 'opening'")
+            }
+            accounts = [
+                {**dict(a), "balance_sen": sums.get(a["id"], 0), "opening": opened.get(a["id"])}
+                for a in con.execute("SELECT * FROM account ORDER BY id")
+            ]
+            categories = [dict(c) for c in con.execute("SELECT * FROM category ORDER BY id")]
+        return {"today": today().isoformat(), "accounts": accounts, "categories": categories}
+
+    @app.post("/api/accounts")
+    def add_account(body: NewAccount) -> dict[str, int]:
+        with store.write() as con:
+            try:
+                account = con.execute(
+                    "INSERT INTO account (name, type) VALUES (?, ?)", (body.name, body.type)
+                ).lastrowid
+            except sql.IntegrityError:
+                raise UserError("That name is already used.") from None
+            ledger.add(
+                con,
+                {"kind": "opening", "date": body.date, "amount_sen": body.opening_sen, "account_id": account},
+                today(),
+            )
+        return {"id": account}
+
+    @app.put("/api/accounts/{account_id}")
+    def change_account(account_id: int, body: AccountChange) -> None:
+        with store.write() as con:
+            if body.archived and ledger.balances(con).get(account_id, 0):
+                raise UserError("Bring the balance to zero before closing this account.")
+            rename(con, "UPDATE account SET name = ?, archived = ? WHERE id = ?",
+                   (body.name, body.archived, account_id))
+
+    @app.post("/api/accounts/{account_id}/balance")
+    def set_balance(account_id: int, body: Balance) -> None:
+        with store.write() as con:
+            ledger.set_balance(con, account_id, body.actual_sen, today())
+
+    @app.post("/api/categories")
+    def add_category(body: NewCategory) -> None:
+        with store.write() as con:
+            rename(con, "INSERT INTO category (name, kind) VALUES (?, ?)", (body.name, body.kind))
+
+    @app.put("/api/categories/{category_id}")
+    def change_category(category_id: int, body: CategoryChange) -> None:
+        with store.write() as con:
+            rename(con, "UPDATE category SET name = ?, archived = ? WHERE id = ?",
+                   (body.name, body.archived, category_id))
+
+    @app.get("/api/entries")
+    def list_entries(
+        start: str = "", end: str = "9999", category: int | None = None, account: int | None = None,
+        kind: str | None = None, text: str = "",
+        limit: Annotated[int, Field(ge=1, le=500)] = 100, offset: Annotated[int, Field(ge=0)] = 0,
+    ) -> dict[str, Any]:
+        with store.read() as con:
+            return reports.entries(
+                con, start=start, end=end, category=category, account=account, kind=kind, text=text,
+                limit=limit, offset=offset,
+            )
+
+    @app.post("/api/entries")
+    def add_entry(body: NewEntry) -> None:
+        with store.write() as con:
+            ledger.add(con, body.model_dump(exclude={"entry_id"}), today(), body.entry_id)
+
+    @app.put("/api/entries/{entry_id}")
+    def change_entry(entry_id: str, body: EntryChange) -> None:
+        with store.write() as con:
+            ledger.edit(con, entry_id, body.version, body.model_dump(exclude={"version"}), today())
+
+    @app.delete("/api/entries/{entry_id}")
+    def delete_entry(entry_id: str, version: int) -> None:
+        with store.write() as con:
+            ledger.delete(con, entry_id, version)
+
+    @app.get("/api/entries/{entry_id}/versions")
+    def versions(entry_id: str) -> list[dict[str, Any]]:
+        with store.read() as con:
+            rows = con.execute(
+                "SELECT * FROM entry_version WHERE entry_id = ? ORDER BY version DESC", (entry_id,)
+            )
+            return [dict(r) for r in rows]
+
+    @app.get("/api/months")
+    def months(year: Annotated[int, Field(ge=1950, le=9998)]) -> list[dict[str, Any]]:
+        with store.read() as con:
+            return reports.months(con, year)
+
+    @app.get("/api/budgets")
+    def budgets(month: Month) -> list[dict[str, Any]]:
+        with store.read() as con:
+            return reports.budgets(con, month)
+
+    @app.put("/api/budgets/{category_id}")
+    def set_budget(category_id: int, body: Limit) -> None:
+        with store.write() as con:
+            found = con.execute("SELECT kind FROM category WHERE id = ?", (category_id,)).fetchone()
+            if found is None or found["kind"] != "expense":
+                raise UserError("Budgets are for expense categories.")
+            con.execute(
+                "INSERT INTO budget VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET limit_sen = excluded.limit_sen",
+                (category_id, body.month, body.limit_sen),
+            )
+
+    @app.post("/api/backup")
+    def backup(body: Passphrase) -> Response:
+        with tempfile.TemporaryDirectory(dir=store.folder) as folder:
+            target = Path(folder) / "backup.db"
+            store.backup(target, body.passphrase)
+            return Response(target.read_bytes(), media_type="application/octet-stream")
+
+    async def upload(request: Request) -> bytes:
+        parts, size = [], 0
+        async for part in request.stream():
+            size += len(part)
+            if size > MAX_BACKUP:
+                raise UserError("That file is too large to be a backup.", 413)
+            parts.append(part)
+        return b"".join(parts)
+
+    @app.post("/api/restore")
+    def restore(data: Annotated[bytes, Depends(upload)]) -> None:
+        """The body is the passphrase length (4 bytes), the passphrase, then the backup file."""
+        length = int.from_bytes(data[:4], "big")
+        try:
+            passphrase = data[4 : 4 + length].decode()
+        except UnicodeDecodeError:
+            raise UserError("Choose a backup file.") from None
+        content = data[4 + length :]
+        if not content or not passphrase:
+            raise UserError("Choose a backup file and enter its passphrase.")
+        with tempfile.TemporaryDirectory(dir=store.folder) as folder:
+            source = Path(folder) / "upload.db"
+            source.write_bytes(content)
+            store.restore(source, passphrase)
+
+    @app.post("/api/erase")
+    def erase(_: Erase) -> None:
+        store.erase()
+
+    if web is not None:
+        app.mount("/", StaticFiles(directory=web, html=True))
+    return app

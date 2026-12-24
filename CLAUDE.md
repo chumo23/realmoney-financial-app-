@@ -39,3 +39,9 @@ Architecture: `docs/simulation/SIMULATION_ARCHITECTURE.md`. Equations: `docs/res
 - Do not store FRED, Yahoo Finance or unlicensed Bursa Malaysia data.
 - Python is standard 3.13, not the free-threaded build. Pin versions with hashes, and use releases at least 14 days old.
 - Setup steps and tests: `docs/toolkit/INSTALLATION_PLAN.md`.
+
+## Finance app (real money)
+
+- First version approved by the owner on 24 December 2026. Code: `finance/`, `finance_web/`, `tests/finance/`. Start with `finance/README.md`.
+- **Never open or read the real records, and never start the app without `--demo` in a development session.** They live in `%LOCALAPPDATA%\CapitalWorld\finance`.
+- The simulation must never import `finance`. The one-way link is built after the engine's last stage.

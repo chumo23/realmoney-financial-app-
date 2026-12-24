@@ -54,6 +54,6 @@ environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
 line-length = 110
 
 [tool.pyright]
-include = ["checks/python"]
+include = ["checks/python", "finance", "tests"]
 venvPath = "."
 venv = ".venv"

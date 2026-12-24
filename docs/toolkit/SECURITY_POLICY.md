@@ -23,7 +23,7 @@ flowchart LR
 
 - Two programs and two database files. The simulation has neither the path nor the key of the real ledger.
 - The finance app pushes. The simulation never requests.
-- Events carry a random ID, date, category, amount and contract version. They carry no names, descriptions or account numbers.
+- Events carry a random ID, entry version, kind (such as income, expense or refund), date, amount, the ID of the expense a refund belongs to, and the contract version. They carry no spending categories, names, descriptions or account numbers. (Category removed with the owner's approval of the finance app plan, 24 December 2026.)
 - Applying the same event twice changes nothing.
 - SQLite has no user accounts, so "database permissions" have to mean separate files, a key the simulation never gets, and read-only opening of the inbox. If both programs run under one Windows account, a malicious program could still read both files. A second Windows account for the simulation would close that gap and can be added later.
 

@@ -1,0 +1,748 @@
+{
+ "cycles": {
+  "errors": [],
+  "stable": 1.0,
+  "unemployment": 0.020803458333333347,
+  "peak": 0.14700000000000002,
+  "inflation": 0.4359826230400904,
+  "unmet": 0.001321463436723473,
+  "failures_pct_year": 1.0304545454545455,
+  "shop_failures_pct_year": 1.1320000000000001,
+  "E8a_monthly_failure_low_high_debt": [
+   0.00016833333333333332,
+   0.0036049924449481144
+  ],
+  "E10a_worlds": 0.825,
+  "E11_worst_month_below_20pct": 1.0,
+  "P2_worlds": 0.95,
+  "intervals": {
+   "output_swing_pct": [
+    1.5814,
+    1.6373,
+    1.6931
+   ],
+   "investment_ratio": [
+    5.6444,
+    5.8397,
+    6.035
+   ],
+   "consumption_ratio": [
+    0.839,
+    0.8746,
+    0.9103
+   ],
+   "persistence": [
+    0.703,
+    0.7171,
+    0.7312
+   ],
+   "failures_link": [
+    -0.075,
+    -0.0537,
+    -0.0323
+   ],
+   "unemployment_link": [
+    -0.6516,
+    -0.6264,
+    -0.6012
+   ],
+   "loans_link": [
+    0.232,
+    0.2697,
+    0.3074
+   ],
+   "shop_failures_growth_link": [
+    -0.1195,
+    -0.1046,
+    -0.0898
+   ]
+  }
+ },
+ "policy": {
+  "P1_investment_pct": [
+   -2.4459,
+   -1.7935,
+   -1.1411
+  ],
+  "P1_output_pct": [
+   -0.4523,
+   -0.1254,
+   0.2015
+  ],
+  "P1_price_pct": [
+   -0.131,
+   -0.0085,
+   0.1139
+  ]
+ },
+ "debt": {
+  "min_worth=0.4": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.04319854166666667,
+   "peak": 0.16100000000000003,
+   "inflation": -0.08881909621111328,
+   "unmet": 0.00012365473870118484,
+   "failures_pct_year": 0.031818181818181815,
+   "shop_failures_pct_year": 0.035
+  },
+  "min_worth=0.2": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.028734583333333348,
+   "peak": 0.118,
+   "inflation": 0.2140526248097979,
+   "unmet": 0.0005270276370904156,
+   "failures_pct_year": 0.23863636363636362,
+   "shop_failures_pct_year": 0.26249999999999996
+  },
+  "min_worth=0.1": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02270541666666668,
+   "peak": 0.125,
+   "inflation": 0.4377501779899899,
+   "unmet": 0.001009988438721464,
+   "failures_pct_year": 0.659090909090909,
+   "shop_failures_pct_year": 0.7225
+  }
+ },
+ "switches": {
+  "all on": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.022937500000000013,
+   "peak": 0.121,
+   "inflation": 0.34805602194192253,
+   "unmet": 0.0012667430353569434,
+   "failures_pct_year": 1.1278409090909092,
+   "shop_failures_pct_year": 1.240625,
+   "loans": 649851.4598430647,
+   "machines": 975.4463575902043,
+   "rate_range": 0.04363419211566527,
+   "output_swing_pct": 1.7417927178828925
+  },
+  "no lending": {
+   "errors": [],
+   "stable": 0.0,
+   "unemployment": 0.9999312499999999,
+   "peak": 1.0,
+   "inflation": 0.1900081295426338,
+   "unmet": 0.9999888368389875,
+   "failures_pct_year": 0.2215909090909091,
+   "shop_failures_pct_year": 0.08125,
+   "loans": 0.0,
+   "machines": 5.243766229423868,
+   "rate_range": 0.01729885885525546,
+   "output_swing_pct": 31.842400140397274
+  },
+  "no benefits": {
+   "errors": [],
+   "stable": 0.375,
+   "unemployment": 0.462896875,
+   "peak": 1.0,
+   "inflation": -0.2536579228793454,
+   "unmet": 0.3800534331337617,
+   "failures_pct_year": 2.622159090909091,
+   "shop_failures_pct_year": 2.51875,
+   "loans": 305345.48422447394,
+   "machines": 541.7354144574882,
+   "rate_range": 0.509803979196249,
+   "output_swing_pct": 22.568304236724725
+  },
+  "fixed rate": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.020802083333333346,
+   "peak": 0.14,
+   "inflation": 0.6468382454099537,
+   "unmet": 0.001790174675254815,
+   "failures_pct_year": 1.0596590909090908,
+   "shop_failures_pct_year": 1.165625,
+   "loans": 726897.7715918433,
+   "machines": 953.6126683779762,
+   "rate_range": 0.0,
+   "output_swing_pct": 1.5255584570668779
+  },
+  "shops alike": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.007740885416666674,
+   "peak": 0.05600000000000005,
+   "inflation": 1.8160760829706022,
+   "unmet": 0.007104094344403315,
+   "failures_pct_year": 1.7869318181818181,
+   "shop_failures_pct_year": 1.9562499999999998,
+   "loans": 1379691.004481122,
+   "machines": 956.23793661541,
+   "rate_range": 0.044425669657272064,
+   "output_swing_pct": 1.0753182719978542
+  }
+ },
+ "rules": {
+  "chosen": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.020745000000000013,
+   "peak": 0.10899999999999999,
+   "inflation": 0.40238709811791995,
+   "unmet": 0.0009844731755790756,
+   "failures_pct_year": 0.95,
+   "shop_failures_pct_year": 1.045
+  },
+  "assenza price": {
+   "errors": [],
+   "stable": 0.0,
+   "unemployment": 0.9354829166666666,
+   "peak": 1.0,
+   "inflation": 6.599604871254625,
+   "unmet": 0.3704099151273893,
+   "failures_pct_year": 5.334090909090909,
+   "shop_failures_pct_year": 4.182499999999999
+  },
+  "caiani price": {
+   "errors": [],
+   "stable": 0.0,
+   "unemployment": 0.586019375,
+   "peak": 1.0,
+   "inflation": 18.88241638500471,
+   "unmet": 0.15012771952704235,
+   "failures_pct_year": 2.756818181818182,
+   "shop_failures_pct_year": 1.8775
+  },
+  "assenza spending": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.013387291666666676,
+   "peak": 0.13,
+   "inflation": 1.520700836012076,
+   "unmet": 0.03067179063331975,
+   "failures_pct_year": 3.3545454545454545,
+   "shop_failures_pct_year": 3.6875
+  },
+  "assenza both": {
+   "errors": [],
+   "stable": 0.0,
+   "unemployment": 0.9052045833333333,
+   "peak": 1.0,
+   "inflation": 8.77879368176654,
+   "unmet": 0.23566742904276308,
+   "failures_pct_year": 5.543181818181818,
+   "shop_failures_pct_year": 4.692500000000001
+  }
+ },
+ "extreme": {
+  "deposits to a tenth": {
+   "finite": 0.75,
+   "peak": 0.95475,
+   "last_year": 0.3464375,
+   "price_level": 1.0043487985899282,
+   "worst_month_failures": 48.0,
+   "rescue": 302955.89188875
+  },
+  "bank capital gone": {
+   "finite": 1.0,
+   "peak": 0.07549999999999998,
+   "last_year": 0.052416666666666695,
+   "price_level": 0.9708784979907985,
+   "worst_month_failures": 1.5,
+   "rescue": 15173.81361975
+  },
+  "output halved": {
+   "finite": 1.0,
+   "peak": 0.6935000000000001,
+   "last_year": 0.6473333333333333,
+   "price_level": 1.7317632727589898,
+   "worst_month_failures": 61.0,
+   "rescue": 352714.92712
+  },
+  "policy rate 20%": {
+   "finite": 1.0,
+   "peak": 0.04100000000000001,
+   "last_year": 0.007187500000000006,
+   "price_level": 1.1226402167528966,
+   "worst_month_failures": 1.0,
+   "rescue": 0.0
+  },
+  "90% out of work": {
+   "finite": 1.0,
+   "peak": 0.7947500000000001,
+   "last_year": 0.015604166666666678,
+   "price_level": 1.0746900349148607,
+   "worst_month_failures": 9.75,
+   "rescue": 0.0
+  }
+ },
+ "long": {
+  "errors": [],
+  "stable": 0.98,
+  "unemployment": 0.018442008333333343,
+  "peak": 0.42700000000000005,
+  "inflation": 0.31758730804474583,
+  "unmet": 0.002462976027214552,
+  "failures_pct_year": 0.9951818181818181,
+  "shop_failures_pct_year": 1.0910000000000002
+ },
+ "map": {
+  "debt_months=1.5": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.05573958333333334,
+   "peak": 0.17200000000000004,
+   "inflation": -0.4413226346138792,
+   "unmet": 9.363116874100026e-05,
+   "failures_pct_year": 0.2215909090909091,
+   "shop_failures_pct_year": 0.24375000000000002
+  },
+  "debt_months=4.0": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.01263906250000001,
+   "peak": 0.14700000000000002,
+   "inflation": 1.4060401708665797,
+   "unmet": 0.013208142993212862,
+   "failures_pct_year": 3.409090909090909,
+   "shop_failures_pct_year": 3.74375
+  },
+  "machine_months=6.0": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.06245833333333333,
+   "peak": 0.17200000000000004,
+   "inflation": -0.5131971273922328,
+   "unmet": 2.1903973850357516e-05,
+   "failures_pct_year": 0.20454545454545453,
+   "shop_failures_pct_year": 0.22499999999999998
+  },
+  "machine_months=14.0": {
+   "errors": [],
+   "stable": 0.75,
+   "unemployment": 0.2498796875,
+   "peak": 1.0,
+   "inflation": 1.6225415925526476,
+   "unmet": 0.32283898115915083,
+   "failures_pct_year": 4.4602272727272725,
+   "shop_failures_pct_year": 4.63125
+  },
+  "wear=0.012": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.019585416666666678,
+   "peak": 0.118,
+   "inflation": 0.8101136229933712,
+   "unmet": 0.0014757746776684006,
+   "failures_pct_year": 1.6022727272727273,
+   "shop_failures_pct_year": 1.75
+  },
+  "wear=0.022": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.028031250000000014,
+   "peak": 0.14300000000000002,
+   "inflation": 0.09320524168672792,
+   "unmet": 0.0007077114669871587,
+   "failures_pct_year": 0.5909090909090908,
+   "shop_failures_pct_year": 0.65
+  },
+  "target_use=0.75": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02503177083333334,
+   "peak": 0.18700000000000006,
+   "inflation": 0.8767157299261067,
+   "unmet": 0.0026983154213845576,
+   "failures_pct_year": 4.079545454545455,
+   "shop_failures_pct_year": 4.48125
+  },
+  "target_use=0.95": {
+   "errors": [],
+   "stable": 0.0,
+   "unemployment": 0.2226734375,
+   "peak": 0.28400000000000003,
+   "inflation": 0.24647909719637348,
+   "unmet": 0.14282303881651437,
+   "failures_pct_year": 0.056818181818181816,
+   "shop_failures_pct_year": 0.0625
+  },
+  "invest_chance=0.2": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.08062395833333331,
+   "peak": 0.14600000000000002,
+   "inflation": -0.16933458137847593,
+   "unmet": 0.0004924702434864689,
+   "failures_pct_year": 1.647727272727273,
+   "shop_failures_pct_year": 1.8125
+  },
+  "invest_chance=0.5": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02364895833333335,
+   "peak": 0.10399999999999998,
+   "inflation": 0.14033321700919876,
+   "unmet": 0.000428503485182657,
+   "failures_pct_year": 0.7215909090909091,
+   "shop_failures_pct_year": 0.79375
+  },
+  "adjust=0.25": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02713750000000002,
+   "peak": 0.08099999999999996,
+   "inflation": 0.04155490183540554,
+   "unmet": 0.00042901222792599605,
+   "failures_pct_year": 0.3920454545454546,
+   "shop_failures_pct_year": 0.43125
+  },
+  "adjust=1.0": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.024458333333333342,
+   "peak": 0.122,
+   "inflation": 0.46722517697073834,
+   "unmet": 0.0017169562325034828,
+   "failures_pct_year": 1.255681818181818,
+   "shop_failures_pct_year": 1.375
+  },
+  "min_worth=0.0": {
+   "errors": [],
+   "stable": 0.75,
+   "unemployment": 0.28210156249999996,
+   "peak": 1.0,
+   "inflation": -0.31875209399954374,
+   "unmet": 0.24566502393615827,
+   "failures_pct_year": 3.215909090909091,
+   "shop_failures_pct_year": 3.0625
+  },
+  "min_worth=0.3": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.03364843750000002,
+   "peak": 0.118,
+   "inflation": 0.1057703327751427,
+   "unmet": 0.00024765793130136435,
+   "failures_pct_year": 0.07954545454545454,
+   "shop_failures_pct_year": 0.08750000000000001
+  },
+  "repay=0.01": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02120260416666668,
+   "peak": 0.09099999999999997,
+   "inflation": 0.3319466352266549,
+   "unmet": 0.0017540223135468563,
+   "failures_pct_year": 0.9715909090909092,
+   "shop_failures_pct_year": 1.0625
+  },
+  "repay=0.03": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.031573958333333346,
+   "peak": 0.17100000000000004,
+   "inflation": 0.22340078668699243,
+   "unmet": 0.0022278837317000785,
+   "failures_pct_year": 0.6875,
+   "shop_failures_pct_year": 0.7562500000000001
+  },
+  "loan_markup=1.0": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.023216145833333347,
+   "peak": 0.14400000000000002,
+   "inflation": 0.5008479961953061,
+   "unmet": 0.0008891167747971079,
+   "failures_pct_year": 1.2556818181818183,
+   "shop_failures_pct_year": 1.38125
+  },
+  "loan_markup=1.6": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02906302083333335,
+   "peak": 0.10999999999999999,
+   "inflation": -0.2490604524259968,
+   "unmet": 0.0002902879015895506,
+   "failures_pct_year": 0.38636363636363635,
+   "shop_failures_pct_year": 0.425
+  },
+  "risk_limit=0.0005": {
+   "errors": [],
+   "stable": 0.0,
+   "unemployment": 0.6704994791666667,
+   "peak": 0.716,
+   "inflation": 0.19292152024867315,
+   "unmet": 0.7082980177711695,
+   "failures_pct_year": 0.09659090909090909,
+   "shop_failures_pct_year": 0.1
+  },
+  "risk_limit=0.01": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02088645833333335,
+   "peak": 0.128,
+   "inflation": 0.5288614513375449,
+   "unmet": 0.0015327690568595316,
+   "failures_pct_year": 1.3238636363636365,
+   "shop_failures_pct_year": 1.45625
+  },
+  "bank_capital=0.08": {
+   "errors": [],
+   "stable": 0.0,
+   "unemployment": 0.5832354166666667,
+   "peak": 1.0,
+   "inflation": 0.5968659033067523,
+   "unmet": 0.58699292356851,
+   "failures_pct_year": 6.198863636363636,
+   "shop_failures_pct_year": 5.2875
+  },
+  "bank_capital=0.3": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02742552083333335,
+   "peak": 0.129,
+   "inflation": -0.049642409660745186,
+   "unmet": 0.00036872120158364184,
+   "failures_pct_year": 0.5170454545454546,
+   "shop_failures_pct_year": 0.5687500000000001
+  },
+  "resale=0.25": {
+   "errors": [],
+   "stable": 0.5,
+   "unemployment": 0.5050770833333333,
+   "peak": 1.0,
+   "inflation": 0.30459096998799373,
+   "unmet": 0.4984162509629079,
+   "failures_pct_year": 3.0227272727272725,
+   "shop_failures_pct_year": 2.825
+  },
+  "resale=0.75": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02104843750000001,
+   "peak": 0.135,
+   "inflation": 0.548722442279941,
+   "unmet": 0.0012831118512553656,
+   "failures_pct_year": 1.1988636363636362,
+   "shop_failures_pct_year": 1.31875
+  },
+  "benefit=0.2": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.022101562500000012,
+   "peak": 0.15500000000000003,
+   "inflation": 0.5849793097594467,
+   "unmet": 0.0013053014627456491,
+   "failures_pct_year": 1.289772727272727,
+   "shop_failures_pct_year": 1.41875
+  },
+  "benefit=0.6": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.01880572916666668,
+   "peak": 0.08799999999999997,
+   "inflation": 0.4483191877186483,
+   "unmet": 0.0008417902682362244,
+   "failures_pct_year": 0.9943181818181818,
+   "shop_failures_pct_year": 1.09375
+  },
+  "debt_correction=0.0005": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02311354166666668,
+   "peak": 0.131,
+   "inflation": 0.4868691327532618,
+   "unmet": 0.0006994937789151628,
+   "failures_pct_year": 1.0170454545454546,
+   "shop_failures_pct_year": 1.11875
+  },
+  "debt_correction=0.005": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.026939583333333347,
+   "peak": 0.15800000000000003,
+   "inflation": 0.23425166725820312,
+   "unmet": 0.0023239611653320027,
+   "failures_pct_year": 1.0625,
+   "shop_failures_pct_year": 1.1625
+  },
+  "tax_memory=36.0": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.02090572916666668,
+   "peak": 0.14500000000000002,
+   "inflation": 0.4619172642660987,
+   "unmet": 0.002845791039922489,
+   "failures_pct_year": 1.625,
+   "shop_failures_pct_year": 1.7625
+  },
+  "tax_memory=240.0": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.01889531250000001,
+   "peak": 0.14900000000000002,
+   "inflation": 1.0497261508960443,
+   "unmet": 0.00917411805720678,
+   "failures_pct_year": 2.528409090909091,
+   "shop_failures_pct_year": 2.7812500000000004
+  },
+  "on_inflation=1.1": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.021906770833333346,
+   "peak": 0.11499999999999999,
+   "inflation": 0.5466123699299998,
+   "unmet": 0.0009499168035548111,
+   "failures_pct_year": 1.0056818181818181,
+   "shop_failures_pct_year": 1.10625
+  },
+  "on_inflation=2.5": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.01807343750000001,
+   "peak": 0.11299999999999999,
+   "inflation": 0.7063616628677112,
+   "unmet": 0.0022831997382572944,
+   "failures_pct_year": 1.9261363636363638,
+   "shop_failures_pct_year": 2.11875
+  },
+  "rate_response=0.0": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.021194270833333348,
+   "peak": 0.09399999999999997,
+   "inflation": 0.3639454898890233,
+   "unmet": 0.0008568653188177865,
+   "failures_pct_year": 0.7670454545454545,
+   "shop_failures_pct_year": 0.84375
+  },
+  "rate_response=1.0": {
+   "errors": [],
+   "stable": 0.75,
+   "unemployment": 0.03435156250000001,
+   "peak": 0.238,
+   "inflation": 0.3176310102416221,
+   "unmet": 0.0025572278203336673,
+   "failures_pct_year": 1.727272727272727,
+   "shop_failures_pct_year": 1.8124999999999998
+  },
+  "income_share=0.33": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.028684375000000012,
+   "peak": 0.11699999999999999,
+   "inflation": 0.009438577546090376,
+   "unmet": 0.0007105578888814462,
+   "failures_pct_year": 0.4772727272727273,
+   "shop_failures_pct_year": 0.525
+  },
+  "income_share=0.45": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.014182291666666673,
+   "peak": 0.16100000000000003,
+   "inflation": 1.4934596622016905,
+   "unmet": 0.013441917905008819,
+   "failures_pct_year": 3.596590909090909,
+   "shop_failures_pct_year": 3.94375
+  },
+  "wealth_share=0.07": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.053956250000000004,
+   "peak": 0.19699999999999995,
+   "inflation": -0.42603360094328124,
+   "unmet": 0.0003470060698664347,
+   "failures_pct_year": 0.2727272727272727,
+   "shop_failures_pct_year": 0.29375
+  },
+  "wealth_share=0.1": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.010429166666666673,
+   "peak": 0.16000000000000003,
+   "inflation": 1.8291629824153954,
+   "unmet": 0.03517865738297188,
+   "failures_pct_year": 3.7556818181818183,
+   "shop_failures_pct_year": 4.125
+  },
+  "wage_patience=18": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.01704062500000001,
+   "peak": 0.09899999999999998,
+   "inflation": 0.47256430717312414,
+   "unmet": 0.0028002378816468472,
+   "failures_pct_year": 1.0909090909090908,
+   "shop_failures_pct_year": 1.2
+  },
+  "wage_patience=48": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.03287604166666668,
+   "peak": 0.18700000000000006,
+   "inflation": 0.7463551877078076,
+   "unmet": 0.003614581369003281,
+   "failures_pct_year": 2.25,
+   "shop_failures_pct_year": 2.46875
+  },
+  "layoffs=0.0": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.017586458333333346,
+   "peak": 0.10999999999999999,
+   "inflation": 0.6270910274706097,
+   "unmet": 0.002291413371239485,
+   "failures_pct_year": 1.6988636363636365,
+   "shop_failures_pct_year": 1.8625
+  },
+  "layoffs=0.5": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.020918750000000014,
+   "peak": 0.10499999999999998,
+   "inflation": 0.57009638961393,
+   "unmet": 0.0015371642599815312,
+   "failures_pct_year": 1.3977272727272727,
+   "shop_failures_pct_year": 1.5312500000000004
+  },
+  "skill_spread=0.0": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.008279687500000008,
+   "peak": 0.05500000000000005,
+   "inflation": 1.7867150309175668,
+   "unmet": 0.00676932602697725,
+   "failures_pct_year": 1.7329545454545454,
+   "shop_failures_pct_year": 1.9
+  },
+  "skill_spread=0.3": {
+   "errors": [],
+   "stable": 0.25,
+   "unemployment": 0.10385208333333334,
+   "peak": 0.22199999999999998,
+   "inflation": -0.47677143130597566,
+   "unmet": 9.65147934740411e-05,
+   "failures_pct_year": 0.5795454545454546,
+   "shop_failures_pct_year": 0.6375
+  },
+  "skill_memory=0.6": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.026577604166666685,
+   "peak": 0.14600000000000002,
+   "inflation": 0.20704656570518568,
+   "unmet": 0.0008177678435418192,
+   "failures_pct_year": 0.8920454545454546,
+   "shop_failures_pct_year": 0.9812500000000001
+  },
+  "skill_memory=0.9": {
+   "errors": [],
+   "stable": 1.0,
+   "unemployment": 0.014842187500000012,
+   "peak": 0.08699999999999997,
+   "inflation": 0.6733833870816457,
+   "unmet": 0.0009634331959215795,
+   "failures_pct_year": 1.3068181818181817,
+   "shop_failures_pct_year": 1.4375
+  }
+ }
+}

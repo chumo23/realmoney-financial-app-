@@ -9,7 +9,7 @@ Reference version of the eight stock and portfolio models, and stages 1 and 2 of
     python run_validation.py            # simulated-data study, about 2.5 minutes, writes results.json
 
     python run_stage1.py                # virtual economy, about 20 minutes on 4 cores; name parts to run fewer
-    python run_stage2.py                # with banks and government, about 30 minutes on 4 cores
+    python run_stage2.py                # with banks and government, about 40 minutes on 4 cores; writes results_stage2_repaired.json
 
 | Module | Models |
 |---|---|

@@ -2,7 +2,7 @@
 
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
 
-Statuses are defined in `RESEARCH_POLICY.md`. The new roles and the architecture were **approved on 24 December 2026, with stage 1 only to be built**. Models of later stages stay PROPOSED until their stage is approved. Nothing is calibrated or empirically validated.
+Statuses are defined in `RESEARCH_POLICY.md`. The new roles and the architecture were **approved on 24 December 2026. Stages 1 and 2 were approved and are built. Stage 3 and later are not approved**. Models of later stages stay PROPOSED until their stage is approved. Nothing is calibrated or empirically validated.
 
 ## The eight existing models under the new objective
 Six stay as they are or grow in importance. Two change role. None is discarded.
@@ -27,13 +27,13 @@ FIN-01 and FIN-02 stay `APPROVED` for the prototype until this change of role is
 |---|---|---|---|---|---|
 | ECO-01 | Goods prices and output | Stock-driven price and hiring rule [LENGNICK13] | [ASSENZA15] rule failed in stages 1 and 2; logit shoppers [GUALDI15]; markup rule [DOSI10] | 1 | BUILT, changed from the approved choice |
 | ECO-02 | Jobs and wages | Search, posted wages, falling wage demands when unemployed [LENGNICK13] | Productivity-linked wage [DOSI10] | 1 | BUILT |
-| ECO-03 | Household spending | Stage 1: rises with cash held [LENGNICK13]. Stage 2: share of income plus share of savings, form of [CAIANI16], values hypothetical | [ASSENZA15] rule failed without banks, works with them; buffer stock [CARROLL97] | 1 | BUILT, changed from the approved choice |
+| ECO-03 | Household spending | Stage 1: rises with cash held [LENGNICK13]. Stage 2: share of income plus share of savings [CAIANI16], published values | [ASSENZA15] rule failed without banks, works with them; buffer stock [CARROLL97] | 1 | BUILT, changed from the approved choice |
 | ECO-04 | Shared accounts | Stock-flow consistent ledger [CAIANI16, NIKZEZ17] | None acceptable | 1 | BUILT |
-| ECO-05 | Machines and investment | Capacity-driven investment [ASSENZA15] | Profit and capacity [CAIANI16] | 2 | BUILT, gate not met |
-| ECO-06 | Credit | Rate rises with debt, lending limited by bank capital [ASSENZA15] | Debt-to-sales limit [DOSI10] | 2 | BUILT, gate not met |
-| ECO-07 | Failure and entry | Negative net worth or unpaid bills mean exit; lenders bear losses [ASSENZA15, CAIANI16] | Threshold rule [GUALDI15] | 2 | BUILT, gate not met |
-| ECO-08 | Interest rate | Smoothed Taylor rule [TAYLOR93, MCNELIS23] | Fixed rate | 2 | BUILT, gate not met |
-| ECO-09 | Taxes and benefits | Simple tax and unemployment benefit [CAIANI16, DOSI10] | No government | 2 | BUILT, gate not met |
+| ECO-05 | Machines and investment | Capacity-driven investment [ASSENZA15] | Profit and capacity [CAIANI16] | 2 | BUILT, gate missed by one mark |
+| ECO-06 | Credit | Rate rises with debt, lending limited by bank capital [ASSENZA15] | Debt-to-sales limit [DOSI10] | 2 | BUILT, gate missed by one mark |
+| ECO-07 | Failure and entry | Negative net worth or unpaid bills mean exit; lenders bear losses [ASSENZA15, CAIANI16] | Threshold rule [GUALDI15] | 2 | BUILT, gate missed by one mark |
+| ECO-08 | Interest rate | Smoothed Taylor rule [TAYLOR93, MCNELIS23] | Fixed rate | 2 | BUILT, gate missed by one mark |
+| ECO-09 | Taxes and benefits | Simple tax and unemployment benefit [CAIANI16, DOSI10] | No government | 2 | BUILT, gate missed by one mark |
 | MKT-01 | Share prices | Switching investors and a dealer [FRANKE12, WESTER12] | Order book [CHIARELLA09]; FIN-01 | 3 | PROPOSED |
 | MKT-02 | Borrowing by investors | Loan limits and forced sales [THURNER12] | None | 5 | CANDIDATE |
 | HOU-05 | Homes, rent, mortgages | Bids and offers with loan limits [BAPTISTA16] | HOU-01 price equation | 4 | PROPOSED |
@@ -79,3 +79,4 @@ The table combines source findings with properties that follow from the equation
 | 2026-12-24 | v1.0 proposal, objective changed to an independent virtual economy. FIN-01 and FIN-02 change role, 14 new models proposed |
 | 2026-12-24 | v1.1, architecture approved; ECO-01 to ECO-04 built. BUILT means coded and tested, not calibrated or validated. ECO-01 and ECO-03 now use the Lengnick rules |
 | 2026-12-24 | v1.2, ECO-05 to ECO-09 built and tested. Stage 2 gate not met |
+| 2026-12-24 | v1.3, stage 2 repaired: shops differ, failed shops close, normal-cost pricing, published spending values and machine life, slower taxes |

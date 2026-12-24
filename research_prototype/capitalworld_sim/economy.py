@@ -50,7 +50,7 @@ class EconomyParams:
     income_share: float = 0.4       # Caiani et al. (2016) spending form; the value is hypothetical
 
     def __post_init__(self):
-        if self.price_rule not in ("lengnick", "assenza"):
+        if self.price_rule not in ("lengnick", "assenza", "caiani"):
             raise ValueError("unknown price rule")
         if self.spending_rule not in ("lengnick", "assenza", "caiani"):
             raise ValueError("unknown spending rule")
@@ -158,6 +158,9 @@ class Economy:
             up = low & act & (old < p.markup_high * cost)
             down = high & act & (old > p.markup_low * cost)
             new = old * np.where(up, 1 + step, np.where(down, 1 - step, 1.0))
+        elif p.price_rule == "caiani":
+            hire, fire = low, high
+            new = self._markup_prices()
         else:
             # Price or quantity, never both; a price never goes below unit cost.
             step = rng.uniform(0, p.assenza_price_step, p.firms)

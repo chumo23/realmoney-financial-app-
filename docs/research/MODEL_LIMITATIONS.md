@@ -31,12 +31,13 @@
 - **No rescue from a sudden loss of money.** Prices fall too slowly, so mass unemployment follows. A central bank and government arrive in stage 2.
 - **Too calm.** No booms, busts or failures yet.
 
-## Found by stage 2
-- **Shops almost never fail**, so running a business in the game would carry too little risk.
-- **Realistic differences between firms break it.** Productivity gaps of the size seen in US data lead to repeated failures and high unemployment.
-- **Demand rests on a hypothetical number.** If households spend 6% of savings a month instead of 8%, a third of people lose their jobs.
-- **Investment is far too jumpy, and booms and busts are mild.**
-- **The interest-rate rule does not steady the economy.** Do not teach that it does from this version.
+## Found by stage 2, after the repair
+- **The gate is still missed.** Household spending swings more than output in about one world in six.
+- **Interest rates barely matter for output.** Do not teach from this version that a rate rise cools the economy or that a central bank steadies it.
+- **Failures rise only slightly in downturns.** They depend mostly on debt and on each shop's own luck with productivity.
+- **It cannot recover from the largest shocks**, such as output per worker halving.
+- **Inflation runs below the 2% target**, at about 0.4%.
+- **Several values are our choices**, tuned on trial worlds: starting public debt, how slowly taxes adjust, how fast machine gaps close and how little net worth owners may leave.
 
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.

@@ -617,14 +617,18 @@ Added 24 December 2026. Built in `research_prototype/capitalworld_sim/credit.py`
 **Equations.** `PUBLISHED`, with months in place of quarters:
 ```
 K̄ ← ν·K̄ + (1 − ν)·(machines in use)
-wanted purchase I = K̄/ω + (δ/γ)·K̄ − K,   made with probability γ each month
-wear = δ·(machines in use)
+wanted machines = K̄/ω
 ```
-`ADAPTED`: `K̄/ω` is multiplied by `(user cost / normal user cost)^(−ε)`, where user cost = 12δ + μ·(policy rate) − inflation.
+`ADAPTED`:
+```
+purchase each month I = a·(K̄/ω − K) + δ·K̄
+wear = δ·K,  whether or not the machines are used
+```
+The paper lets a quarter of firms buy each quarter. Here every shop buys monthly and closes a share a of its gap, because lumpy timing with only 100 shops made the total jump. `K̄/ω` is multiplied by `(user cost / normal user cost)^(−ε)`, where user cost = 12δ + μ·(policy rate) − inflation.
 
 **Variables.** `K` machines owned; `K̄` smoothed use; `I` machines ordered.
 
-**Parameters and units.** ω 0.85; γ 0.25/3 per month; δ 0.02/3 per month; ν 0.5^(1/3); ε 0.25; 2 makers visited; one work place embodies 9 months of one worker's output, from κ = 1/3 per quarter. `UNCALIBRATED`.
+**Parameters and units.** ω 0.85; a 0.5, our choice; δ 1/60 per month, from the 20-quarter life in CAIANI16; ν 0.5^(1/3); ε 0.25; 2 makers visited; one work place embodies 9 months of one worker's output, from κ = 1/3 per quarter. `UNCALIBRATED`.
 
 **Estimation.** Published values turned into monthly ones by us.
 
@@ -636,7 +640,7 @@ wear = δ·(machines in use)
 
 **Empirical evidence.** The −0.25 response is an estimate from US firms.
 
-**Known limitations.** Investment swings too much compared with output, as it does in the paper.
+**Known limitations.** Workers and machines cannot replace each other.
 
 **Computational complexity.** O(firms) per month.
 
@@ -692,7 +696,7 @@ The copy read was ambiguous about brackets. This reading was accepted because a 
 
 **Reason for selection.** Risk is priced from failures seen inside the simulation, not from a fixed table.
 
-**Modifications for the game.** One failure curve for all firms instead of two. The bank pays out profit above a capital target of 20% of loans.
+**Modifications for the game.** One failure curve for all firms instead of two. The bank pays out profit above a capital target of 20% of loans, but keeps it while it is turning borrowers away. Without this, a lending freeze could empty the economy.
 
 **Pseudocode.** ```
 estimate failure chance from debt share; lend up to the limit; blend the new rate with the old
@@ -715,7 +719,7 @@ bank loss = debt − cash taken − sale of machines                            
 
 **Variables.** Net worth = cash + machines + stock − debt.
 
-**Parameters and units.** Machines are sold at 50% of book value. `UNCALIBRATED`, our choice.
+**Parameters and units.** Machines are sold at 50% of book value, the same cut as CAIANI16. `UNCALIBRATED`.
 
 **Estimation.** None.
 
@@ -723,15 +727,15 @@ bank loss = debt − cash taken − sale of machines                            
 
 **Initial and boundary conditions.** A firm with no net worth and no debt still fails if it cannot pay staff.
 
-**Assumptions.** New owners take over at once, paid for by households in proportion to deposits. Staff keep their jobs.
+**Assumptions.** The shop closes and its staff lose their jobs. New owners restart it at once, paid for by households in proportion to deposits.
 
 **Empirical evidence.** None claimed.
 
-**Known limitations.** **Shops almost never fail**, about 0.1% a year. The price of a shop always covers its cost, so debt rarely becomes a burden. Most failures are machine makers short of cash. Because a failed firm carries on, failures also hurt jobs less than in life. CAIANI16 requires both conditions, while either one is enough here.
+**Known limitations.** New owners always appear at once, so the number of shops never changes. CAIANI16 requires both conditions, while either one is enough here.
 
 **Computational complexity.** O(failures) per month.
 
-**Alternatives considered.** Layoffs at failure are available as a switch and tested in the safe-settings map.
+**Alternatives considered.** Keeping all staff at failure is available as a switch.
 
 **Reason for selection.** Net worth alone gave almost no failures in trials.
 
@@ -771,7 +775,7 @@ rate ← max(0, 0.8·rate + 0.2·goal), each quarter
 
 **Empirical evidence.** Taylor's rule described US policy from 1987 to 1992.
 
-**Known limitations.** It works through loan costs and investment only, and households do not react. In tests, a fixed 4% rate gave smaller output swings than this rule.
+**Known limitations.** It works through loan costs and investment only, and households do not react. See test E6 for how it compares with a fixed rate.
 
 **Computational complexity.** O(1).
 
@@ -797,13 +801,13 @@ every third month: measure inflation and gap, move a fifth of the way to the goa
 
 **Equations.** ```
 benefit = 0.4 × average wage                                               PUBLISHED
-tax rate = average benefit and interest cost over 3 years
+tax rate = average benefit and interest cost over 10 years
            + c·(debt/monthly income − D),  between 0% and 50%              ADAPTED
 ```
 
 **Variables.** Debt and income in money.
 
-**Parameters and units.** D 3.75 months of income; c 0.005. `UNCALIBRATED`, chosen on trial worlds.
+**Parameters and units.** D 2.9 months of income; c 0.002. `UNCALIBRATED`, chosen on trial worlds.
 
 **Estimation.** None.
 
@@ -832,7 +836,8 @@ pay benefits; collect tax; add interest to debt; adjust next month's tax rate
 **Tests required.** Unit: only people without work receive benefits. Integration: E6, E13.
 
 ## Changes to ECO-01 and ECO-03 in stage 2
-- **Cost** now includes machine wear and loan interest (`ADAPTED`).
+- **Productivity** differs between shops: log spread 0.2, with 80% of a gap left after a year. US data suggest a spread above 0.2 and persistence of 0.75 to 0.80 for related measures [FOSTER08]. No common shock is ever added.
+- **Cost** includes wear and loan interest, spread over normal output (`ADAPTED`). When sales drop, these costs are no longer covered, so slumps squeeze profit.
 - **Pay** is not cut while a shop wants more staff but lacks machines (`ADAPTED`).
-- **Spending** takes the form used by CAIANI16: `c = a·(income after tax) + b·(deposits)`. The paper's own values could not be read, so a = 0.4 and b = 0.08 per month are **hypothetical**.
-- **Dividends** are all spare cash, as in LENGNICK13, unless net worth would fall below 20% of assets (`ADAPTED`).
+- **Spending** follows CAIANI16, `PUBLISHED`: `c = a·(income after tax) + b·(deposits)`, with a = 0.38581 and b = 0.25 per quarter, used here as 0.25/3 per month.
+- **Dividends** are all spare cash, as in LENGNICK13, unless net worth would fall below 5% of assets (`ADAPTED`).

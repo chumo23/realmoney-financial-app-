@@ -1,7 +1,7 @@
 """Stage 2 tests. Pass marks are in docs/research/VALIDATION_REPORT.md and were fixed first.
 
 python run_stage2.py [part ...]   parts: cycles debt switches policy rules extreme long map
-Results are merged into results_stage2.json.
+Results are merged into results_stage2_repaired.json.
 """
 
 import copy
@@ -17,7 +17,7 @@ from scipy.sparse.linalg import spsolve
 
 from capitalworld_sim.credit import CreditEconomy, CreditParams
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_stage2.json")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results_stage2_repaired.json")
 WARM = 240
 
 
@@ -33,7 +33,7 @@ def world(job):
             broke = e.seen[-1][1][:e.shops]
             for i, group in enumerate((debt <= low, debt >= high)):
                 quarter[i] += group.sum(), broke[group].sum()
-    except (ArithmeticError, ValueError, np.linalg.LinAlgError) as error:
+    except (ArithmeticError, ValueError, OverflowError, np.linalg.LinAlgError) as error:
         return {"error": repr(error)}
     out = {c: e.series(c)[WARM:] for c in e.COLUMNS}
     out["fail_by_debt"] = quarter[:, 1] / quarter[:, 0]
@@ -55,7 +55,8 @@ def cycle(w):
     link = lambda a, b: float(np.corrcoef(a, b)[0, 1]) if a.std() and b.std() else np.nan
     return {"output_swing_pct": 100 * y.std(), "investment_ratio": i.std() / y.std(), "consumption_ratio": c.std() / y.std(),
             "persistence": link(y[1:], y[:-1]), "failures_link": link(f, y),
-            "unemployment_link": link(trend_free(q["unemployment"]), y), "loans_link": link(log(q["loans"]), y)}
+            "unemployment_link": link(trend_free(q["unemployment"]), y), "loans_link": link(log(q["loans"]), y),
+            "shop_failures_growth_link": link(q["shop_failures"][1:], np.diff(np.log(q["output"] + q["machine_output"])))}
 
 
 def inflation(w):
@@ -86,7 +87,7 @@ def interval(values):
 
 
 def cycles(pool):
-    w = many(pool, range(27000, 27040), 600)
+    w = many(pool, range(57000, 57040), 600)
     c = [cycle(x) for x in w if "error" not in x]
     col = lambda k: np.array([x[k] for x in c])
     fail = np.array([x["fail_by_debt"] for x in w])
@@ -100,14 +101,14 @@ def cycles(pool):
 
 
 def debt(pool):
-    return {f"min_worth={v}": summary(many(pool, range(27100, 27110), 480, min_worth=v)) for v in (0.4, 0.2, 0.1)}
+    return {f"min_worth={v}": summary(many(pool, range(57100, 57110), 480, min_worth=v)) for v in (0.4, 0.2, 0.1)}
 
 
 def switches(pool):
     out = {}
     for name, kw in {"all on": {}, "no lending": dict(credit=False), "no benefits": dict(benefit=0.0),
-                     "fixed rate": dict(fixed_rate=0.04)}.items():
-        w = many(pool, range(27200, 27208), 480, **kw)
+                     "fixed rate": dict(fixed_rate=0.04), "shops alike": dict(skill_spread=0.0)}.items():
+        w = many(pool, range(57200, 57208), 480, **kw)
         ok = [x for x in w if "error" not in x]
         out[name] = summary(w) | {"loans": float(np.mean([x["loans"].mean() for x in ok])),
                                   "machines": float(np.mean([x["machines"].mean() for x in ok])),
@@ -126,15 +127,15 @@ def twin(seed):
 
 
 def policy(pool):
-    d = np.array(pool.map(twin, range(27300, 27360), chunksize=1))
+    d = np.array(pool.map(twin, range(57300, 57360), chunksize=1))
     return {"P1_" + k + "_pct": interval(d[:, i]) for i, k in enumerate(("investment", "output", "price"))}
 
 
 def rules(pool):
     share = dict(spending_rule="assenza", wealth_share=0.05 / 3)
-    options = {"chosen": {}, "assenza price": dict(price_rule="assenza"), "assenza spending": share,
+    options = {"chosen": {}, "assenza price": dict(price_rule="assenza"), "caiani price": dict(price_rule="caiani"), "assenza spending": share,
                "assenza both": share | dict(price_rule="assenza")}
-    return {k: summary(many(pool, range(27400, 27408), 600, **kw)) for k, kw in options.items()}
+    return {k: summary(many(pool, range(57400, 57408), 600, **kw)) for k, kw in options.items()}
 
 
 def extreme(job):
@@ -155,7 +156,7 @@ def extreme(job):
     before = e.series("price")[-1]
     try:
         e.run(120)
-    except (ArithmeticError, np.linalg.LinAlgError) as error:
+    except (ArithmeticError, OverflowError, np.linalg.LinAlgError) as error:
         return {"error": repr(error)}
     u = e.series("unemployment")[120:]
     keep = [i for i, c in enumerate(e.COLUMNS) if c != "loan_rate"]
@@ -166,7 +167,7 @@ def extreme(job):
 
 def extremes(pool):
     names = ("deposits to a tenth", "bank capital gone", "output halved", "policy rate 20%", "90% out of work")
-    got = pool.map(extreme, [(n, s) for n in names for s in range(27500, 27504)], chunksize=1)
+    got = pool.map(extreme, [(n, s) for n in names for s in range(57500, 57504)], chunksize=1)
     out = {}
     for i, n in enumerate(names):
         g = got[4 * i:4 * i + 4]
@@ -175,21 +176,21 @@ def extremes(pool):
 
 
 def long(pool):
-    return summary(many(pool, range(28000, 28100), 1200))
+    return summary(many(pool, range(58000, 58100), 1200))
 
 
 RANGES = {
-    "debt_months": (3.0, 5.0), "machine_months": (6.0, 14.0), "wear": (0.004, 0.01), "target_use": (0.75, 0.95),
-    "invest_chance": (0.04, 0.2), "repay": (0.01, 0.03), "loan_markup": (1.0, 1.6), "risk_limit": (0.0005, 0.01),
-    "bank_capital": (0.08, 0.3), "resale": (0.25, 0.75), "benefit": (0.2, 0.6), "debt_correction": (0.002, 0.02),
-    "on_inflation": (1.1, 2.5), "rate_response": (0.0, 1.0), "income_share": (0.3, 0.5), "wealth_share": (0.06, 0.1),
-    "wage_patience": (18, 48), "layoffs": (0.0, 0.5), "skill_spread": (0.0, 0.2),
+    "debt_months": (1.5, 4.0), "machine_months": (6.0, 14.0), "wear": (0.012, 0.022), "target_use": (0.75, 0.95),
+    "invest_chance": (0.2, 0.5), "adjust": (0.25, 1.0), "min_worth": (0.0, 0.3), "repay": (0.01, 0.03), "loan_markup": (1.0, 1.6), "risk_limit": (0.0005, 0.01),
+    "bank_capital": (0.08, 0.3), "resale": (0.25, 0.75), "benefit": (0.2, 0.6), "debt_correction": (0.0005, 0.005), "tax_memory": (36.0, 240.0),
+    "on_inflation": (1.1, 2.5), "rate_response": (0.0, 1.0), "income_share": (0.33, 0.45), "wealth_share": (0.07, 0.1),
+    "wage_patience": (18, 48), "layoffs": (0.0, 0.5), "skill_spread": (0.0, 0.3), "skill_memory": (0.6, 0.9),
 }
 
 
 def region(pool):
     jobs = [(k, v) for k, pair in RANGES.items() for v in pair]
-    got = pool.map(world, [({k: v}, s, 480) for k, v in jobs for s in range(28200, 28204)], chunksize=1)
+    got = pool.map(world, [({k: v}, s, 480) for k, v in jobs for s in range(58200, 58204)], chunksize=1)
     return {f"{k}={v}": summary(got[4 * i:4 * i + 4]) for i, (k, v) in enumerate(jobs)}
 
 

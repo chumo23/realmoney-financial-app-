@@ -1,6 +1,6 @@
 # Simulation architecture
 
-**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1 only.** Later stages each need approval. Replaces v0.2, which was approved the same day for a narrower goal.
+**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1. Stage 2 was approved later the same day.** Stage 3 and later each need approval. Replaces v0.2, which was approved the same day for a narrower goal.
 
 ## Objective
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
@@ -120,7 +120,7 @@ Each stage starts with full specifications and ends with a test report for your 
 | Stage | Build | Must show before moving on |
 |---|---|---|
 | 1 (built, gate met 24 Dec 2026) | Households, firms, jobs, goods, shared ledger | Books balance. Prices respond to shortages. Stable for 100 virtual years. Safe parameter region mapped |
-| 2 (built, gate not met 24 Dec 2026) | Banks, loans, machines, failures, government, central bank | Cycles without scripted shocks. More failures in downturns. Investment swings more than output |
+| 2 (built and repaired 24 Dec 2026, gate missed by one mark) | Banks, loans, machines, failures, government, central bank | Cycles without scripted shocks. More failures in downturns. Investment swings more than output |
 | 3 | Share market built on company accounts | Prices follow company value loosely. Heavy tails and lasting turbulence. No free money |
 | 4 | Homes, rent and mortgages | Prices respond to supply, lending and rates. Cycles fade when price expectations are switched off |
 | 5 | Several banks, contagion, innovation | Rare but wide failures. Long-run growth |

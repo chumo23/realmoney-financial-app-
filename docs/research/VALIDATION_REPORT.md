@@ -245,3 +245,69 @@ The first row matters most, because that value is hypothetical. The second does 
 **Faults found while building.** Interest on government debt piled up inside the bank and starved households, which caused lasting depressions in trials. Fixed. Two more are described in the stopped first run above.
 
 Unit tests: all pass, 37 in total. Stage 1 results are unchanged by the stage 2 code, checked on one seed month by month.
+
+## Stage 2 repair: test plan, fixed 24 December 2026 before these tests were run
+**Changes, chosen on trial worlds (seeds 20 to 39).** Households use the published CAIANI16 spending values (0.38581 of income, 0.25 of deposits per quarter), which were found in a [conference version of the paper](https://www.siecon.org/sites/default/files/oldfiles/uploads/2015/10/Caiani.pdf). Shops differ in productivity as in US data (0.2, FOSTER08). A failed shop closes, its staff lose their jobs, and new owners start again with their own productivity. Machines age when idle. Shops price on normal output, so a slump squeezes profit. Every shop reviews its machines monthly and closes half the gap. Owners may leave net worth as low as 10%.
+
+All stage 2 marks above still apply, on seeds not used before. These are added:
+
+| ID | Test | Pass mark |
+|---|---|---|
+| F1 | Shop failures a year | 1% to 11.4%. The top is the highest yearly closure rate for Malaysian firms in 2017 to 2022 ([DOSM](https://www.dosm.gov.my/portal-main/release-content/business-demography-2022)), which includes closures that are not failures |
+| F2 | Most indebted quarter of shops against the least indebted | Fails at least 1.5 times as often |
+| F3 | Shop failures and output growth in the same quarter | Negative link, 95% interval below zero |
+| F4 | Investment swings against output | 2 to 8 times. US data give about 4.5, DOSI10's model about 5.8. Trials gave about 9, so a miss is expected |
+
+**Stopped second run.** The first repaired version passed F1 to F3 but failed E10a (67.5% of worlds) and F4 (10.6 times). It was stopped, and three things changed on trial worlds: machines last the 20 quarters used in CAIANI16, which makes investment a realistic share of output; starting prices cover full cost; and the bank keeps its profit while it is turning borrowers away. Without the last, a lending freeze could empty the economy. Starting debt became 2.5 months of income and owners may leave 5% net worth. The marks did not change, and the final run uses unused seeds.
+
+**Stopped third run.** This version passed F1 to F4 but was less stable: 38 of 40 worlds in one test and 7 of 8 in two others, and E10a reached 75%. It was stopped before the 100-year test. Taxes were rising during slumps to pay for benefits, which deepened them. The tax rate now follows benefit costs over 10 years instead of 3, and starting debt is 2.9 months of income. These were chosen on trial seeds 50 to 67. The marks did not change, and the final run again uses unused seeds.
+
+## Stage 2 repair: results, 24 December 2026
+Code: `research_prototype/run_stage2.py`. Numbers: `results_stage2_repaired.json`; the first version's numbers stay in `results_stage2.json`. **The gate is missed by one mark, E10a. P1 also missed. Uncalibrated and not empirically validated.**
+
+| ID | First version | Repaired version | Verdict |
+|---|---|---|---|
+| F1 Shop failures a year | 0.07% | 1.1% | Pass, near the lower limit |
+| F2 / E8a Most against least indebted quarter | About equal | 0.36% against 0.017% a month, 21 times | Pass |
+| E8b Failures as owners may leave 40%, 20%, 10% net worth | Wrong direction | 0.03%, 0.24%, 0.66% a year | Pass |
+| F3 Shop failures and output growth | Not measured | −0.10 (−0.12 to −0.09) | Pass, but weak |
+| E11 Failures and output level | −0.06 | −0.05 (−0.08 to −0.03). No month above 20% of firms | Pass, but weak |
+| F4 Investment swings against output | 24.9 times | 5.8 times (5.6 to 6.0) | Pass. US data about 4.5 |
+| E10a Investment swings more and consumption less, share of worlds | 85% | 82.5%. Consumption averages 0.87 times output (0.84 to 0.91) | **Fail**, mark 90% |
+| E10b Persistence of output | 0.78 | 0.72 (0.70 to 0.73) | Pass |
+| Size of output swings | 0.7% | 1.6% (1.58 to 1.69). ASSENZA15's US data: 1.7% | For information |
+| P1 Rate up 1 point | Investment −3.9%, output −0.29% | Investment −1.8% (−2.4 to −1.1). Output −0.13% (−0.45 to 0.20) | **Fail** for output |
+| P2 Inflation between 0% and 4% | All worlds | 95% of worlds, average 0.4% | Pass, below the 2% target |
+| E1 Accounting | No error | No error | Pass |
+| E6 Switches | Worked | No lending: the economy empties. No benefits: 3 of 8 worlds stable. Shops alike: output swings fall from 1.7% to 1.1%. Fixed rate: 1.5% against 1.7% with the rule | Pass |
+| E13 100 worlds of 100 years | 100 stable | 98 stable. Unemployment averages 1.8%, highest month 42.7% | Pass |
+| E14 Extreme conditions | One collapse | Ten years later: 35% unemployment after losing nine tenths of deposits, 65% after output per worker halves, 5% after bank capital is lost, 1% after a 20% rate, 2% after 90% lose their jobs | Pass, with two depressions |
+
+In one E14 world the average markup was undefined for two months because no shop had staff. That is a missing statistic, not an impossible balance.
+
+**Read these results with care.** This is the fourth version put to the final tests. Three earlier runs were stopped and the rules changed, each time with new seeds but the same marks. Repeated attempts make a pass easier to reach by luck, so work stopped here instead of adjusting again for E10a.
+
+**What the repair shows**
+- Realistic differences between shops now fit. They used to break the economy.
+- Lending and benefits are vital. Without either, most or all worlds collapse.
+- **The central bank still does not calm the economy**, and its effect on output cannot be told from zero.
+- Price rules from ASSENZA15 and CAIANI16 fail in all 8 worlds each when placed in this economy. The CAIANI16 rule was adapted to months by us, so this says our combination fails.
+- ASSENZA15's spending rule also works, with more shop failures (3.7% a year).
+- The former hypothetical spending numbers are replaced by published ones.
+
+**Safe settings.** 46 cases, 4 worlds of 40 years each. 38 were fully stable. The others:
+
+| Setting | Stable worlds | Average unemployment |
+|---|---|---|
+| `machine_months=14.0` | 3 of 4 | 25% |
+| `target_use=0.95` | 0 of 4 | 22% |
+| `min_worth=0.0` | 3 of 4 | 28% |
+| `risk_limit=0.0005` | 0 of 4 | 67% |
+| `bank_capital=0.08` | 0 of 4 | 58% |
+| `resale=0.25` | 2 of 4 | 51% |
+| `rate_response=1.0` | 3 of 4 | 3% |
+| `skill_spread=0.3` | 1 of 4 | 10% |
+
+The three with the highest unemployment all limit bank lending: low bank capital, a strict risk limit, and little recovered from failed shops. The likely reason is that shops then cannot replace machines, but this was not tested separately.
+
+Unit tests: 37 of 37 pass.

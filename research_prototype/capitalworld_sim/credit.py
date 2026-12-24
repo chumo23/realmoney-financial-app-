@@ -19,12 +19,23 @@ class CreditParams(EconomyParams):
     makers: int = 10
     spending_rule: str = "caiani"
     income_memory: float = 0.96 ** (1 / 3)
-    wealth_share: float = 0.08        # hypothetical, per month
+    income_share: float = 0.38581     # Caiani et al. (2016), Table 1
+    wealth_share: float = 0.25 / 3    # the same, quarterly value divided by three
     # Machines and investment, Assenza et al. (2015), quarterly values divided by three
     machine_months: float = 9.0       # months of one worker's output embodied in one work place
-    wear: float = 0.02 / 3
-    invest_chance: float = 0.25 / 3
+    wear: float = 1 / 60              # Caiani et al. (2016), 20 quarters of life
+    invest_chance: float = 1.0        # ADAPTED: every shop reviews its machines monthly
+    adjust: float = 0.5               # share of the gap to the wanted machines closed per purchase
     target_use: float = 0.85
+    invest_rule: str = "assenza"
+    profit_weight: float = 0.01       # Caiani et al. (2016), growth per quarter
+    use_weight: float = 0.02
+    normal_profit: float = 0.04345    # per quarter
+    normal_cost: bool = True          # spread interest over normal output, so slumps squeeze profit
+    fixed_wear: bool = True           # machines age even when idle
+    # Markup pricing, Caiani et al. (2016), each firm on average once a quarter
+    markup_spread: float = 0.0094 ** 0.5
+    stock_aim: float = 0.3            # months of sales, 0.1 of a quarter
     use_memory: float = 0.5 ** (1 / 3)
     makers_visited: int = 2
     # Credit, Assenza et al. (2015)
@@ -34,19 +45,20 @@ class CreditParams(EconomyParams):
     credit: bool = True
     # ADAPTED
     rate_response: float = 0.25       # Chirinko, Fazzari and Meyer (1999), capital and its user cost
-    min_worth: float = 0.2            # no dividend that leaves net worth below this share of assets
+    min_worth: float = 0.05            # no dividend that leaves net worth below this share of assets
     bank_capital: float = 0.2         # equity the bank keeps, as a share of loans
     resale: float = 0.5               # price of a failed firm's machines
-    skill_spread: float = 0.0         # spread of shops' productivity, as a log standard deviation
+    skill_spread: float = 0.2         # spread of shops' productivity, as a log standard deviation
     skill_memory: float = 0.8         # share of a productivity gap left after a year
     unpaid_fails: bool = True         # a firm that cannot pay wages, interest or repayments in full fails
-    layoffs: float = 0.0              # share of staff who lose their jobs when a firm fails
+    layoffs: float = 1.0              # share of staff who lose their jobs when a firm fails
     maker_buffer: float = 3.0         # months of pay that machine makers keep, as orders are irregular
     maker_memory: float = 0.9         # smoothing of irregular machine orders
     # Government: benefit share from Dosi et al. (2010); tax rule ADAPTED
     benefit: float = 0.4
-    debt_correction: float = 0.005
-    debt_months: float = 3.75         # government debt aimed at, in months of household income
+    tax_memory: float = 120.0         # months over which taxes catch up with benefit costs
+    debt_correction: float = 0.002
+    debt_months: float = 2.9         # government debt aimed at, in months of household income
     max_tax: float = 0.5
     # Central bank, yearly rates, Taylor (1993)
     neutral: float = 0.02
@@ -133,6 +145,8 @@ class CreditEconomy(Economy):
         self.machines = np.round(self.used / p.target_use).astype(np.int64)
         self.book = self.machines * START_PRICE // GOOD        # value at cost less wear
         self.month = 0
+        self.markup = np.full(F, 0.15)
+        self.cash_flow = np.zeros(F)
         self.base_output = self.output.copy()
         self.skill = np.where(self.is_shop, rng.normal(0, 1, F) * p.skill_spread, 0.0)
         self.inflation = p.target_inflation
@@ -154,6 +168,8 @@ class CreditEconomy(Economy):
         self.accounts.issued = int(self.accounts.households.sum() + firm_cash.sum()) + equity - int(loans.sum()) - debt
         self.accounts._open()
         self.rates = np.full(F, self.policy / 12 * p.loan_markup)
+        # Start prices where they cover full cost, so firms do not open with losses.
+        self.price = np.round(self.price / self.price.mean() * 1.08 * self.unit_cost()).astype(np.int64)
         self.net_worth = self._worth()
 
     # --- values ---------------------------------------------------------------------
@@ -174,7 +190,8 @@ class CreditEconomy(Economy):
         if not hasattr(self, "rates"):
             return labour
         per_worker = self.p.wear * self.place * self.machine_price() / GOOD
-        interest = self.rates * self.accounts.loans / np.maximum(self.staff(), 1)
+        places = np.maximum(self.p.target_use * self.machines / self.place, 1) if self.p.normal_cost else np.maximum(self.staff(), 1)
+        interest = self.rates * self.accounts.loans / places
         return labour + np.where(self.is_shop, per_worker + np.minimum(interest, self.wage), 0) * GOOD / (DAYS * self.output)
 
     def failure_odds(self, leverage):
@@ -187,6 +204,26 @@ class CreditEconomy(Economy):
         blocked = self.vacancy & self.is_shop & ((self.staff() + 1) * self.place > self.machines)
         self.vacancy &= ~blocked
         self.staffed_months[blocked] = 0       # still short of workers, so no reason to cut pay
+
+    def _markup_prices(self):
+        """Price is a markup on labour cost. The markup rises when stock is short and falls when it is ample."""
+        p, rng = self.p, self.rng
+        step = np.abs(rng.normal(0, p.markup_spread, p.firms))
+        turn = rng.random(p.firms) < 1 / 3
+        self.markup = self.markup * np.where(turn, np.where(self.stock < p.stock_aim * self.demand, 1 + step, 1 - step), 1)
+        return np.where(turn, (1 + self.markup) * self.unit_labour(), self.price)
+
+    def _wanted_machines(self, dear):
+        """Replacement plus growth that follows profit and machine use (Caiani et al., 2016)."""
+        p = self.p
+        value = np.maximum(self.book, 1)
+        profit = 3 * self.cash_flow / value
+        use = np.minimum(self.staff() * self.place / np.maximum(self.machines, 1), 1)
+        growth = p.profit_weight * np.clip((profit - p.normal_profit) / p.normal_profit, -5, 5)
+        growth += p.use_weight * (use - p.target_use) / p.target_use
+        moves = self.is_shop & (self.rng.random(p.firms) < 1 / 3)
+        size = np.maximum(self.machines, self.place)
+        return np.where(moves, (growth + 3 * p.wear) * size * dear, 0)
 
     def _borrow(self, need):
         """Lend what the bank's risk limit allows. Returns the amount lent to each firm."""
@@ -213,8 +250,12 @@ class CreditEconomy(Economy):
         # Dearer borrowing makes firms keep less spare capacity.
         yearly = 12 * p.wear + np.maximum(self.policy * p.loan_markup - self.inflation, -0.04)
         normal = 12 * p.wear + p.neutral * p.loan_markup
-        aim = self.used / p.target_use * (yearly / normal) ** -p.rate_response
-        want = np.where(moves, aim + p.wear / p.invest_chance * self.used - self.machines, 0)
+        dear = (yearly / normal) ** -p.rate_response
+        if p.invest_rule == "caiani":
+            want = self._wanted_machines(dear)
+        else:
+            gap = self.used / p.target_use * dear - self.machines
+            want = np.where(moves, p.adjust * gap + p.wear / p.invest_chance * self.used, 0)
         want = np.maximum(want, 0).astype(np.int64)
         orders = np.zeros(p.firms, np.int64)
         self.invested = 0
@@ -263,12 +304,14 @@ class CreditEconomy(Economy):
         self.unpaid = (repaid < due) | (interest < charged) | (paid < self.wage) & (staff > 0)
         gross = np.where(has_job, paid[self.employer], 0)
         books.post("wages", gross, -paid * staff)
-        wear = np.where(self.is_shop, np.minimum(staff * self.place, self.machines) * p.wear, 0)
+        wear = np.where(self.is_shop, self.machines if p.fixed_wear else np.minimum(staff * self.place, self.machines), 0) * p.wear
         worn = np.floor(wear).astype(np.int64)
         lost = np.floor(self.book * (worn / np.maximum(self.machines, 1))).astype(np.int64)
         self.machines -= worn
         self.book -= lost
         self.profit = self.income - interest - paid * staff - lost
+        flow = self.income - interest - paid * staff - repaid
+        self.cash_flow += (flow - self.cash_flow) / 3
         keep = np.ceil(np.where(self.is_shop, p.buffer, p.maker_buffer) * self.wage * staff).astype(np.int64)
         # Owners receive all spare cash, as in stage 1, unless that would leave the firm too indebted.
         safe = np.floor(self._worth() - p.min_worth / (1 - p.min_worth) * books.loans).astype(np.int64)
@@ -276,7 +319,8 @@ class CreditEconomy(Economy):
         share = self._to_owners(int(dividend.sum()))
         books.post("profits", share, -dividend)
         # The bank pays out everything above its capital target, bond interest included.
-        extra = books.equity - int(p.bank_capital * int(books.loans.sum()))
+        # While it turns borrowers away for lack of capital, it keeps its profit instead.
+        extra = books.equity - int(p.bank_capital * int(books.loans.sum())) if self.refused == 0 or not p.credit else 0
         if extra > 0:
             bank_share = self._to_owners(extra)
             books.post("bank dividend", bank_share, equity=-extra)
@@ -307,7 +351,7 @@ class CreditEconomy(Economy):
         books.post("taxes", -self.taxed, debt=-int(self.taxed.sum()))
         books.post("debt interest", equity=interest, debt=interest)
         base = max(int((gross + share).sum()), 1)
-        self.benefit_share += (int(self.benefits.sum() + interest) / base - self.benefit_share) / 36
+        self.benefit_share += (int(self.benefits.sum() + interest) / base - self.benefit_share) / p.tax_memory
         self.tax = float(np.clip(self.benefit_share + p.debt_correction * (books.debt / base - p.debt_months), 0, p.max_tax))
 
     def _failures(self):
@@ -338,6 +382,9 @@ class CreditEconomy(Economy):
             back[f] = working + price - covered
             books.post("failure: sale", -self._to_owners(price + working), back, loans=gone, equity=-lost)
             self.book[f] = price
+            if p.skill_spread:                       # new owners, new way of working
+                self.skill[f] = self.rng.normal(0, p.skill_spread) * self.is_shop[f]
+            self.markup[f] = max(self.markup[f], float(self.markup[:self.shops].mean()))
             if p.layoffs:
                 crew = np.flatnonzero(self.employer == f)
                 self.employer[crew[self.rng.random(crew.size) < p.layoffs]] = -1
@@ -368,7 +415,7 @@ class CreditEconomy(Economy):
             return
         price, output = self.series("price"), self.series("sold")
         inflation = self.inflation = price[-1] / price[-13] - 1
-        gap = np.log(output[-3:].mean() / output[-60:].mean())
+        gap = np.log(max(output[-3:].mean(), 1.0) / max(output[-60:].mean(), 1.0))   # safe if trade stops
         if p.fixed_rate is not None:
             return
         goal = p.neutral + inflation + (p.on_inflation - 1) * (inflation - p.target_inflation) + p.on_output * gap

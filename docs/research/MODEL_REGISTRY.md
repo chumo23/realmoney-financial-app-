@@ -1,19 +1,58 @@
 # Model registry
 
-**The eight stock and portfolio models and the architecture were approved by chumo on 24 December 2026** for a research prototype on simulated data. Nothing is calibrated or validated. Statuses are defined in `RESEARCH_POLICY.md`. Full specifications are in `MATHEMATICAL_SPECIFICATIONS.md`.
+> CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
 
-## Stocks and portfolios: approved for the prototype
+Statuses are defined in `RESEARCH_POLICY.md`. The new models and roles below are **proposals awaiting approval**. Nothing is calibrated or empirically validated.
 
-| ID | Purpose | Model | Main rivals | Why this one | Status |
+## The eight existing models under the new objective
+Six stay as they are or grow in importance. Two change role. None is discarded.
+
+| ID | Model | Suitable? | New role |
+|---|---|---|---|
+| FIN-01 | GJR-GARCH market index | Not as the source of prices, because it generates prices without buyers or sellers | **Benchmark.** Emergent share prices are compared with it |
+| FIN-02 | Factor model of shares | Not as the source of share returns, for the same reason | **Measuring tool.** Estimates each share's market sensitivity from emergent prices |
+| FIN-03 | Trading costs | Yes | Same, with a virtual fee schedule. The spread comes from the dealer |
+| PRT-01 | Performance measurement | Yes | Same |
+| PRT-02 | Long-term ranges | Yes | Same, using virtual history. Can be checked against many runs of the economy itself |
+| PRT-03 | VaR and CVaR | Yes | Same |
+| PRT-04 | Allocation | Yes | Same, as a comparison tool |
+| PRT-05 | Discounted cash flow | Yes, **more important** | How investors judge what a virtual company is worth |
+| Ledger | One-way sync and double entry | Yes, **more important** | Grows to cover every agent |
+
+FIN-01 and FIN-02 stay `APPROVED` for the prototype until this change of role is approved.
+
+## Proposed models for the virtual economy
+
+| ID | Mechanism | Proposed rule | Rival | Stage | Status |
 |---|---|---|---|---|---|
-| FIN-01 | Market index returns and volatility | GJR-GARCH(1,1) with Student-t shocks and a constant premium | GBM, GARCH, Heston, regime switching, agent-based | Captures heavy tails, clustering and larger reactions to falls; fits Malaysian studies; estimable from closing prices | APPROVED |
-| FIN-02 | Individual shares and correlations | Factor model with the FIN-01 market factor, no hidden excess return | DCC, copulas, independent shares | Correlations rise with market volatility without a separate contagion mechanism | APPROVED |
-| FIN-03 | Cost of trading | Dated fee schedule plus spread; optional impact term | Flat percentage, no cost | Fees are facts, not estimates | APPROVED (impact term UNVALIDATED, not built) |
-| PRT-01 | Performance measurement | Time-weighted return, volatility, Sharpe ratio, maximum drawdown | Money-weighted return | Removes the effect of real deposits and spending | APPROVED |
-| PRT-02 | Long-term wealth ranges | Stationary block bootstrap, with FIN-01 as cross-check | Normal Monte Carlo | Uses observed returns with few assumptions | APPROVED |
-| PRT-03 | Loss risk | CVaR beside VaR | VaR alone | Shows how bad the bad cases are | APPROVED |
-| PRT-04 | Allocation lessons | Equal weight as the standard; shrunk mean-variance as comparison | Plain mean-variance | Evidence does not support presenting optimised weights as better | APPROVED |
-| PRT-05 | Share valuation | Discounted cash flow with ranges | Multiples, single-point DCF | Transparent; output is a range | APPROVED |
+| ECO-01 | Goods prices and output | Adaptive price and quantity rule with shopper search [ASSENZA15] | Logit shoppers [GUALDI15]; markup rule [DOSI10] | 1 | PROPOSED |
+| ECO-02 | Jobs and wages | Search, posted wages, falling wage demands when unemployed [LENGNICK13] | Productivity-linked wage [DOSI10] | 1 | PROPOSED |
+| ECO-03 | Household spending | Smoothed income plus a share of savings [ASSENZA15] | Buffer stock [CARROLL97]; [LENGNICK13] rule | 1 | PROPOSED |
+| ECO-04 | Shared accounts | Stock-flow consistent ledger [CAIANI16, NIKZEZ17] | None acceptable | 1 | PROPOSED |
+| ECO-05 | Machines and investment | Capacity-driven investment [ASSENZA15] | Profit and capacity [CAIANI16] | 2 | PROPOSED |
+| ECO-06 | Credit | Rate rises with debt, lending limited by bank capital [ASSENZA15] | Debt-to-sales limit [DOSI10] | 2 | PROPOSED |
+| ECO-07 | Failure and entry | Negative net worth means exit; lenders bear losses [ASSENZA15, RICCETTI12] | Threshold rule [GUALDI15] | 2 | PROPOSED |
+| ECO-08 | Interest rate | Smoothed Taylor rule [TAYLOR93, MCNELIS23] | Fixed rate | 2 | PROPOSED |
+| ECO-09 | Taxes and benefits | Simple tax and unemployment benefit [CAIANI16, DOSI10] | No government | 2 | PROPOSED |
+| MKT-01 | Share prices | Switching investors and a dealer [FRANKE12, WESTER12] | Order book [CHIARELLA09]; FIN-01 | 3 | PROPOSED |
+| MKT-02 | Borrowing by investors | Loan limits and forced sales [THURNER12] | None | 5 | CANDIDATE |
+| HOU-05 | Homes, rent, mortgages | Bids and offers with loan limits [BAPTISTA16] | HOU-01 price equation | 4 | PROPOSED |
+| ECO-10 | Innovation and growth | Research, imitation and competition [DOSI10] | Solow trend | 5 | CANDIDATE |
+| ECO-11 | Bank contagion | Losses pass between banks [GAIKAP10] | One bank | 5 | CANDIDATE |
+
+**Mechanisms still without a chosen rule:** supply chains between firms, imports and exchange rates, population and careers, insurance, and property vacancy.
+
+## Earlier candidates and what happens to them
+| ID | Now |
+|---|---|
+| MAC-01 | Replaced by the ECO models. A VAR becomes a comparison tool |
+| MAC-02 | Becomes ECO-08 |
+| MAC-03 Phillips curve | Dropped as an equation, because inflation must emerge. It becomes a pattern to test for |
+| MAC-04 Exchange rate | Parked. The first economy is closed |
+| MAC-05, MAC-06 | Become ECO-10 and ECO-05 |
+| BUS-01 to BUS-05 | Replaced by ECO-01, 02, 05 and 07. Logit demand and the Altman warning score stay as options |
+| HOU-01, HOU-02 | Benchmarks for HOU-05. HOU-03, the mortgage formula, is kept |
+| PFN-01 to PFN-03 | Alternatives for ECO-03, careers, and player feedback only |
 
 ## Price and volatility models compared
 
@@ -21,37 +60,14 @@
 |---|---|---|---|---|---|---|
 | Geometric Brownian Motion | No | No | No | No | Trivial | BENCHMARK |
 | GARCH(1,1), normal | Partly | Yes | No | Weak | Easy | BENCHMARK |
-| **GJR-GARCH, Student-t** | Yes | Yes | Yes | Through tails and volatility | Easy | **APPROVED** |
+| **GJR-GARCH, Student-t** | Yes | Yes | Yes | Through tails and volatility | Easy | APPROVED, proposed to become BENCHMARK |
 | Heston | Yes | Yes | Yes | Partly | Hard, volatility is hidden | REJECTED for now, no option pricing needed |
 | Merton jump-diffusion | Yes | No | No | Yes, as single jumps | Moderate, rare events | REJECTED, conflicts with intraday crash evidence and double-counts |
 | Two-regime switching | Partly | Yes, through regimes | No | Partly | Moderate | BENCHMARK |
 | Regime-switching GARCH | Yes | Yes | Possible | Yes | Hard | CANDIDATE if FIN-01 fails on crashes |
-| Agent-based (Franke and Westerhoff) | Yes | Yes | Not by design | Emerges | Hard, simulation-based | CANDIDATE for a separate "how bubbles form" lesson |
+| Agent-based (Franke and Westerhoff) | Yes | Yes, longest memory | Not by design | Emerges | Hard, simulation-based | **PROPOSED as MKT-01**, the source of prices |
 
 The table combines source findings with properties that follow from the equations. Properties of our fitted versions will be tested, not assumed.
-
-## Other areas: shortlist only, each needs a full review
-
-| ID | Mechanism | Leading candidate | Benchmark | Status |
-|---|---|---|---|---|
-| MAC-01 | Integrated economy | Stock-flow consistent core with household and firm groups | VAR; full agent-based | CANDIDATE |
-| MAC-02 | Policy rate | Smoothed Taylor rule, Malaysian estimates | Constant rate | CANDIDATE |
-| MAC-03 | Inflation | Expectations-augmented Phillips curve with import prices | Four-quarter average | CANDIDATE, evidence conflicts |
-| MAC-04 | Exchange rate | Random walk | Interest parity | CANDIDATE |
-| MAC-05 | Growth | Solow trend for potential output | Fixed trend | CANDIDATE |
-| MAC-06 | Business investment | Profit rate and capacity use | Accelerator | CANDIDATE, contested in the literature |
-| BUS-01 | Demand | Logit demand with price sensitivity | Constant elasticity | CANDIDATE |
-| BUS-02 | Production | Cobb–Douglas | Fixed proportions | CANDIDATE |
-| BUS-03 | Pricing | Differentiated Bertrand | Markup on cost; Cournot | CANDIDATE |
-| BUS-04 | Inventory and queues | Newsvendor; multi-server queue | Fixed stock rule | CANDIDATE |
-| BUS-05 | Failure | Running out of cash; Altman score shown as a warning only | None | CANDIDATE |
-| HOU-01 | House prices | Momentum plus correction to fundamentals | Random walk with drift | CANDIDATE, no Malaysian parameters |
-| HOU-02 | Fundamental value | User cost of housing | Rent multiple | CANDIDATE |
-| HOU-03 | Mortgage | Standard reducing-balance formula | None needed | CANDIDATE |
-| HOU-04 | Vacancy | None selected | None | UNVALIDATED |
-| PFN-01 | Household spending | Income-group spending rates, buffer-stock later | Fixed saving rate | CANDIDATE |
-| PFN-02 | Income and skills | Mincer earnings equation | Flat growth | CANDIDATE |
-| PFN-03 | Player bias feedback | Prospect theory, feedback only | Expected utility | CANDIDATE |
 
 ## Version history
 | Date | Change |
@@ -60,3 +76,4 @@ The table combines source findings with properties that follow from the equation
 | 2026-12-24 | v0.2, references matched, valuation source added, risk test tightened. No model choice changed |
 | 2026-12-24 | v0.3, eight models approved, prototype 0.1.0 built and tested on simulated data |
 | 2026-12-24 | PRT-02 v0.2, uncertainty about the average return added after test V9 showed ranges that were too narrow |
+| 2026-12-24 | v1.0 proposal, objective changed to an independent virtual economy. FIN-01 and FIN-02 change role, 14 new models proposed |

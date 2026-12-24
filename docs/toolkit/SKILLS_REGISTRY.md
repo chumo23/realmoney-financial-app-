@@ -235,7 +235,7 @@ Each skill is tested on two or three sample requests, including one where it sho
 | Purpose | Build the virtual economy from interacting agents |
 | Activates when | Work on companies, consumers, investors, banks or markets as agents, once the model is APPROVED |
 | Workflow | Look for an established model and open-source code first → write the agent rules with sources → small model → balance checks → emergent behaviour tests → sensitivity |
-| Required tools | NumPy, SALib, Mesa (needs approval) |
+| Required tools | NumPy, SALib |
 | Inputs | Rules with evidence labels |
 | Outputs | Model description and test results |
 | Validation | Same seed gives the same run; accounts balance |

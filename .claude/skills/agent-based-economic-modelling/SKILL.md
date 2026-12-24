@@ -30,7 +30,7 @@ Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, 
 - Keep decision rules few, and source each one.
 
 ## Required tools
-NumPy, SALib, Mesa (needs approval). If one is not in the approved install list, ask the owner before adding it.
+NumPy, SALib. If one is not in the approved install list, ask the owner before adding it.
 
 ## Inputs
 Rules with evidence labels. If an input is missing, stop and name it.

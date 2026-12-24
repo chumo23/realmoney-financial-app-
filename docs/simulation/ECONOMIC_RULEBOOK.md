@@ -1,6 +1,18 @@
 # Economic rulebook
 
-**Proposal v0.1, 24 December 2026.** Rules are `ACCOUNTING` unless marked.
+**Proposal v1.0, 24 December 2026.** Rules are `ACCOUNTING` unless marked.
+
+> CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
+
+## 0. Rules of the virtual economy (proposed)
+1. **Nothing important is scripted.** Prices, wages, profits, failures and cycles come from decisions by households, firms, banks and investors.
+2. **No one can spend money they do not have**, unless someone lends it.
+3. **Every price needs a buyer and a seller**, or a dealer who takes the other side and bears the risk.
+4. **Firms can fail**, including yours. Owners lose their stake first, then lenders.
+5. **No agent knows the future.** They use past information and limited search.
+6. **You follow the same rules as everyone else.** There is no bonus or penalty for being the player.
+7. **Scenarios change causes, not results.** A scenario may cut productivity or tighten lending. It may not set a share price or an inflation rate.
+8. **Every parameter is labelled** with its source, or as uncalibrated with a reason and a tested range.
 
 ## 1. Real life to virtual world, one way only
 
@@ -46,7 +58,8 @@ This can never read as "you should not have paid that bill".
 - Leverage and short selling are off until their rules are researched.
 
 ## 5. Scenario rules
-- A scenario sets starting conditions and shocks from the historical record or published estimates, with its source.
+- No scenario needs real market data.
+- A scenario sets starting conditions and shocks from published research or a documented hypothetical value.
 - "Technological breakthrough" is `UNVALIDATED` until research supports its size and timing.
 - Players see that a scenario is hypothetical before it starts and in its results.
 

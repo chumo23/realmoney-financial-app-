@@ -86,7 +86,7 @@
 | Polars | Open source | **Optional** | Fast, but a second table library adds conversion bugs. DuckDB covers large files |
 | linearmodels | Open source | **Optional** | No proposed model needs panel data yet |
 | Riskfolio-Lib | Open source | **Optional** | Useful as an independent check, not as the engine. A new major version came out two days ago |
-| Mesa | Open source | **Optional** | Now the leading candidate for the agent-based economy, as an option beside plain NumPy. The model thread compares them, and the owner approves before it is installed |
+| Mesa | Open source | **Optional** | The proposed virtual economy design uses plain NumPy and does not need it. Not installed. Adding it later needs the owner’s approval |
 | SimPy | Open source | **Optional** | Add when the business models are approved |
 | PyMC | Open source | **Optional** | Heavy, and slow without a C compiler. Add when a model needs priors |
 | QuantLib | Open source | **Optional** | Large and complex. No proposed model needs it |
@@ -1767,7 +1767,7 @@
 | Overlap with existing tools | None |
 | CapitalWorld use cases | Agent-based comparison model and “how bubbles form” lesson |
 | Alternatives | Plain NumPy |
-| Recommendation | Now the leading candidate for the agent-based economy, as an option beside plain NumPy. The model thread compares them, and the owner approves before it is installed |
+| Recommendation | The proposed virtual economy design uses plain NumPy and does not need it. Not installed. Adding it later needs the owner’s approval |
 | Verification status | PyPI metadata read; Windows + Python 3.13 resolution tested |
 
 #### SimPy: Optional

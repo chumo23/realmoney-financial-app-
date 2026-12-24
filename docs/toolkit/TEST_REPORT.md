@@ -26,6 +26,17 @@
 | Claude's Read tool outside the project, and on `data/private/` | Refused, as intended |
 | Custom skills | All 27 load |
 
+## Retest after the two fixes
+Run on the PC the same day, on local commit `795f11e`. Only the affected checks were repeated.
+
+| Check | Result |
+|---|---|
+| Pyright | Pass, 0 errors |
+| data.gov.my and Bank Negara requests | Pass, 2 of 2 |
+| GJR-GARCH, CVXPY and encrypted database | Pass, 4 of 4 |
+| Ruff | Pass |
+| Custom skills | All 27 have valid headers and matching names |
+
 ## Not tested
 - Whether shell commands can reach files outside the project. They can, by design of Windows without a sandbox.
 - The local model with the network off.

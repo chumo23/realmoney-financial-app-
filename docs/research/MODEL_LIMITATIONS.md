@@ -6,6 +6,9 @@
 - Combining separately tested models creates a new model. The combination needs its own validation.
 - Much of the evidence is from the United States and Europe. Transfer to Malaysia is an assumption until tested.
 
+- The virtual economy follows published rules, but its parameter values are hypothetical until calibrated. It shows how things can work, not how Malaysia works.
+- Agent-based economies can collapse after small parameter changes, and different rules can give similar results.
+
 ## Stocks and portfolios
 | Model | Main limitation | What the player is told |
 |---|---|---|
@@ -24,8 +27,8 @@
 
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.
-- 49 of 64 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
-- 35 were read in text or substantial extract, through an automated page reader. 19 were read as an abstract, record page or reliable description. 10 were only located or are still to be looked up.
+- 63 of 81 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
+- 48 were read in text or substantial extract, through an automated page reader. 19 were read as an abstract, record page or reliable description. 14 were only located or are still to be looked up.
 - Several Malaysian papers could not be opened.
 
 ## Mechanisms marked UNVALIDATED

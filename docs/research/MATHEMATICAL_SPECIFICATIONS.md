@@ -1,6 +1,6 @@
 # Mathematical model specifications
 
-**Version 0.3, 24 December 2026. Approved for a research prototype on simulated data.** The prototype is in `research_prototype/`. Eight specifications cover the stocks and portfolios build. Models in other areas will each get one before they are built.
+**Version 0.3, 24 December 2026. Approved for a research prototype on simulated data.** The prototype is in `research_prototype/`. **Under the revised objective, FIN-01 becomes a benchmark and FIN-02 a measuring tool, if approved.** Their equations do not change. Eight specifications cover the stocks and portfolios build. The ECO, MKT and HOU models in the registry each get a full specification at the start of their stage.
 
 Bracketed codes refer to `references.csv`. Labels such as `PUBLISHED` and `ADAPTED` are defined in `RESEARCH_POLICY.md`. Where a source's equations were garbled in extraction, the form shown is the standard one and must be checked against the PDF before coding. No parameter below is a calibrated value.
 

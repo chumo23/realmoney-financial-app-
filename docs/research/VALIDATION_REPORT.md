@@ -1,6 +1,6 @@
 # Validation report
 
-**No model is validated.** The tests that need no real prices have been run on simulated data. Tests and pass marks are fixed here before results are seen. Pass marks are our design choices and are open to your changes before testing starts.
+**No model is validated.** The tests that need no real prices have been run on simulated data. Under the revised objective, tests V2 to V8 on Bursa prices are parked, and behaviour tests E1 to E14 take their place. Tests and pass marks are fixed here before results are seen. Pass marks are our design choices and are open to your changes before testing starts.
 
 | ID | Test | Applies to | Pass mark |
 |---|---|---|---|
@@ -25,6 +25,26 @@ Benchmarks for V2 to V6 are GBM, GARCH(1,1) and two-regime switching. If a bench
 **V9b, fixed on 24 December 2026 before its final test:** the corrected PRT-02 passes if its 90% range holds 86% to 94% of outcomes in every setting, using 2,400 simulated worlds that were not used while developing the fix. Settings: 15 or 30 years of history, 6 or 24 month blocks, 10 or 30 years ahead. Development runs on other worlds, with 30 years of history, had already shown 87% to 89%, so this mark confirms the fix and is not a blind prediction. The 15-year settings had not been tried.
 
 **Change on 24 December 2026, before any test was run:** V10 now needs at least 1,000 days. These tests have low power on short samples [LOPEZ33]. By our calculation, 250 days would catch a 5% threshold that is really breached 7% of the time only 30% of the time. With 1,000 days this rises to 75%.
+
+## Behaviour tests for the virtual economy (proposed)
+These replace matching real prices as the main test. Every test uses at least 100 seeds, reports the spread, and is fixed in detail before its stage is run. Passing means the behaviour makes economic sense. It is **not** empirical validation.
+
+| ID | Your criterion | What must be seen | Compared with | Stage |
+|---|---|---|---|---|
+| E1 | Accounting consistency | Every balance exact on every step | Identity | All |
+| E2 | Supply and demand | A supply cut raises price and lowers quantity; a demand rise raises both | Theory | 1 |
+| E3 | Price formation | Prices settle in a band, and the spread between sellers narrows with more shopping around | LENGNICK13, GUALDI15 | 1 |
+| E4 | Market competition | More sellers mean lower markups. Firm sizes are skewed | DOSI10, AXTELL01 | 1, 5 |
+| E5 | Business profitability | Efficient firms earn more and grow. Profits are not guaranteed | DOSI10 | 1, 2 |
+| E6 | Feedback loops | Switching off a link removes its effect and nothing else | FAGIOLO19 | All |
+| E7 | Liquidity | Prices move more when dealers or lenders have less capital | THURNER12 | 3 |
+| E8 | Credit and debt | More debt means a higher rate and more failures | ASSENZA15 | 2 |
+| E9 | Volatility | Heavy tails, and turbulence that lasts beyond 100 days | FRANKE12, CONT01 | 3 |
+| E10 | Economic cycles | Investment swings more than output, consumption less | DOSI10, STOWAT99 | 2 |
+| E11 | Bankruptcy | Failures rise in downturns and do not all happen at once in normal times | ASSENZA15, GUALDI15 | 2 |
+| E12 | Contagion | Usually contained, occasionally widespread | GAIKAP10 | 5 |
+| E13 | Long-term stability | 100 virtual years without collapse or explosion in at least 95% of seeds, inside the chosen parameter region | GUALDI15 | All |
+| E14 | Extreme conditions | No impossible values. Any safety stop is reported | None | All |
 
 ## Results
 ### Prototype 0.1.0 on simulated data, 24 December 2026
@@ -58,6 +78,25 @@ Compared with GBM, FIN-01 produced heavy tails (daily excess kurtosis 3.98 again
 **Verdict: seven of eight settings pass. One fails**, because 94.2% is just above the 94% limit set beforehand, so the range is slightly too wide. The method was not adjusted afterwards. We will use 6 month blocks as the default and avoid 24 month blocks with under 30 years of history.
 
 **What this does not show.** In these worlds the true average return never changes. Real markets may not be so stable, and the real-data part of V9 is still to run. Unit tests: 20 of 20 passed. All other results are unchanged from 0.1.0.
+
+### Study: turbulence and extreme starts, 24 December 2026
+We ran the published Franke and Westerhoff trader model with its US parameters, and compared it with FIN-01 at its made-up test values. 300 markets of 5,000 days each.
+
+| Measure | Trader model | FIN-01 |
+|---|---|---|
+| Daily volatility | 0.98% | 1.00% |
+| Link between move sizes after 1 day | 0.15 | 0.17 |
+| After 20 days | 0.12 | 0.10 |
+| **After 100 days** | **0.050** | 0.009 |
+| Excess kurtosis | 1.8 | 4.1 |
+| Tail index, lower means heavier | 3.8 | 3.4 |
+
+- **Turbulence memory:** much better in the trader model. This is the main weakness of FIN-01.
+- **Heavy tails:** weaker in the trader model. Borrowing by investors is the candidate fix [THURNER12].
+- **Extreme starts:** starting with prices far from value, up to 5 log units, gave no impossible prices, because the model works in log prices. Correction was very slow, though: after 1,000 days a gap of 5 was still 1.5. This is a different stress from FIN-01's ten-times volatility test, so the two are not directly comparable.
+- **Long-term ranges:** the 0.2.0 correction still applies. In the virtual economy it can be checked against many runs, where the true spread is known.
+
+The comparison depends on FIN-01's test values, which were not fitted to the same data. Script: `research_prototype/study_trader_market.py`.
 
 ### Equation checks
 Equation checks on simulated numbers only, 24 December 2026:

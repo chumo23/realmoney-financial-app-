@@ -1,8 +1,8 @@
 # Literature review
 
-**Version 0.2, 24 December 2026.** Stocks and portfolios are reviewed in depth. Other areas are surveyed enough to design the architecture and need their own review before any of their models is built. Bracketed codes refer to `references.csv`, which records how closely each source was read. Text was read through an automated page extractor, so equations need a check against the PDF before implementation.
+**Version 1.0, 24 December 2026.** Sections 1 to 6 were written for the earlier goal and remain useful as benchmarks. Section 7 covers the virtual economy. Each stage still needs a fuller review before it is built. Bracketed codes refer to `references.csv`, which records how closely each source was read. Text was read through an automated page extractor, so equations need a check against the PDF before implementation.
 
-This is a targeted review, not a systematic one. Papers were found by web search, so relevant work may be missing. 49 of 64 references were matched to Crossref or OpenAlex, and OpenAlex flags none of the 42 it could check as retracted. One, [CAIANI16], has a corrigendum that must be read before use.
+This is a targeted review, not a systematic one. Papers were found by web search, so relevant work may be missing. 63 of 81 references were matched to Crossref or OpenAlex, and OpenAlex flags none of the 42 it could check as retracted. One, [CAIANI16], has a corrigendum that must be read before use.
 
 ## 1. Stock prices and returns
 
@@ -69,5 +69,24 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 - **House prices** show inertia [CASHIL89]. In 62 US cities, average estimates were 0.33 for momentum and 0.25 for correction toward fundamental value [CAPOZZA04]. We found no comparable Malaysian estimate. One Malaysian study has 25 annual observations and reports no coefficients [ZAINI26].
 - **Business.** Demand estimation [BLP95] and distress prediction [ALTMAN17] were located but not read.
 
-## 7. Gaps to close
+## 7. Building an independent virtual economy
+**A small economy can produce cycles by itself.** Lengnick's model [LENGNICK13] has 1,000 households and 100 firms with simple rules. Cycles, a link between inflation and unemployment, and skewed firm sizes emerge without outside shocks. It has no banks, failures or growth.
+
+**Credit and machines add deep crises.** Assenza and co-authors [ASSENZA15] add capital goods and lending. In their tests, only the full model produced deep crises. Its investment was too volatile, at 15.3 against 7.5 in the data.
+
+**Growth and competition.** Dosi and co-authors [DOSI10] reproduce a long list of facts about firms and business cycles, but do not model financial markets.
+
+**Stability is not guaranteed.** Gualdi and co-authors [GUALDI15] show that a small change in how fast firms hire and fire can move unemployment from near zero to near total. Near the edge, small events become large ones.
+
+**Share prices from traders.** The Franke and Westerhoff model [FRANKE12] fits US data on heavy tails and turbulence with two kinds of trader. An order book model [CHIARELLA09] gives more detail at a higher cost, and gave larger gains than losses in some settings, the opposite of real markets. Borrowing by investors [THURNER12] is a separate route to crashes: forced sales feed on themselves.
+
+**Linking shares and the economy** can destabilise both [WESTER12].
+
+**Property.** A Bank of England model [BAPTISTA16] with 10,000 households produces booms and busts. They almost vanish when buyers stop projecting past price growth. It has no foreclosures.
+
+**Contagion.** Better-connected banks share small losses, but a rare failure can then spread widely [GAIKAP10].
+
+**How to judge such models.** Matching known patterns is a minimum and does not prove the mechanism is right [FAGIOLO19]. The field's leading survey says that estimating large economic agent-based models "is in its infancy" [AXTFAR25].
+
+## 8. Gaps to close
 1. Read the original of [MARKO52]. 2. Read other sources at level `A`, `B` or `U` before relying on them. 3. Malaysian equity premium, small-cap costs and factor returns. 4. Malaysian house price dynamics, vacancy and rent. 5. Full reviews for business, housing and human capital. 6. Liquidity, price discovery and sentiment, which have only been touched on.

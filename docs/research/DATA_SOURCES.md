@@ -1,5 +1,7 @@
 # Data sources
 
+**The virtual economy needs none of these to run.** On 24 December 2026 the owner ruled out buying market data or contacting Bursa Malaysia at this stage. Public sources below are for optional calibration and comparison. Bursa entries are kept for the record only.
+
 **Nothing has been downloaded yet.** Direct downloads from these sites are blocked in the current workspace. "Seen" means the source's own page was read on 24 December 2026.
 
 | Source | Use | Terms | Status |

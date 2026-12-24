@@ -16,7 +16,10 @@
 | Spending from extra income | 0.81 down to 0.25 | Malaysia, 2009/10 | MURUG13 | Cross-section, old |
 | House price momentum and correction | 0.33 and 0.25 | 62 US cities, 1979 to 1995 | CAPOZZA04 | Gives a damped cycle of about 18 years by our calculation. Not Malaysian |
 
-## Plan for stocks and portfolios
+## Approach for the virtual economy
+Parameters start from published models and are labelled `UNCALIBRATED`. For each one, record the source value, the chosen value, the reason and a tested range. Public statistics may later narrow the ranges.
+
+## Earlier plan for stocks and portfolios (parked: needs price data)
 1. Obtain licensed daily total returns for the KLCI and its shares, including delisted ones.
 2. Split the data by date: fit, tune, and a final test period that is opened once.
 3. Fit FIN-01 on three windows: all data, from 2000, and the last 10 years. Report differences.

@@ -2,7 +2,17 @@
 
 ## Research-driven simulation principle
 
-CapitalWorld is an educational simulation built on evidence, not an entertainment game with invented economics.
+**CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.**
+
+This is the owner's permanent objective (24 December 2026).
+
+- Simulate how markets work, not how a particular market performed. Companies, prices, cycles and failures must emerge from interacting households, firms, banks and investors.
+- The core must run without Bursa Malaysia data, paid data or live prices. Do not buy data or contact Bursa.
+- Public data may be used only to calibrate and compare. Label untested parameters `uncalibrated`.
+- Judge the economy by whether its behaviour makes economic sense, not by whether it matches real prices. Never claim empirical validation without evidence.
+- Check established models and open-source implementations before designing a mechanism.
+- Build in the order of the roadmap in `docs/simulation/SIMULATION_ARCHITECTURE.md`. Each stage needs the owner's approval.
+
 
 - Never invent economic formulas, returns, appreciation rates, papers, DOIs or data.
 - Before proposing or coding any economic feature, read `docs/research/MODEL_REGISTRY.md` and `docs/research/RESEARCH_POLICY.md`.

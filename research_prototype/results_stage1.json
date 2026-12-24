@@ -1,0 +1,476 @@
+{
+ "extreme": {
+  "money x10": {
+   "all_finite": true,
+   "unemployment_peak_and_last_year": [
+    0.017000000000000015,
+    0.0
+   ],
+   "price_level_after_10_years": 1.305738327185095
+  },
+  "money /10": {
+   "all_finite": true,
+   "unemployment_peak_and_last_year": [
+    0.995,
+    0.7510416666666667
+   ],
+   "price_level_after_10_years": 0.5829153535615966
+  },
+  "output halved": {
+   "all_finite": true,
+   "unemployment_peak_and_last_year": [
+    0.017000000000000015,
+    0.0007500000000000008
+   ],
+   "price_level_after_10_years": 2.328931946403283
+  },
+  "90% out of work": {
+   "all_finite": true,
+   "unemployment_peak_and_last_year": [
+    0.867,
+    0.02225000000000002
+   ],
+   "price_level_after_10_years": 1.0363897415705186
+  },
+  "no stock": {
+   "all_finite": true,
+   "unemployment_peak_and_last_year": [
+    0.03600000000000003,
+    0.02585416666666669
+   ],
+   "price_level_after_10_years": 1.0191044166016017
+  },
+  "one seller": {
+   "all_finite": true,
+   "unemployment_peak_and_last_year": [
+    0.997,
+    0.9927291666666667
+   ],
+   "price_level_after_10_years": 0.5047046361353291
+  }
+ },
+ "supply": {
+  "E2a_price_pct_low_mean_high": [
+   3.354,
+   4.322,
+   5.289
+  ],
+  "E2a_sold_pct_low_mean_high": [
+   -10.435,
+   -10.316,
+   -10.198
+  ]
+ },
+ "replication": {
+  "R1_months_inside_0_4.3pct": 0.999,
+  "mean_unemployment": 0.009846333333333342,
+  "highest_unemployment": 0.049000000000000044,
+  "R2_months_unmet_below_0.03pct": 0.61375,
+  "R3_median_share_repricing": 0.04,
+  "R4_median_size_skew": 0.6794924646129981,
+  "R5_phillips_negative_worlds": 10,
+  "R5_beveridge_negative_worlds": 10,
+  "R5_mean_links": [
+   -0.20762316767864303,
+   -0.7915893182273299
+  ],
+  "R6_unemployment_without_falling_demands": 0.29440625,
+  "R7_money_up_50pct_price_output_change": [
+   0.4749198704321842,
+   0.00045974882327562416
+  ]
+ },
+ "money": {
+  "E2b_output_years_1_4": [
+   0.813,
+   0.918,
+   1.024
+  ],
+  "E2b_price_years_5_10": [
+   2.403,
+   2.823,
+   3.244
+  ]
+ },
+ "rules": {
+  "E3_search_0.05": {
+   "spread": 0.019025047718695644,
+   "months_in_band": 1.0
+  },
+  "E3_search_0.25": {
+   "spread": 0.013325745586882046,
+   "months_in_band": 1.0
+  },
+  "E3_search_0.5": {
+   "spread": 0.012242168414430986,
+   "months_in_band": 1.0
+  },
+  "E4_firms_50": {
+   "markup": 2.0146653331621605,
+   "worlds_right_skewed": 1.0,
+   "unemployment": 0.0005363888888888893
+  },
+  "E4_firms_100": {
+   "markup": 1.2231227908166495,
+   "worlds_right_skewed": 1.0,
+   "unemployment": 0.007905000000000008
+  },
+  "E4_firms_200": {
+   "markup": 1.1533484195256527,
+   "worlds_right_skewed": 1.0,
+   "unemployment": 0.04071027777777781
+  },
+  "E5": {
+   "worlds_more_staff_and_profit": 1.0,
+   "mean_staff_ratio": 1.8124301261132427,
+   "mean_profit_ratio": 2.580320899446932
+  },
+  "E6_off_price_search": {
+   "errors": 0,
+   "spread": 0.021816708313075223,
+   "wage_range": 9.239409259999995,
+   "job_moves": 64025.0,
+   "unemployment": 0.007738194444444451
+  },
+  "E6_off_wages": {
+   "errors": 0,
+   "spread": 0.018829050600899715,
+   "wage_range": 0.0,
+   "job_moves": 0.0,
+   "unemployment": 0.026036111111111135
+  },
+  "E6_off_job_moves": {
+   "errors": 0,
+   "spread": 0.03649901801843968,
+   "wage_range": 2.9474598349116192,
+   "job_moves": 0.0,
+   "unemployment": 0.030313194444444472
+  }
+ },
+ "long": {
+  "E1_accounting_errors": 0,
+  "E13_share_stable": 1.0,
+  "unemployment_mean_max": [
+   0.009030616666666673,
+   0.05300000000000005
+  ],
+  "price_low_high": [
+   1.00496402,
+   1.0507992800000001
+  ]
+ },
+ "map": {
+  "price_search=0.05": {
+   "stable": 1.0,
+   "unemployment": 0.007881250000000008,
+   "peak": 0.03600000000000003,
+   "markup": 1.2386039570512897,
+   "unmet": 0.00020381242212805822
+  },
+  "price_search=1.0": {
+   "stable": 1.0,
+   "unemployment": 0.016598611111111126,
+   "peak": 0.061000000000000054,
+   "markup": 1.1822449669559272,
+   "unmet": 0.008349040444390061
+  },
+  "shortage_search=0.05": {
+   "stable": 1.0,
+   "unemployment": 0.015135416666666682,
+   "peak": 0.05400000000000005,
+   "markup": 1.1909721358153125,
+   "unmet": 0.00645673676395486
+  },
+  "shortage_search=1.0": {
+   "stable": 1.0,
+   "unemployment": 0.007693055555555562,
+   "peak": 0.040000000000000036,
+   "markup": 1.2348069497048415,
+   "unmet": 1.3053359752991476e-05
+  },
+  "job_visits=1": {
+   "stable": 1.0,
+   "unemployment": 0.03709583333333335,
+   "peak": 0.09899999999999998,
+   "markup": 1.2132689896901931,
+   "unmet": 5.561091763414225e-05
+  },
+  "job_visits=15": {
+   "stable": 1.0,
+   "unemployment": 0.005109722222222227,
+   "peak": 0.03200000000000003,
+   "markup": 1.2192102351752323,
+   "unmet": 0.0014298454123855449
+  },
+  "on_job_search=0.0": {
+   "stable": 1.0,
+   "unemployment": 0.008134722222222229,
+   "peak": 0.04300000000000004,
+   "markup": 1.2223781974656482,
+   "unmet": 0.0006881072693403985
+  },
+  "on_job_search=0.5": {
+   "stable": 1.0,
+   "unemployment": 0.00705694444444445,
+   "peak": 0.03400000000000003,
+   "markup": 1.2114240929793374,
+   "unmet": 0.0008992033874940224
+  },
+  "reservation_cut=0.02": {
+   "stable": 1.0,
+   "unemployment": 0.01674444444444446,
+   "peak": 0.05500000000000005,
+   "markup": 1.1805886149656664,
+   "unmet": 0.00012066679280899009
+  },
+  "reservation_cut=0.3": {
+   "stable": 1.0,
+   "unemployment": 0.006983333333333339,
+   "peak": 0.04400000000000004,
+   "markup": 1.2542458223861366,
+   "unmet": 0.0017399064894160795
+  },
+  "spending_power=0.8": {
+   "stable": 1.0,
+   "unemployment": 0.007064583333333339,
+   "peak": 0.039000000000000035,
+   "markup": 1.2211374616268142,
+   "unmet": 0.0008319862907360212
+  },
+  "spending_power=0.97": {
+   "stable": 1.0,
+   "unemployment": 0.007458333333333339,
+   "peak": 0.039000000000000035,
+   "markup": 1.223609881433516,
+   "unmet": 0.0007294038606696961
+  },
+  "sellers=3": {
+   "stable": 1.0,
+   "unemployment": 0.012979861111111123,
+   "peak": 0.04700000000000004,
+   "markup": 1.2184685559858768,
+   "unmet": 0.008810787594235451
+  },
+  "sellers=15": {
+   "stable": 1.0,
+   "unemployment": 0.008138888888888895,
+   "peak": 0.04200000000000004,
+   "markup": 1.2120526852763054,
+   "unmet": 0.00016398177507816184
+  },
+  "wage_patience=6": {
+   "stable": 0.0,
+   "unemployment": 0.6379569444444445,
+   "peak": 0.835,
+   "markup": 7.822029619637189,
+   "unmet": 0.7436656770224659
+  },
+  "wage_patience=48": {
+   "stable": 1.0,
+   "unemployment": 0.018802777777777793,
+   "peak": 0.05700000000000005,
+   "markup": 1.1722445281810618,
+   "unmet": 0.00011281377818444126
+  },
+  "wage_step=0.005": {
+   "stable": 1.0,
+   "unemployment": 0.006807638888888894,
+   "peak": 0.03500000000000003,
+   "markup": 1.160395309905562,
+   "unmet": 0.00013807382698383282
+  },
+  "wage_step=0.05": {
+   "stable": 1.0,
+   "unemployment": 0.017304861111111125,
+   "peak": 0.07099999999999995,
+   "markup": 1.3487259280779422,
+   "unmet": 7.46656647575645e-05
+  },
+  "price_step=0.005": {
+   "stable": 1.0,
+   "unemployment": 0.012404166666666678,
+   "peak": 0.04400000000000004,
+   "markup": 1.3236638443189765,
+   "unmet": 6.085384124250702e-06
+  },
+  "price_step=0.05": {
+   "stable": 1.0,
+   "unemployment": 0.008508333333333342,
+   "peak": 0.03300000000000003,
+   "markup": 1.1840868311573132,
+   "unmet": 0.0015300365712167976
+  },
+  "price_chance=0.25": {
+   "stable": 1.0,
+   "unemployment": 0.01134375000000001,
+   "peak": 0.05300000000000005,
+   "markup": 1.2758606013681253,
+   "unmet": 3.9035670765731134e-05
+  },
+  "price_chance=1.0": {
+   "stable": 1.0,
+   "unemployment": 0.009127777777777787,
+   "peak": 0.041000000000000036,
+   "markup": 1.1945623016623323,
+   "unmet": 0.0009226881477629715
+  },
+  "stock_high=0.5": {
+   "stable": 1.0,
+   "unemployment": 0.018611805555555572,
+   "peak": 0.05700000000000005,
+   "markup": 1.1810402499700239,
+   "unmet": 0.0010301573128143032
+  },
+  "stock_high=2.0": {
+   "stable": 1.0,
+   "unemployment": 0.005096527777777782,
+   "peak": 0.03400000000000003,
+   "markup": 1.308856696296066,
+   "unmet": 0.00038465630030609475
+  },
+  "markup_high=1.05": {
+   "stable": 1.0,
+   "unemployment": 0.007846527777777786,
+   "peak": 0.04700000000000004,
+   "markup": 1.1560813054848122,
+   "unmet": 0.0006538185350179515
+  },
+  "markup_high=1.4": {
+   "stable": 1.0,
+   "unemployment": 0.009218055555555564,
+   "peak": 0.05500000000000005,
+   "markup": 1.4892803801769965,
+   "unmet": 0.0004723508452332201
+  },
+  "buffer=0.0": {
+   "stable": 1.0,
+   "unemployment": 0.00920972222222223,
+   "peak": 0.04600000000000004,
+   "markup": 1.2084805094410924,
+   "unmet": 0.000982938467229074
+  },
+  "buffer=0.5": {
+   "stable": 1.0,
+   "unemployment": 0.009043055555555563,
+   "peak": 0.04200000000000004,
+   "markup": 1.2112014404349418,
+   "unmet": 0.0003540131702722521
+  }
+ },
+ "cliff": {
+  "wage_patience=9": {
+   "stable": 0.0,
+   "unemployment": 0.46351875
+  },
+  "wage_patience=12": {
+   "stable": 0.75,
+   "unemployment": 0.022913194444444448
+  },
+  "wage_patience=18": {
+   "stable": 1.0,
+   "unemployment": 0.00522430555555556
+  }
+ },
+ "joint": {
+  "stable": 0.85,
+  "settings": 40,
+  "failed": [
+   {
+    "price_search": 0.227,
+    "shortage_search": 0.193,
+    "job_visits": 7,
+    "on_job_search": 0.157,
+    "reservation_cut": 0.029,
+    "spending_power": 0.907,
+    "sellers": 13,
+    "wage_patience": 38,
+    "wage_step": 0.039,
+    "price_step": 0.011,
+    "price_chance": 0.488,
+    "stock_high": 0.954,
+    "markup_high": 1.071,
+    "buffer": 0.408
+   },
+   {
+    "price_search": 0.459,
+    "shortage_search": 0.221,
+    "job_visits": 13,
+    "on_job_search": 0.173,
+    "reservation_cut": 0.089,
+    "spending_power": 0.83,
+    "sellers": 6,
+    "wage_patience": 42,
+    "wage_step": 0.039,
+    "price_step": 0.005,
+    "price_chance": 0.516,
+    "stock_high": 1.94,
+    "markup_high": 1.112,
+    "buffer": 0.316
+   },
+   {
+    "price_search": 0.581,
+    "shortage_search": 0.07,
+    "job_visits": 14,
+    "on_job_search": 0.059,
+    "reservation_cut": 0.176,
+    "spending_power": 0.952,
+    "sellers": 9,
+    "wage_patience": 20,
+    "wage_step": 0.018,
+    "price_step": 0.041,
+    "price_chance": 0.566,
+    "stock_high": 1.464,
+    "markup_high": 1.361,
+    "buffer": 0.4
+   },
+   {
+    "price_search": 0.441,
+    "shortage_search": 0.322,
+    "job_visits": 8,
+    "on_job_search": 0.119,
+    "reservation_cut": 0.147,
+    "spending_power": 0.839,
+    "sellers": 6,
+    "wage_patience": 46,
+    "wage_step": 0.018,
+    "price_step": 0.006,
+    "price_chance": 0.308,
+    "stock_high": 1.236,
+    "markup_high": 1.31,
+    "buffer": 0.469
+   },
+   {
+    "price_search": 0.87,
+    "shortage_search": 0.152,
+    "job_visits": 10,
+    "on_job_search": 0.082,
+    "reservation_cut": 0.294,
+    "spending_power": 0.862,
+    "sellers": 12,
+    "wage_patience": 34,
+    "wage_step": 0.038,
+    "price_step": 0.029,
+    "price_chance": 0.708,
+    "stock_high": 1.567,
+    "markup_high": 1.374,
+    "buffer": 0.027
+   },
+   {
+    "price_search": 0.612,
+    "shortage_search": 0.061,
+    "job_visits": 10,
+    "on_job_search": 0.304,
+    "reservation_cut": 0.247,
+    "spending_power": 0.961,
+    "sellers": 4,
+    "wage_patience": 36,
+    "wage_step": 0.049,
+    "price_step": 0.032,
+    "price_chance": 0.976,
+    "stock_high": 1.073,
+    "markup_high": 1.139,
+    "buffer": 0.059
+   }
+  ]
+ }
+}

@@ -111,3 +111,75 @@ Equation checks on simulated numbers only, 24 December 2026:
 | Mean block length of 24 (PRT-02) | 24.01 |
 
 These show that the equations were copied and combined correctly. They say nothing about realism.
+
+## Stage 1 test plan, fixed 24 December 2026 before these tests were run
+One 20-year trial run (seed 1) was looked at first, to check that the code ran. "Months" exclude the warm-up. A world is one random seed.
+
+**Replication of Lengnick (2013), published rules and values, 10 worlds of 1,200 months after a 600-month warm-up**
+
+| ID | Published result | Pass mark |
+|---|---|---|
+| R1 | Unemployment between 0% and 4.3% | At least 95% of months inside |
+| R2 | Unmet demand below 0.03% in 95% of periods | The same |
+| R3 | Median 9% of firms change price in a month | 6% to 12% |
+| R4 | Firm-size skewness about 1.88 | Median 1.0 to 2.8 |
+| R5 | Phillips and Beveridge curves slope down | Negative link in at least 9 of 10 worlds, for each |
+| R6 | Without falling wage demands, unemployment exceeds 50% | The same, average of the last 10 of 100 years |
+| R7 | More money raises only prices in the very long run | Money +50%: after 50 years prices +45% to +55%, output within 1% |
+
+**Behaviour tests.** Four rule combinations are screened: price rule (Lengnick or Assenza) by spending rule (Lengnick or Assenza). A combination must pass E1 and E13 to be chosen. Among those that do, the one passing most of E2 to E6 wins, and a tie goes to the fully published Lengnick set.
+
+| ID | Set-up | Pass mark |
+|---|---|---|
+| E1 | Exact checks of every account and all goods, every month of every run | No error |
+| E2a | Output per worker cut 10% for good, against the same world without it | Months 13 to 36: price up and quantity down, 95% interval clear of zero |
+| E2b | Household money +5% | Output up over years 1 to 4 and price up over years 5 to 10, both clear of zero |
+| E3 | Chance of comparing prices 5%, 25%, 50% | Price spread falls at each step. Monthly average price stays within 20% of its median in 95% of months |
+| E4 | 50, 100, 200 firms for the same households | Average markup falls at each step. Firm-size skewness above zero in 90% of worlds |
+| E5 | One firm in ten is 10% more productive | Those firms have more staff and more profit per firm in 90% of worlds |
+| E6 | Switch off price comparison, wage changes, or switching jobs | Spread rises; wages stay fixed; job moves by employed people stop. Accounts stay exact |
+| E13 | 100 worlds of 100 years after a 20-year warm-up | At least 95 worlds with no month above 20% unemployment and last-decade prices within 25% of the first decade |
+| E14 | Money x10 and ÷10, output per worker halved, 90% out of work, no stock, one seller each | No impossible value for 10 years. Outcomes reported |
+
+## Stage 1 results, 24 December 2026
+Code: `research_prototype/run_stage1.py`. Numbers: `results_stage1.json`. **The economy behaves sensibly on the planned tests, but it is only a partial copy of the published model. It is uncalibrated and not empirically validated.**
+
+| ID | Result | Verdict |
+|---|---|---|
+| R1 | 99.9% of months inside 0% to 4.3%. Average 1.0%, highest 4.9% | Pass |
+| R2 | Unmet demand below 0.03% in 61% of months | **Fail** |
+| R3 | 4% of firms reprice in a month | **Fail** |
+| R4 | Firm-size skewness 0.68 | **Fail** |
+| R5 | Both curves slope down in 10 of 10 worlds. The Phillips link is weak (−0.21), the Beveridge link strong (−0.79) | Pass |
+| R6 | Unemployment 29% without falling wage demands | **Fail**, though in the published direction |
+| R7 | Money +50%: prices +47.5%, output +0.05% | Pass |
+| E1 | No accounting error in any run | Pass |
+| E2a | Output per worker −10%: prices +4.3% (3.4 to 5.3), quantity −10.3% (−10.4 to −10.2) | Pass |
+| E2b | Money +5%: output +0.9% (0.8 to 1.0) in years 1 to 4, prices +2.8% (2.4 to 3.2) in years 5 to 10 | Pass |
+| E3 | Price spread 1.9%, 1.3%, 1.2% as comparing rises. All months inside the band | Pass |
+| E4 | Markup 2.01, 1.22, 1.15 for 50, 100, 200 firms. Sizes right-skewed in all worlds | Pass |
+| E5 | 10% more productive firms: 1.8 times the staff and 2.6 times the profit, in all worlds | Pass |
+| E6 | Each switch removed its effect. Accounts stayed exact | Pass |
+| E13 | 100 of 100 worlds stable | Pass |
+| E14 | No impossible value. **Two cases collapsed:** money cut to a tenth (75% unemployment after 10 years) and one shop per household (99%) | Pass, with collapses reported |
+
+**Choice of rules.** Using the price rule, the spending rule or both from ASSENZA15 gave average unemployment of 49%, 56% and 79% in 4 trial worlds each. None was stable, so the Lengnick rules were kept, as the plan required.
+
+**How unclear text was settled.** An early version made pay cuts by cash-short firms permanent. It gave the wrong slope for the Beveridge curve. Several readings were compared on trial seeds 20 to 23, and the temporary pay cut was adopted because it gave both published curves. R1 to R7 were then run on other seeds. Because the reading was chosen with the published results in view, R1 and R5 are weaker evidence than they look. Another reading would have passed R2 but lost the Phillips curve.
+
+**Safe settings.** Fourteen settings were moved one at a time to a low and a high value, 4 worlds each. Of 28 cases, 27 stayed stable. The dangerous one is how soon firms cut pay:
+
+| Months fully staffed before a pay cut | Stable worlds | Average unemployment |
+|---|---|---|
+| 6 | 0 of 4 | 64% |
+| 9 | 0 of 4 | 46% |
+| 12 | 3 of 4 | 2% |
+| 18 | 4 of 4 | 0.5% |
+| 24 (published) | 100 of 100 | 1% |
+
+With all settings changed at once inside the ranges, and pay-cut patience kept at 18 to 48 months, 34 of 40 random mixes were stable. The rule from now on: keep patience at 18 or more, and retest whenever several settings change together.
+
+**Worth knowing**
+- The economy is very calm. In 100 worlds the average price stayed between 1.00 and 1.05 of its start. Real booms and busts need credit, investment and failures, which are stage 2.
+- The markup of 2.01 with 50 firms may reflect weak competition for workers as well as for shoppers. The test cannot separate them.
+- Unit tests: 30 of 30 pass. Speed: about 13 milliseconds per virtual month on one processor core, or about 15 seconds per 100 years.

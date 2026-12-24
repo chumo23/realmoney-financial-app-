@@ -1,0 +1,28 @@
+# CapitalWorld research prototype
+
+Reference version of the eight stock and portfolio models, and stage 1 of the virtual economy. Research code, not the app engine.
+
+**Every parameter in the tests is a made-up test value. Nothing here is fitted to a real market, and no output is a forecast.**
+
+    pip install numpy scipy pytest
+    python -m pytest -q                 # fast tests
+    python run_validation.py            # simulated-data study, about 2.5 minutes, writes results.json
+
+    python run_stage1.py                # virtual economy, about 20 minutes on 4 cores; name parts to run fewer
+
+| Module | Models |
+|---|---|
+| `market.py` | FIN-01 index returns, fitting |
+| `shares.py` | FIN-02 shares |
+| `costs.py` | FIN-03 trading costs |
+| `performance.py` | PRT-01 performance |
+| `projection.py` | PRT-02 long-term ranges |
+| `risk.py` | PRT-03 VaR, CVaR and breach tests |
+| `allocation.py` | PRT-04 allocation |
+| `valuation.py` | PRT-05 discounted cash flow |
+| `economy.py` | ECO-01 to ECO-04: households, firms, jobs, goods, exact accounts |
+| `ledger.py` | One-way sync rules from the Economic Rulebook |
+
+Equations and sources: `docs/research/MATHEMATICAL_SPECIFICATIONS.md`.
+
+`study_trader_market.py` compares a published trader-based market with FIN-01. Run it from this folder.

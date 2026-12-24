@@ -25,6 +25,12 @@
 - **Volatility memory fades.** The size of daily moves was barely related after 100 days (0.01). Real markets usually show longer memory, so test V3 may fail.
 - **The market model breaks down in extreme starts.** At ten times normal daily volatility it produced returns below −100%, and the safety limit stopped the run.
 
+## Found by stage 1 of the virtual economy
+- **Partial match with its source.** Four of seven published results were not matched: unmet demand, how often prices change, firm-size inequality, and the size of unemployment when wage demands never fall. The paper's text leaves some rules open.
+- **A pay-cut spiral.** If firms cut pay after less than about 18 fully staffed months, wages, demand and jobs can fall together without recovery.
+- **No rescue from a sudden loss of money.** Prices fall too slowly, so mass unemployment follows. A central bank and government arrive in stage 2.
+- **Too calm.** No booms, busts or failures yet.
+
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.
 - 63 of 81 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.

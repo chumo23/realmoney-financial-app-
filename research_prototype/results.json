@@ -1,0 +1,179 @@
+{
+ "version": "0.2.0",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "test_values": {
+  "premium": 0.0002,
+  "alpha": 0.03,
+  "gamma": 0.09,
+  "beta": 0.9,
+  "long_run_var": 0.0001,
+  "nu": 7.0
+ },
+ "parameter_recovery": {
+  "runs": 200,
+  "days_each": 5000,
+  "converged": 200,
+  "missing_errors": 0,
+  "coverage": {
+   "alpha": 0.925,
+   "gamma": 0.9,
+   "beta": 0.955,
+   "nu": 0.925
+  },
+  "mean_estimate": [
+   0.029461464173215414,
+   0.0923120603466398,
+   0.8977726589041928,
+   7.120770926834273
+  ],
+  "true": [
+   0.03,
+   0.09,
+   0.9,
+   7.0
+  ]
+ },
+ "projection_coverage": {
+  "history 15y, block 6m, ahead 10y": {
+   "worlds": 2400,
+   "inside_90_range": 0.8841666666666667,
+   "below_range": 0.06958333333333333,
+   "inside_if_average_treated_as_known": 0.76375
+  },
+  "history 15y, block 6m, ahead 30y": {
+   "worlds": 2400,
+   "inside_90_range": 0.8870833333333333,
+   "below_range": 0.06875,
+   "inside_if_average_treated_as_known": 0.6158333333333333
+  },
+  "history 15y, block 24m, ahead 10y": {
+   "worlds": 2400,
+   "inside_90_range": 0.92,
+   "below_range": 0.05,
+   "inside_if_average_treated_as_known": 0.7058333333333333
+  },
+  "history 15y, block 24m, ahead 30y": {
+   "worlds": 2400,
+   "inside_90_range": 0.9416666666666667,
+   "below_range": 0.037083333333333336,
+   "inside_if_average_treated_as_known": 0.5545833333333333
+  },
+  "history 30y, block 6m, ahead 10y": {
+   "worlds": 2400,
+   "inside_90_range": 0.8841666666666667,
+   "below_range": 0.0675,
+   "inside_if_average_treated_as_known": 0.8304166666666667
+  },
+  "history 30y, block 6m, ahead 30y": {
+   "worlds": 2400,
+   "inside_90_range": 0.8770833333333333,
+   "below_range": 0.07208333333333333,
+   "inside_if_average_treated_as_known": 0.7183333333333334
+  },
+  "history 30y, block 24m, ahead 10y": {
+   "worlds": 2400,
+   "inside_90_range": 0.88,
+   "below_range": 0.07208333333333333,
+   "inside_if_average_treated_as_known": 0.8041666666666667
+  },
+  "history 30y, block 24m, ahead 30y": {
+   "worlds": 2400,
+   "inside_90_range": 0.885,
+   "below_range": 0.07,
+   "inside_if_average_treated_as_known": 0.6829166666666666
+  }
+ },
+ "stylised_facts": {
+  "FIN-01": {
+   "daily_excess_kurtosis_median": 3.9803067176515485,
+   "monthly_excess_kurtosis_median": 1.5697816631097643,
+   "return_autocorr_lag1": -0.00014458582233844622,
+   "size_autocorr": {
+    "1": 0.16899693143309333,
+    "20": 0.0997665574724367,
+    "100": 0.009069507354435685
+   },
+   "move_after_fall_vs_rise": 1.0959055772054271
+  },
+  "GBM": {
+   "daily_excess_kurtosis_median": -0.008454106171744247,
+   "monthly_excess_kurtosis_median": -0.06403158630784911,
+   "return_autocorr_lag1": -0.0008810046567480529,
+   "size_autocorr": {
+    "1": 4.3341070618258674e-05,
+    "20": -0.0010990660771241392,
+    "100": -0.0005305736859742701
+   },
+   "move_after_fall_vs_rise": 1.0000121045333914
+  }
+ },
+ "risk_backtest": {
+  "correct_model_rejected": {
+   "coverage_p": 0.075,
+   "independence_p": 0.055,
+   "joint_p": 0.075
+  },
+  "constant_volatility_rejected": {
+   "coverage_p": 0.425,
+   "independence_p": 0.65,
+   "joint_p": 0.705
+  }
+ },
+ "allocation_contest": {
+  "optimised_beats_equal": 0.01,
+  "average_true_sharpe": {
+   "equal": 0.37085582720064847,
+   "optimised": 0.32709366482082464,
+   "best_possible": 0.3788943036217505
+  }
+ },
+ "sensitivity": {
+  "test values": {
+   "one_year_5th_percentile": -0.21089810280398452,
+   "ten_year_worst_fall_median": 0.3672567458672388,
+   "ten_year_worst_fall_95th": 0.6330008415092454
+  },
+  "less persistent": {
+   "one_year_5th_percentile": -0.20267761026053685,
+   "ten_year_worst_fall_median": 0.3657794092119255,
+   "ten_year_worst_fall_95th": 0.5883331356365067
+  },
+  "very persistent": {
+   "one_year_5th_percentile": -0.20219225516926315,
+   "ten_year_worst_fall_median": 0.30987181848908435,
+   "ten_year_worst_fall_95th": 0.6815936367724558
+  },
+  "no asymmetry": {
+   "one_year_5th_percentile": -0.19676195912365868,
+   "ten_year_worst_fall_median": 0.3613496748213539,
+   "ten_year_worst_fall_95th": 0.5802788408706694
+  },
+  "thinner tails": {
+   "one_year_5th_percentile": -0.21532900820842063,
+   "ten_year_worst_fall_median": 0.3671659337219165,
+   "ten_year_worst_fall_95th": 0.6286913025260035
+  },
+  "zero premium": {
+   "one_year_5th_percentile": -0.249724972343908,
+   "ten_year_worst_fall_median": 0.46163158333563215,
+   "ten_year_worst_fall_95th": 0.7320598342404396
+  }
+ },
+ "extreme_starts": {
+  "starting volatility x2": {
+   "finite": true,
+   "above_minus_100pct": true,
+   "average_variance_ratio_after_2y": 1.0069703407563682
+  },
+  "starting volatility x5": {
+   "finite": true,
+   "above_minus_100pct": true,
+   "average_variance_ratio_after_2y": 1.007066880082815
+  },
+  "starting volatility x10": {
+   "refused_by_safety_limit": "3 returns at or below -100%: parameters are not usable"
+  }
+ },
+ "seconds": 145.3
+}

@@ -2,7 +2,7 @@
 
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
 
-Statuses are defined in `RESEARCH_POLICY.md`. The new models and roles below are **proposals awaiting approval**. Nothing is calibrated or empirically validated.
+Statuses are defined in `RESEARCH_POLICY.md`. The new roles and the architecture were **approved on 24 December 2026, with stage 1 only to be built**. Models of later stages stay PROPOSED until their stage is approved. Nothing is calibrated or empirically validated.
 
 ## The eight existing models under the new objective
 Six stay as they are or grow in importance. Two change role. None is discarded.
@@ -25,10 +25,10 @@ FIN-01 and FIN-02 stay `APPROVED` for the prototype until this change of role is
 
 | ID | Mechanism | Proposed rule | Rival | Stage | Status |
 |---|---|---|---|---|---|
-| ECO-01 | Goods prices and output | Adaptive price and quantity rule with shopper search [ASSENZA15] | Logit shoppers [GUALDI15]; markup rule [DOSI10] | 1 | PROPOSED |
-| ECO-02 | Jobs and wages | Search, posted wages, falling wage demands when unemployed [LENGNICK13] | Productivity-linked wage [DOSI10] | 1 | PROPOSED |
-| ECO-03 | Household spending | Smoothed income plus a share of savings [ASSENZA15] | Buffer stock [CARROLL97]; [LENGNICK13] rule | 1 | PROPOSED |
-| ECO-04 | Shared accounts | Stock-flow consistent ledger [CAIANI16, NIKZEZ17] | None acceptable | 1 | PROPOSED |
+| ECO-01 | Goods prices and output | Stock-driven price and hiring rule [LENGNICK13] | [ASSENZA15] rule failed screening, retest in stage 2; logit shoppers [GUALDI15]; markup rule [DOSI10] | 1 | BUILT, changed from the approved choice |
+| ECO-02 | Jobs and wages | Search, posted wages, falling wage demands when unemployed [LENGNICK13] | Productivity-linked wage [DOSI10] | 1 | BUILT |
+| ECO-03 | Household spending | Spending rises with cash held [LENGNICK13] | [ASSENZA15] rule failed screening, retest in stage 2; buffer stock [CARROLL97] | 1 | BUILT, changed from the approved choice |
+| ECO-04 | Shared accounts | Stock-flow consistent ledger [CAIANI16, NIKZEZ17] | None acceptable | 1 | BUILT |
 | ECO-05 | Machines and investment | Capacity-driven investment [ASSENZA15] | Profit and capacity [CAIANI16] | 2 | PROPOSED |
 | ECO-06 | Credit | Rate rises with debt, lending limited by bank capital [ASSENZA15] | Debt-to-sales limit [DOSI10] | 2 | PROPOSED |
 | ECO-07 | Failure and entry | Negative net worth means exit; lenders bear losses [ASSENZA15, RICCETTI12] | Threshold rule [GUALDI15] | 2 | PROPOSED |
@@ -77,3 +77,4 @@ The table combines source findings with properties that follow from the equation
 | 2026-12-24 | v0.3, eight models approved, prototype 0.1.0 built and tested on simulated data |
 | 2026-12-24 | PRT-02 v0.2, uncertainty about the average return added after test V9 showed ranges that were too narrow |
 | 2026-12-24 | v1.0 proposal, objective changed to an independent virtual economy. FIN-01 and FIN-02 change role, 14 new models proposed |
+| 2026-12-24 | v1.1, architecture approved; ECO-01 to ECO-04 built. BUILT means coded and tested, not calibrated or validated. ECO-01 and ECO-03 now use the Lengnick rules |

@@ -46,7 +46,7 @@ Run on the PC the same day, on local commit `795f11e`. Only the affected checks 
 ## Open items
 | Item | State |
 |---|---|
-| Pyright LSP plugin | Installed, but it cannot find `pyright-langserver`, which exists only in the project's `.venv` |
+| Pyright LSP plugin | Pyright 1.1.414 is installed for the Windows account. The plugin answered when `C:\Users\henry\.local\bin` was on PATH for one run. That folder still has to be added to the user PATH, followed by an app restart |
 | Unrelated MCP servers | Their tools are blocked here, but the servers still connect until switched off in `/mcp` |
 | Chrome DevTools | Runs with `--no-usage-statistics --isolated`. `--no-performance-crux` still to add, so trace addresses may go to Google |
 | Context7 | Needs sign-in |

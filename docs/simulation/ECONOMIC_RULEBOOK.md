@@ -1,10 +1,10 @@
 # Economic rulebook
 
-**Proposal v1.0, 24 December 2026.** Rules are `ACCOUNTING` unless marked.
+**v1.0, 24 December 2026. Section 0 was approved with the architecture.** Rules are `ACCOUNTING` unless marked.
 
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
 
-## 0. Rules of the virtual economy (proposed)
+## 0. Rules of the virtual economy
 1. **Nothing important is scripted.** Prices, wages, profits, failures and cycles come from decisions by households, firms, banks and investors.
 2. **No one can spend money they do not have**, unless someone lends it.
 3. **Every price needs a buyer and a seller**, or a dealer who takes the other side and bears the risk.

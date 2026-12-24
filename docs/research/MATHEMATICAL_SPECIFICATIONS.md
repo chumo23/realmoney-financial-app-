@@ -410,3 +410,194 @@ report(percentiles(values))
 ```
 
 **Tests required.** Unit: matches a hand-worked example; refuses k ≤ g. Integration: a simulated company's value uses the same cash flows as its accounts.
+
+# Virtual economy, stage 1
+
+Added 24 December 2026. Built in `research_prototype/capitalworld_sim/economy.py`. **Uncalibrated and not empirically validated.** Results are in `VALIDATION_REPORT.md`.
+
+## ECO-01: Goods prices and output
+
+**Simulation purpose.** Decide what each firm charges, and when it wants more or fewer workers.
+
+**Original research.** Lengnick (2013) [LENGNICK13]. The rule first proposed, from Assenza, Delli Gatti and Grazzini (2015) [ASSENZA15], was built and set aside. See Alternatives.
+
+**DOI or source.** [10.1016/j.jebo.2012.12.021](https://doi.org/10.1016/j.jebo.2012.12.021).
+
+**Equations.** `PUBLISHED`:
+```
+mc = w/(21·λ)
+stock < φ_low·d  → open one job;   if p < ϕ_high·mc: p ← p·(1 + ν)
+stock > φ_high·d → dismiss one;    if p > ϕ_low·mc:  p ← p·(1 − ν)
+ν ~ U(0, ϑ), and a price change happens with probability θ
+stock ← stock + λ·workers − sales, each day
+```
+
+**Variables.** `p` price; `w` monthly wage; `mc` labour cost of one good; `stock` unsold goods; `d` goods asked for last month; `ν` price step.
+
+**Parameters and units.** λ 3 goods per worker per day; φ_low 0.25 and φ_high 1 month of demand; ϕ_low 1.025 and ϕ_high 1.15 times cost; ϑ 0.02 per month; θ 0.75. All `UNCALIBRATED` for any real country.
+
+**Estimation.** Published values. The symbols were lost in the copy read, so the values were matched by table order and confirmed in a master's thesis that rebuilds the model ([Aalto](https://sal.aalto.fi/publications/pdf-files//theses/mas/tle%2026_public.pdf)).
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Prices within 2% of each other, stock of 0.6 months, 20-year warm-up discarded. Prices stay above zero and stock never goes below zero.
+
+**Assumptions.** Labour is the only input, one kind of good, and firms know their own cost and stock only.
+
+**Empirical evidence.** The paper compares price changes with US studies. Our build does not match that figure (R3).
+
+**Known limitations.** The upper limit on price over cost is a rule, so competition cannot set markups freely. After a very large rise in money, prices catch up slowly.
+
+**Computational complexity.** O(firms) per month.
+
+**Alternatives considered.** The Assenza rule, joined to this model by us, ended in lasting mass unemployment in all 4 trial worlds. It was designed with banks, machines, unstorable goods and a fixed wage, so this says our combination fails, not that the paper is wrong. Retest in stage 2.
+
+**Reason for selection.** The only screened combination that stayed stable.
+
+**Modifications for the game.** Money and goods are whole numbers so accounts are exact. A firm with no staff may open a job (`ADAPTED`).
+
+**Pseudocode.** ```
+for firm: compare stock with last month's demand
+    low: open job, maybe raise price;  high: dismiss next month, maybe cut price
+```
+
+**Tests required.** Unit: prices above the limit do not rise. Integration: E2, E3, E4, E5.
+
+## ECO-02: Jobs and wages
+
+**Simulation purpose.** Match people to jobs and move wages.
+
+**Original research.** Lengnick (2013) [LENGNICK13].
+
+**DOI or source.** [10.1016/j.jebo.2012.12.021](https://doi.org/10.1016/j.jebo.2012.12.021).
+
+**Equations.** `PUBLISHED`:
+```
+job unfilled last month            → w ← w·(1 + μ)
+fully staffed for γ months or more → w ← w·(1 − μ),   μ ~ U(0, δ)
+reservation wage: ω ← max(ω, income) if employed;  ω ← 0.9·ω if unemployed
+```
+
+**Variables.** `w` posted wage; `ω` lowest wage a person accepts; `μ` wage step.
+
+**Parameters and units.** δ 0.019 per month; γ 24 months; β 5 firms visited per month when unemployed; π 0.1 chance per month of looking while content; 1 when paid below ω. `UNCALIBRATED`.
+
+**Estimation.** Published values.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Everyone starts employed. One hire and one dismissal per firm per month at most.
+
+**Assumptions.** Everyone is equally able and works the same hours.
+
+**Empirical evidence.** Produces downward Phillips and Beveridge curves in 10 of 10 worlds (R5). This matches the direction found in real economies, not the size.
+
+**Known limitations.** Unemployment is lower than in real economies. The paper says the same of its own results. No skills, contracts or minimum wage.
+
+**Computational complexity.** O(job seekers) per month.
+
+**Alternatives considered.** Productivity-linked wages [DOSI10].
+
+**Reason for selection.** Emergent unemployment and wages from very few rules.
+
+**Modifications for the game.** Three readings of unclear text, all `ADAPTED`: an unemployed person compares an offer with ω; demand counts goods asked for; and a firm short of cash pays less for that month only. The last was chosen after a permanent cut failed to give the published curves.
+
+**Pseudocode.** ```
+adjust wages; carry out last month's dismissals
+for person in random order: visit firms; accept an open job if the pay is enough
+```
+
+**Tests required.** Unit: ω falls 10% when unemployed. Integration: R1, R5, R6, E6.
+
+## ECO-03: Household spending and choice of shops
+
+**Simulation purpose.** Decide how much each household spends and where.
+
+**Original research.** Lengnick (2013) [LENGNICK13].
+
+**DOI or source.** [10.1016/j.jebo.2012.12.021](https://doi.org/10.1016/j.jebo.2012.12.021).
+
+**Equations.** `PUBLISHED`:
+```
+c = min((m/P)^α, m/P) per month, spread over 21 days
+switch shop if p_new ≤ (1 − ξ)·p_old
+```
+
+**Variables.** `m` cash; `P` average price at the household's shops; `c` goods wanted.
+
+**Parameters and units.** α 0.9; 7 shops each; ξ 0.01; 0.25 chance per month of comparing prices; 0.25 chance of dropping a shop that ran out. `UNCALIBRATED`.
+
+**Estimation.** Published values.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Cash starts at the level where demand equals full output. Nobody spends more than they hold.
+
+**Assumptions.** Spending depends on cash, not on expected income. No borrowing.
+
+**Empirical evidence.** None claimed for the rule itself.
+
+**Known limitations.** Smooth budget over the month. Households do not plan for retirement or risk.
+
+**Computational complexity.** O(households) per day.
+
+**Alternatives considered.** The Assenza rule (smoothed income plus 5% of savings) caused lasting mass unemployment in all 4 trial worlds. In an economy with fixed money and no lending, spending more than income every month pushes against the money supply. Buffer-stock saving [CARROLL97] remains open.
+
+**Reason for selection.** Stable without banks.
+
+**Modifications for the game.** All first visits of a day are served before second visits (`ADAPTED`, for speed).
+
+**Pseudocode.** ```
+for day: households in random order visit one of their shops,
+    then others until 95% served, out of money, or out of shops
+```
+
+**Tests required.** Unit: first come first served, never oversells. Integration: E2b, E3.
+
+## ECO-04: Shared accounts
+
+**Simulation purpose.** Make every payment leave one account and enter another.
+
+**Original research.** Stock-flow consistent modelling: Caiani and others (2016) [CAIANI16]; Nikiforos and Zezza (2017) [NIKZEZ17].
+
+**DOI or source.** See `references.csv`.
+
+**Equations.** `ACCOUNTING`:
+```
+Σ household changes + Σ firm changes = 0, for each kind of payment
+closing balance = opening balance + Σ recorded flows, for each account
+closing stock = opening stock + made − sold
+profit paid = max(0, cash − χ·wage bill), shared in proportion to cash held
+```
+The last line is `PUBLISHED` [LENGNICK13]; the rest are identities.
+
+**Variables.** Whole money units; goods in thousandths.
+
+**Parameters and units.** χ 0.1 of the monthly wage bill, `UNCALIBRATED`.
+
+**Estimation.** Not needed for the identities.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** No negative balance. Any mismatch stops the run.
+
+**Assumptions.** All profit goes to households, more to those with more cash.
+
+**Empirical evidence.** Not applicable. It is an identity.
+
+**Known limitations.** Ownership is not yet by share. That comes with the share market. Money is fixed because there is no bank.
+
+**Computational complexity.** O(households + firms) per kind of payment.
+
+**Alternatives considered.** None acceptable.
+
+**Reason for selection.** Makes lost or invented money detectable.
+
+**Modifications for the game.** Your copied real income and spending will enter through a named outside account. The stage 1 economy is not yet joined to `ledger.py`.
+
+**Pseudocode.** ```
+post(name, household_changes, firm_changes): refuse unless the sum is zero
+close_month(): recheck every account from its flows
+```
+
+**Tests required.** Unit: an unbalanced entry is refused; a hidden change is caught. Integration: E1.

@@ -183,3 +183,65 @@ With all settings changed at once inside the ranges, and pay-cut patience kept a
 - The economy is very calm. In 100 worlds the average price stayed between 1.00 and 1.05 of its start. Real booms and busts need credit, investment and failures, which are stage 2.
 - The markup of 2.01 with 50 firms may reflect weak competition for workers as well as for shoppers. The test cannot separate them.
 - Unit tests: 30 of 30 pass. Speed: about 13 milliseconds per virtual month on one processor core, or about 15 seconds per 100 years.
+
+## Stage 2 test plan, fixed 24 December 2026 before these tests were run
+Stage 2 adds machines, one bank, loans, failures, a government and a central bank. Its rules and starting values were chosen on trial worlds (seeds 1 to 30), looking at stability, unemployment, inflation and the size of cycles. The tests below use other seeds. Cycle measures use quarterly data with the slow trend removed (Hodrick-Prescott, 1600), 50 years after a 20-year warm-up, 40 worlds.
+
+| ID | Set-up | Pass mark |
+|---|---|---|
+| E1 | Every deposit, loan, bond, bank account and good, every month of every run | No error |
+| E8a | Firms ranked by debt share | The most indebted quarter fails more often in the next month than the least indebted quarter |
+| E8b | Owners may leave firms with 40%, 20% or 10% net worth | Failures rise at each step |
+| E10a | Swings compared with output | Investment swings more, consumption less, in 90% of worlds |
+| E10b | Persistence of output between quarters, no scripted shock | At least 0.5 on average (0.68 in ASSENZA15's simulation, 0.85 in its data) |
+| E11 | Failures and output | Negative link, 95% interval below zero. No month with more than 20% of firms failing in 95% of worlds |
+| E6 | Switch off lending, benefits or the interest-rate rule | No loans and fewer machines; larger output swings; constant rate. Accounts stay exact |
+| P1 | Policy rate raised 1 point once, against the same world without it, 60 pairs | Investment and output lower over the next 3 years, 95% interval below zero |
+| P2 | Average inflation, target 2% | Between 0% and 4% in 90% of worlds |
+| E13 | 100 worlds of 100 years after a 20-year warm-up | At least 95 with no month above 20% unemployment and average inflation between −2% and 6% |
+| E14 | Deposits cut to a tenth, bank capital wiped out, output per worker halved, policy rate 20%, 90% out of work | No impossible value for 10 years. Outcomes reported |
+| Rules | The Assenza price rule, spending rule, and both, with banks | Reported by the E13 mark, 8 worlds each |
+
+**Gate for stage 3:** E1, E10a, E10b, E11 and E13.
+
+**Stopped first run, 24 December 2026.** The first final run was stopped after the extreme-condition and cycle tests because the second showed 55% of firms failing each year, with the least indebted failing most. Two causes were found. A small shop with slightly less than one work place produced nothing and failed every month, which was a coding fault. Machine makers held too little cash for their irregular orders. Output now falls in proportion to machines, and makers keep three months of pay (`ADAPTED`; precautionary cash follows CAIANI16, the amount is hypothetical). The pass marks were not changed, and the whole set was rerun on unused seeds.
+
+## Stage 2 results, 24 December 2026
+Code: `research_prototype/run_stage2.py`. Numbers: `results_stage2.json`. **The gate for stage 3 is not met: E10a missed its mark. Business failures also do not work as intended. Uncalibrated and not empirically validated.**
+
+| ID | Result | Verdict |
+|---|---|---|
+| E1 | No accounting error in any run | Pass |
+| E8a | Monthly failure rate 0.0097% for the least indebted quarter and 0.0098% for the most indebted. Too few failures to tell apart | **Fail** (higher on paper, no real difference) |
+| E8b | Failures 1.7%, 1.0%, 1.0% a year as owners may leave less net worth | **Fail**, wrong direction |
+| E10a | Investment swings more and consumption less in 85% of worlds. On average investment swings 24.9 times as much as output, consumption 0.89 times | **Fail**, mark 90% |
+| E10b | Output persistence 0.78 (0.77 to 0.79), without scripted shocks | Pass |
+| E11 | Link between failures and output −0.06 (−0.09 to −0.04). No month above 20% of firms | Pass, but the link is tiny |
+| E6 | No lending: machines fall 56% and unemployment averages 23%. No benefits: output swings 0.85% against 0.70%. Fixed rate stays fixed | Pass |
+| P1 | A 1-point rate rise lowers investment 3.9% (2.5 to 5.4) and output 0.29% (0.16 to 0.42) over 3 years | Pass |
+| P2 | Inflation averages 1.1%, inside 0% to 4% in every world | Pass |
+| E13 | 100 of 100 worlds stable. Unemployment averages 0.9%, highest month 7.6%. Inflation 1.1% | Pass |
+| E14 | No impossible value. Deposits cut to a tenth: 73% unemployment ten years later. Output per worker halved: prices rise 2.2 times and up to 77 of 110 firms fail in a month, with a large bank rescue. The economy recovers from lost bank capital, a 20% rate and 90% unemployment, down to 6%, 1% and 7% unemployment | Pass, with one collapse |
+
+**Earlier rules, retested with banks.** The ASSENZA15 spending rule now works: 8 of 8 worlds stable. Its price rule still fails in 0 of 8, with 82% unemployment, and 89% with both. So the lack of banks was the cause for spending but not for prices.
+
+**What is not good enough**
+1. **Shops almost never fail:** about 0.1% a year. Most failures are machine makers short of cash. A shop's price always covers its cost, and each cost rise is passed on.
+2. **Investment is too jumpy.** 24.9 times output, against 10.6 in ASSENZA15's simulation and 4.5 in its data. With 100 shops buying machines at random moments, single purchases move the total.
+3. **Booms and busts are mild.** Output swings by about 0.7% around its trend, against 1.7% in ASSENZA15's data.
+4. **The central bank rule does not calm this economy.** With a fixed rate the swings were smaller, 0.53% against 0.70%.
+
+**Safe settings.** Nineteen settings, each low and high, 4 worlds of 40 years. Of 38 cases, 34 were fully stable.
+
+| Setting | Unsafe value | Result |
+|---|---|---|
+| Spending from savings, per month | 6% (8% used) | 0 of 4 stable, 33% unemployment |
+| Spread of shop productivity | 0.2 (0 used) | 1 of 4 stable. The same small shops fail again and again |
+| Loan repayment, per month | 3% (1.7% used) | 2 of 4 stable |
+| Bank risk limit | 0.0005 (0.002 used) | 2 of 4 stable |
+
+The first row matters most, because that value is hypothetical. The second does too: 0.2 is about what US data suggest [FOSTER08], so this version cannot yet handle realistic differences between firms. Buying machines only every 25 months on average (`invest_chance` 0.04) stayed stable but left 17% of demand unmet, with shops failing repeatedly.
+
+**Faults found while building.** Interest on government debt piled up inside the bank and starved households, which caused lasting depressions in trials. Fixed. Two more are described in the stopped first run above.
+
+Unit tests: all pass, 37 in total. Stage 1 results are unchanged by the stage 2 code, checked on one seed month by month.

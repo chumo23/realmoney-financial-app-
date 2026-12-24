@@ -120,7 +120,7 @@ Each stage starts with full specifications and ends with a test report for your 
 | Stage | Build | Must show before moving on |
 |---|---|---|
 | 1 (built, gate met 24 Dec 2026) | Households, firms, jobs, goods, shared ledger | Books balance. Prices respond to shortages. Stable for 100 virtual years. Safe parameter region mapped |
-| 2 | Banks, loans, machines, failures, government, central bank | Cycles without scripted shocks. More failures in downturns. Investment swings more than output |
+| 2 (built, gate not met 24 Dec 2026) | Banks, loans, machines, failures, government, central bank | Cycles without scripted shocks. More failures in downturns. Investment swings more than output |
 | 3 | Share market built on company accounts | Prices follow company value loosely. Heavy tails and lasting turbulence. No free money |
 | 4 | Homes, rent and mortgages | Prices respond to supply, lending and rates. Cycles fade when price expectations are switched off |
 | 5 | Several banks, contagion, innovation | Rare but wide failures. Long-run growth |
@@ -135,4 +135,4 @@ Graphics and the app interface follow once the economy is stable.
 | Real Market and Historical Replay | Parked. They may return as optional extras and must never feed the core |
 
 ## Cost and computing
-Software and research RM0. Data RM0. No licence. Stage 1 runs 100 virtual years in about 15 seconds on one processor core.
+Software and research RM0. Data RM0. No licence. Stage 1 runs 100 virtual years in about 15 seconds on one processor core, stage 2 in about 13 seconds.

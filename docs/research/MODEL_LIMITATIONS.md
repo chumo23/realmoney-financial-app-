@@ -31,10 +31,17 @@
 - **No rescue from a sudden loss of money.** Prices fall too slowly, so mass unemployment follows. A central bank and government arrive in stage 2.
 - **Too calm.** No booms, busts or failures yet.
 
+## Found by stage 2
+- **Shops almost never fail**, so running a business in the game would carry too little risk.
+- **Realistic differences between firms break it.** Productivity gaps of the size seen in US data lead to repeated failures and high unemployment.
+- **Demand rests on a hypothetical number.** If households spend 6% of savings a month instead of 8%, a third of people lose their jobs.
+- **Investment is far too jumpy, and booms and busts are mild.**
+- **The interest-rate rule does not steady the economy.** Do not teach that it does from this version.
+
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.
-- 63 of 81 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
-- 48 were read in text or substantial extract, through an automated page reader. 19 were read as an abstract, record page or reliable description. 14 were only located or are still to be looked up.
+- 65 of 83 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
+- 49 were read in text or substantial extract, through an automated page reader. 20 were read as an abstract, record page or reliable description. 14 were only located or are still to be looked up.
 - Several Malaysian papers could not be opened.
 
 ## Mechanisms marked UNVALIDATED

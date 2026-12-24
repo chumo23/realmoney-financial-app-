@@ -601,3 +601,238 @@ close_month(): recheck every account from its flows
 ```
 
 **Tests required.** Unit: an unbalanced entry is refused; a hidden change is caught. Integration: E1.
+
+# Virtual economy, stage 2
+
+Added 24 December 2026. Built in `research_prototype/capitalworld_sim/credit.py`. **Uncalibrated and not empirically validated.**
+
+## ECO-05: Machines and investment
+
+**Simulation purpose.** Limit output by machines as well as workers, and decide when shops buy machines.
+
+**Original research.** Assenza, Delli Gatti and Grazzini (2015) [ASSENZA15]; response to interest rates from Chirinko, Fazzari and Meyer (1999) [CHIRINKO99].
+
+**DOI or source.** [10.1016/j.jedc.2014.07.001](https://doi.org/10.1016/j.jedc.2014.07.001). The working paper version was read, through a page reader. [10.1016/s0047-2727(99)00024-9](https://doi.org/10.1016/s0047-2727(99)00024-9).
+
+**Equations.** `PUBLISHED`, with months in place of quarters:
+```
+K̄ ← ν·K̄ + (1 − ν)·(machines in use)
+wanted purchase I = K̄/ω + (δ/γ)·K̄ − K,   made with probability γ each month
+wear = δ·(machines in use)
+```
+`ADAPTED`: `K̄/ω` is multiplied by `(user cost / normal user cost)^(−ε)`, where user cost = 12δ + μ·(policy rate) − inflation.
+
+**Variables.** `K` machines owned; `K̄` smoothed use; `I` machines ordered.
+
+**Parameters and units.** ω 0.85; γ 0.25/3 per month; δ 0.02/3 per month; ν 0.5^(1/3); ε 0.25; 2 makers visited; one work place embodies 9 months of one worker's output, from κ = 1/3 per quarter. `UNCALIBRATED`.
+
+**Estimation.** Published values turned into monthly ones by us.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** 85% of machines in use. No job can be opened without a free work place.
+
+**Assumptions.** Workers and machines are used in fixed proportion. Machines are all alike.
+
+**Empirical evidence.** The −0.25 response is an estimate from US firms.
+
+**Known limitations.** Investment swings too much compared with output, as it does in the paper.
+
+**Computational complexity.** O(firms) per month.
+
+**Alternatives considered.** Profit and capacity use [CAIANI16].
+
+**Reason for selection.** Belongs to the same published model as the credit rules.
+
+**Modifications for the game.** 10 machine makers instead of 50, because 1,000 households support fewer. Makers smooth irregular orders and keep three months of pay in cash, a hypothetical amount.
+
+**Pseudocode.** ```
+shops chosen at random compare wanted and owned machines, borrow if short of cash,
+visit two makers and buy from the cheaper one first
+```
+
+**Tests required.** Unit: no job without a machine. Integration: E10a, P1.
+
+## ECO-06: Bank and loans
+
+**Simulation purpose.** Create money by lending, charge for risk and limit loans.
+
+**Original research.** Assenza, Delli Gatti and Grazzini (2015) [ASSENZA15].
+
+**DOI or source.** [10.1016/j.jedc.2014.07.001](https://doi.org/10.1016/j.jedc.2014.07.001). The working paper version was read, through a page reader.
+
+**Equations.** `PUBLISHED`:
+```
+debt share λ = (L + F)/(E + L + F)
+chance of failing φ(λ): logistic, refitted yearly on the last 10 years
+rate r = μ·[(1 + i/θ)/Ξ − θ],  Ξ = (1 − (1 − θ)^(T+1))/θ,  T = 1/φ
+new loan ≤ (ζ·E_bank)/φ − L
+```
+The copy read was ambiguous about brackets. This reading was accepted because a loan with no risk then costs exactly μ·i.
+
+**Variables.** `L` debt; `F` cash needed; `E` net worth; `i` monthly policy rate.
+
+**Parameters and units.** θ 0.05/3 repaid per month; μ 1.2; ζ 0.002. `UNCALIBRATED`.
+
+**Estimation.** Published values, monthly. The first guess of φ is ours and has a weak hold on the later fits.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Loans start at half the value of machines. All money is matched by loans or government debt.
+
+**Assumptions.** One bank. Deposits earn nothing. Everyone is a depositor.
+
+**Empirical evidence.** None claimed beyond the paper.
+
+**Known limitations.** No bank competition, no bank runs, no household loans.
+
+**Computational complexity.** O(firms) per month.
+
+**Alternatives considered.** Loan limit tied to sales [DOSI10].
+
+**Reason for selection.** Risk is priced from failures seen inside the simulation, not from a fixed table.
+
+**Modifications for the game.** One failure curve for all firms instead of two. The bank pays out profit above a capital target of 20% of loans.
+
+**Pseudocode.** ```
+estimate failure chance from debt share; lend up to the limit; blend the new rate with the old
+```
+
+**Tests required.** Unit: a loan creates a deposit; risk raises the rate; a riskless loan costs μ·i. Integration: E8a, E8b.
+
+## ECO-07: Business failure and replacement
+
+**Simulation purpose.** Let firms fail, and share the loss.
+
+**Original research.** Net worth below zero [ASSENZA15]; inability to pay wages or debts [CAIANI16].
+
+**DOI or source.** [10.1016/j.jedc.2014.07.001](https://doi.org/10.1016/j.jedc.2014.07.001). The working paper version was read, through a page reader. [10.1016/j.jedc.2016.06.001](https://doi.org/10.1016/j.jedc.2016.06.001).
+
+**Equations.** ```
+fail if net worth < 0, or wages, interest or repayment are not paid in full     PUBLISHED triggers
+bank loss = debt − cash taken − sale of machines                               ACCOUNTING
+```
+
+**Variables.** Net worth = cash + machines + stock − debt.
+
+**Parameters and units.** Machines are sold at 50% of book value. `UNCALIBRATED`, our choice.
+
+**Estimation.** None.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** A firm with no net worth and no debt still fails if it cannot pay staff.
+
+**Assumptions.** New owners take over at once, paid for by households in proportion to deposits. Staff keep their jobs.
+
+**Empirical evidence.** None claimed.
+
+**Known limitations.** **Shops almost never fail**, about 0.1% a year. The price of a shop always covers its cost, so debt rarely becomes a burden. Most failures are machine makers short of cash. Because a failed firm carries on, failures also hurt jobs less than in life. CAIANI16 requires both conditions, while either one is enough here.
+
+**Computational complexity.** O(failures) per month.
+
+**Alternatives considered.** Layoffs at failure are available as a switch and tested in the safe-settings map.
+
+**Reason for selection.** Net worth alone gave almost no failures in trials.
+
+**Modifications for the game.** A bank whose capital falls below a quarter of its target is rescued by the government, and the rescue is recorded.
+
+**Pseudocode.** ```
+take cash, sell machines to new owners, write off the rest against bank capital
+```
+
+**Tests required.** Unit: debt is cleared and the bank bears the loss. Integration: E11, E14.
+
+## ECO-08: Central bank rate
+
+**Simulation purpose.** Raise rates when prices rise fast and cut them in slumps.
+
+**Original research.** Taylor (1993) [TAYLOR93]; smoothing as in [MCNELIS23].
+
+**DOI or source.** [10.1016/0167-2231(93)90009-L](https://doi.org/10.1016/0167-2231(93)90009-L).
+
+**Equations.** `PUBLISHED`, with smoothing:
+```
+goal = r* + π + 0.5·(π − π*) + 0.5·gap
+rate ← max(0, 0.8·rate + 0.2·goal), each quarter
+```
+
+**Variables.** `π` price change over 12 months; `gap` last quarter's sales against their five-year average.
+
+**Parameters and units.** r* 2%, π* 2% a year. The five-year average and the 0.8 are ours. `UNCALIBRATED`.
+
+**Estimation.** Taylor's own coefficients.
+
+**Required data.** None. It reads the simulated economy only.
+
+**Initial and boundary conditions.** Starts at 4%. Never below zero.
+
+**Assumptions.** The central bank sees prices without delay.
+
+**Empirical evidence.** Taylor's rule described US policy from 1987 to 1992.
+
+**Known limitations.** It works through loan costs and investment only, and households do not react. In tests, a fixed 4% rate gave smaller output swings than this rule.
+
+**Computational complexity.** O(1).
+
+**Alternatives considered.** Fixed rate, kept as a switch.
+
+**Reason for selection.** Simple, published and easy to explain.
+
+**Modifications for the game.** None beyond smoothing.
+
+**Pseudocode.** ```
+every third month: measure inflation and gap, move a fifth of the way to the goal
+```
+
+**Tests required.** Integration: P1, P2, E6.
+
+## ECO-09: Taxes, benefits and public debt
+
+**Simulation purpose.** Support people without work and give savers a safe asset.
+
+**Original research.** Benefits as a share of the average wage [DOSI10, CAIANI16]. The tax rule is ours.
+
+**DOI or source.** [10.1016/j.jedc.2010.06.018](https://doi.org/10.1016/j.jedc.2010.06.018).
+
+**Equations.** ```
+benefit = 0.4 × average wage                                               PUBLISHED
+tax rate = average benefit and interest cost over 3 years
+           + c·(debt/monthly income − D),  between 0% and 50%              ADAPTED
+```
+
+**Variables.** Debt and income in money.
+
+**Parameters and units.** D 3.75 months of income; c 0.005. `UNCALIBRATED`, chosen on trial worlds.
+
+**Estimation.** None.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Debt starts at its aim.
+
+**Assumptions.** The bank holds all government debt.
+
+**Empirical evidence.** None claimed for the tax rule.
+
+**Known limitations.** D sets how much money there is to save, so it steers demand. See the safe-settings map in `VALIDATION_REPORT.md`.
+
+**Computational complexity.** O(households) per month.
+
+**Alternatives considered.** No government.
+
+**Reason for selection.** Without steady public debt there is too little money to save, and demand falls short.
+
+**Modifications for the game.** None.
+
+**Pseudocode.** ```
+pay benefits; collect tax; add interest to debt; adjust next month's tax rate
+```
+
+**Tests required.** Unit: only people without work receive benefits. Integration: E6, E13.
+
+## Changes to ECO-01 and ECO-03 in stage 2
+- **Cost** now includes machine wear and loan interest (`ADAPTED`).
+- **Pay** is not cut while a shop wants more staff but lacks machines (`ADAPTED`).
+- **Spending** takes the form used by CAIANI16: `c = a·(income after tax) + b·(deposits)`. The paper's own values could not be read, so a = 0.4 and b = 0.08 per month are **hypothetical**.
+- **Dividends** are all spare cash, as in LENGNICK13, unless net worth would fall below 20% of assets (`ADAPTED`).

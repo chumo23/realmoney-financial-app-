@@ -47,11 +47,12 @@ class EconomyParams:
     assenza_price_step: float = 0.1
     income_memory: float = 0.96
     wealth_share: float = 0.05
+    income_share: float = 0.4       # Caiani et al. (2016) spending form; the value is hypothetical
 
     def __post_init__(self):
         if self.price_rule not in ("lengnick", "assenza"):
             raise ValueError("unknown price rule")
-        if self.spending_rule not in ("lengnick", "assenza"):
+        if self.spending_rule not in ("lengnick", "assenza", "caiani"):
             raise ValueError("unknown spending rule")
         if not 1 <= self.sellers < self.firms:
             raise ValueError("each household needs fewer sellers than there are firms")
@@ -102,6 +103,7 @@ class Economy:
     def __init__(self, params=EconomyParams(), seed=0, productivity=None):
         self.p, self.rng = params, np.random.default_rng(seed)
         H, F, rng = params.households, params.firms, self.rng
+        self.shops = F                  # firms that sell to households; stage 2 adds others
         self.output = np.full(F, round(params.output_per_worker * GOOD), dtype=np.int64)
         if productivity is not None:
             self.output = np.round(self.output * productivity).astype(np.int64)
@@ -121,6 +123,7 @@ class Economy:
         self.dismiss = np.zeros(F, bool)
         self.short = np.zeros((H, params.sellers), dtype=np.int64)
         self.smooth_income = self.reserve.astype(float)
+        self.last_income = self.smooth_income
         self.history = []
 
     def staff(self):
@@ -169,7 +172,7 @@ class Economy:
 
     def _choose_sellers(self):
         p, rng, H = self.p, self.rng, self.p.households
-        weight = np.cumsum(self.staff() + 0.0)
+        weight = np.cumsum(self.staff()[:self.shops] + 0.0)
         look = np.flatnonzero(rng.random(H) < p.price_search)
         slot = rng.integers(0, p.sellers, look.size)
         found = np.searchsorted(weight, rng.random(look.size) * weight[-1], side="right") if weight[-1] else None
@@ -184,7 +187,7 @@ class Economy:
         if drop.size:
             reach = np.cumsum(self.short[drop], axis=1)
             slot = (reach <= (rng.random(drop.size) * total[drop])[:, None]).sum(axis=1)
-            found = rng.integers(0, p.firms, drop.size)
+            found = rng.integers(0, self.shops, drop.size)
             fresh = ~(self.sellers[drop] == found[:, None]).any(axis=1)
             self.sellers[drop[fresh], slot[fresh]] = found[fresh]
         self.short[:] = 0
@@ -215,6 +218,8 @@ class Economy:
         real = cash / level
         if p.spending_rule == "lengnick":
             want = np.minimum(real ** p.spending_power, real)
+        elif p.spending_rule == "caiani":
+            want = np.minimum((p.income_share * self.last_income + p.wealth_share * cash) / level, real)
         else:
             want = np.minimum((self.smooth_income + p.wealth_share * cash) / level, real)
         return np.floor(want * GOOD / DAYS).astype(np.int64)
@@ -278,6 +283,7 @@ class Economy:
         share[int(wealth.argmax())] += gap
         books.post("profits", share, -profit)
         self.smooth_income = p.income_memory * self.smooth_income + (1 - p.income_memory) * (income + share)
+        self.last_income = (income + share).astype(float)
         self.reserve = np.where(has_job, np.maximum(self.reserve, income),
                                 np.round(self.reserve * (1 - p.reservation_cut))).astype(np.int64)
 

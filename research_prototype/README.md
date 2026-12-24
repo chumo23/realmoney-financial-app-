@@ -1,6 +1,6 @@
 # CapitalWorld research prototype
 
-Reference version of the eight stock and portfolio models, and stage 1 of the virtual economy. Research code, not the app engine.
+Reference version of the eight stock and portfolio models, and stages 1 and 2 of the virtual economy. Research code, not the app engine.
 
 **Every parameter in the tests is a made-up test value. Nothing here is fitted to a real market, and no output is a forecast.**
 
@@ -9,6 +9,7 @@ Reference version of the eight stock and portfolio models, and stage 1 of the vi
     python run_validation.py            # simulated-data study, about 2.5 minutes, writes results.json
 
     python run_stage1.py                # virtual economy, about 20 minutes on 4 cores; name parts to run fewer
+    python run_stage2.py                # with banks and government, about 30 minutes on 4 cores
 
 | Module | Models |
 |---|---|
@@ -21,6 +22,7 @@ Reference version of the eight stock and portfolio models, and stage 1 of the vi
 | `allocation.py` | PRT-04 allocation |
 | `valuation.py` | PRT-05 discounted cash flow |
 | `economy.py` | ECO-01 to ECO-04: households, firms, jobs, goods, exact accounts |
+| `credit.py` | ECO-05 to ECO-09: machines, bank, failures, central bank, taxes and benefits |
 | `ledger.py` | One-way sync rules from the Economic Rulebook |
 
 Equations and sources: `docs/research/MATHEMATICAL_SPECIFICATIONS.md`.

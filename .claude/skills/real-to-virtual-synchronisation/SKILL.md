@@ -24,7 +24,7 @@ Read `CLAUDE.md` and `docs/research/RESEARCH_POLICY.md`. For anything economic, 
 5. Test isolation.
 
 ## Guidance
-- Event fields: random ID, contract version, date, category, amount in sen. Nothing else.
+- Event fields: random ID, entry version, kind (such as income, expense or refund), date, amount in sen, the ID of the expense a refund belongs to, and contract version. Nothing else, and no spending category.
 - The finance app writes to the inbox. The simulation opens it read-only and stores applied IDs in its own database.
 - Required tests: real ledger cannot be opened, replay is harmless, real file checksum is unchanged.
 

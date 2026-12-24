@@ -1,0 +1,31 @@
+# CapitalWorld
+
+## Research-driven simulation principle
+
+CapitalWorld is an educational simulation built on evidence, not an entertainment game with invented economics.
+
+- Never invent economic formulas, returns, appreciation rates, papers, DOIs or data.
+- Before proposing or coding any economic feature, read `docs/research/MODEL_REGISTRY.md` and `docs/research/RESEARCH_POLICY.md`.
+- Only models marked `APPROVED` or later in the registry may be implemented. Only the owner approves.
+- Label every equation and parameter `PUBLISHED`, `ADAPTED`, `ACCOUNTING`, `GAMEPLAY` or `UNVALIDATED`.
+- Published reference values in `CALIBRATION_REPORT.md` are for comparison. Do not use them as engine parameters.
+- Real records flow one way into the virtual world. Nothing virtual may write to real records.
+- Never overwrite observed market prices with model output.
+- The AI assistant explains results. It never produces a market number itself.
+- Never discourage necessary real-life spending. See `docs/simulation/ECONOMIC_RULEBOOK.md`.
+- Use recorded random seeds, and record failed validation tests as well as passed ones.
+
+Architecture: `docs/simulation/SIMULATION_ARCHITECTURE.md`. Equations: `docs/research/MATHEMATICAL_SPECIFICATIONS.md`. References: `docs/research/references.csv`.
+
+## Toolkit, dependencies and security
+
+**Status: approved by the owner on 24 December 2026.** `docs/toolkit/TEST_REPORT.md` records what is installed and tested.
+
+- Before adding any library, plugin, skill, MCP server or data source, read its registry in `docs/toolkit/`: `SCIENTIFIC_LIBRARIES.md`, `PLUGIN_REGISTRY.md`, `SKILLS_REGISTRY.md`, `MCP_REGISTRY.md`, `DATA_SOURCE_REGISTRY.md`. Full records are in `TOOLKIT_AUDIT.md`.
+- Anything without an approved entry needs an audit record and the owner's yes first.
+- Follow `docs/toolkit/SECURITY_POLICY.md`. Never read real financial records. Use synthetic data only.
+- Never add trading, money-transfer or bank-login ability.
+- Compute with the approved numerical libraries. Never estimate a result with a language model.
+- Do not store FRED, Yahoo Finance or unlicensed Bursa Malaysia data.
+- Python is standard 3.13, not the free-threaded build. Pin versions with hashes, and use releases at least 14 days old.
+- Setup steps and tests: `docs/toolkit/INSTALLATION_PLAN.md`.

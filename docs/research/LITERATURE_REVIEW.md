@@ -1,0 +1,73 @@
+# Literature review
+
+**Version 0.2, 24 December 2026.** Stocks and portfolios are reviewed in depth. Other areas are surveyed enough to design the architecture and need their own review before any of their models is built. Bracketed codes refer to `references.csv`, which records how closely each source was read. Text was read through an automated page extractor, so equations need a check against the PDF before implementation.
+
+This is a targeted review, not a systematic one. Papers were found by web search, so relevant work may be missing. 47 of 61 references were matched to Crossref or OpenAlex, and OpenAlex flags none of the 42 it could check as retracted. One, [CAIANI16], has a corrigendum that must be read before use.
+
+## 1. Stock prices and returns
+
+**What a credible market must reproduce.** Cont's list of stylised facts [CONT01] is the usual yardstick. A 2023 re-test on Dow 30 intraday data [RATL23] supported eight of the eleven, including no simple predictability, heavy tails, volatility clustering and slow decay of volatility. It did not support gain/loss asymmetry, the leverage effect or asymmetry across timescales. The sample is only 103 trading days, so this weakens those three facts without overturning them.
+
+**Geometric Brownian Motion** has thin tails and constant volatility, so it fails on heavy tails and clustering by construction. It is useful only as a teaching baseline and a benchmark to beat.
+
+**GARCH family.** Hansen and Lunde [HANLUN05] compared 330 models. For exchange rates nothing significantly beat GARCH(1,1). For IBM shares it did less well, and the best model allowed asymmetric responses and t-distributed errors. Glosten and co-authors [GJR93] also found that negative shocks raise next-period variance while positive ones do not.
+
+**Malaysian evidence points the same way.** On weekly data for 2000 to 2018, t-distributed errors fitted best among symmetric models for all four Bursa indices, and an asymmetric threshold model fitted best among asymmetric models for the KLCI [JEFRIE20]. V-Lab's daily KLCI estimates for 1990 to 2026 give a leverage term of 0.0656 with a t-statistic of 2.80 [VLAB].
+
+**A problem we found in the V-Lab numbers.** Their persistence is 0.9975. Combined with their constant, our calculation gives a long-run volatility of about 29% a year. The sample contains the 1997 to 1998 crisis, and estimates this close to 1 make the long-run level very fragile. These values must not be copied into the engine. We propose to anchor long-run volatility to a chosen sample and report how results change with that sample.
+
+**Stochastic volatility (Heston)** [HESTON93] was built for option pricing. Its volatility is hidden, so estimation is harder, and CapitalWorld does not price options. Benefits over GARCH for this use are not established by anything we read.
+
+**Regime switching.** Ang and Timmermann [ANGTIM11] estimate two US regimes with monthly volatility of 4.89% and 2.45%. They cannot reject that both regimes have the same mean return, so labels such as "bull" and "bear" are really high and low volatility. Combining regimes with GARCH is possible [HAAS04] but adds estimation difficulty.
+
+**Agent-based markets.** The best model in Franke and Westerhoff's contest [FRANKE12] generates clustering and heavy tails from switching between fundamental and trend-following traders. It has seven estimated parameters fitted to the S&P 500 for 1980 to 2007. It is valuable for teaching why bubbles form. It has not been fitted to Malaysia in anything we found.
+
+## 2. Crashes and contagion
+
+Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong evidence for jumps in both returns and volatility [ERAKER03]. Bates [BATES19] then showed with intraday data that crashes such as 1987 developed over the day through volatility feeding on itself, and that individual price jumps were small.
+
+**Consequence for the design:** crashes should mainly come from volatility dynamics and heavy tails. Adding a separate jump process on top risks counting the same crash twice.
+
+**Contagion.** Forbes and Rigobon [FORRIG02] showed that correlations rise mechanically when volatility rises. After correction, the 1987, 1994 and 1997 episodes showed virtually no contagion. A factor model whose market volatility changes over time already produces this effect. Correlations that rise more in falls than in gains [ANGCHEN02] remain a separate test the model must face.
+
+## 3. Expected returns
+
+**Timing the market.** Welch and Goyal [WELGOY08] found that no proposed predictor would have helped a real investor beat the historical average out of sample. The engine therefore will not contain a hidden predictable signal for players to discover.
+
+**Level of returns.** Across 16 advanced economies from 1870 to 2015, average real returns were 6.88% for equity, 1.03% for bills and 7.06% for housing [JORDA19]. Malaysia is not in that sample. A Malaysian premium is an open calibration question, not a number we can state today.
+
+**Individual shares.** About 4% of US listed companies account for all net wealth created above Treasury bills since 1926 [BESSEM18]. A simulated market in which most shares do well would teach the wrong lesson.
+
+**Factors.** Fama and French's three factors explain most variation in diversified US portfolios, with R² typically above 0.93 [FF93]. One study supports the three-factor model on Bursa Malaysia for 2005 to 2018 [ROHUMA23]. That is a single paper read in abstract. High R² for portfolios does not carry over to single shares.
+
+## 4. Portfolio choice and risk
+
+**Mean-variance optimisation** is the foundation of portfolio theory but is fragile in practice. DeMiguel and co-authors [DEMIG09] found that none of 14 models consistently beat an equal split across seven datasets. They estimate that about 3,000 months of data would be needed with 25 assets. Shrinking the covariance matrix [LEDWOLF04] reduces estimation error, but nothing we read shows that it reliably overturns that result.
+
+**Risk measures.** VaR gives a threshold and says nothing about losses beyond it. CVaR averages those losses, and Rockafellar and Uryasev [ROCKUR00] show it can be calculated and optimised as a linear programme.
+
+**Long-term projection.** Simulating from resampled blocks of history [POLROM94] keeps the observed shape of returns and short-term dependence. It cannot produce anything worse than the building blocks in the sample.
+
+**Investor behaviour.** US households that traded most earned about 11% a year against about 18% for the market from 1991 to 1996 [BARODE00]. Transaction costs must be visible in the game.
+
+**Trading costs.** Almgren and co-authors [ALMGREN05] estimate price impact on US large caps. The model explains under 1% of individual outcomes and has little small-cap data. Its use on Bursa shares is unsupported until tested.
+
+## 5. Macroeconomy (survey level)
+
+- **Accounting foundation.** Stock-flow consistent models require every payment to have a source and a destination [NIKZEZ17]. The same survey warns that investment equations are contested and the supply side is often thin.
+- **Agent-based foundation.** Caiani and co-authors [CAIANI16] combine agents with full accounting, but unemployment is too volatile (13.25 against 8.22 in the data). Poledna and co-authors [POLEDNA23] report the first agent-based model able to compete with standard forecasting models, for Austria. An open-source version exists [BEFOREIT] and is licensed AGPL-3.0, which can oblige you to publish your source code if you build on it.
+- **Interest rates.** For Malaysia, quarterly 2005 to 2021, one estimate gives smoothing of 0.931, inflation response of 1.284 and output response of 0.118 [MCNELIS23]. Taylor's original weights [TAYLOR93] are for the United States.
+- **Delays.** US evidence shows output peaking about one and a half years after a monetary shock and inflation about two years after [CEE05].
+- **Inflation. The Malaysian evidence conflicts.** An IMF paper finds an output gap effect of roughly 0.4 [IMF18147]. A 2026 Bank Negara paper calls the unemployment relationship weak, with the wrong sign before COVID [WILLIAMS26]. The engine should carry wide uncertainty here.
+- **Exchange rates.** Structural models did not beat a random walk out of sample [MEEROG83].
+
+## 6. Households, housing and business (survey level)
+
+- **Spending.** Bank Negara estimates that spending out of an extra ringgit falls from 0.81 for households earning up to RM1,000 a month to 0.25 above RM10,000 [MURUG13]. The data are a 2009/10 cross-section and cannot separate temporary from permanent income.
+- **Saving.** Buffer-stock theory [CARROLL97] describes the typical household better than the textbook life-cycle model, according to its author.
+- **Risk attitudes.** The well-known prospect theory parameters come from 25 students whose choices were not paid [TVKA92]. The general patterns replicated across 19 countries for 94% of items, often in weaker form [RUGGERI20]. We propose to use the theory for feedback to the player and not to drive prices.
+- **House prices** show inertia [CASHIL89]. In 62 US cities, average estimates were 0.33 for momentum and 0.25 for correction toward fundamental value [CAPOZZA04]. We found no comparable Malaysian estimate. One Malaysian study has 25 annual observations and reports no coefficients [ZAINI26].
+- **Business.** Demand estimation [BLP95] and distress prediction [ALTMAN17] were located but not read.
+
+## 7. Gaps to close
+1. Read the original of [MARKO52] and find a primary source for the Sharpe ratio. 2. Read other sources at level `A`, `B` or `U` before relying on them. 3. Malaysian equity premium, small-cap costs and factor returns. 4. Malaysian house price dynamics, vacancy and rent. 5. Full reviews for business, housing and human capital. 6. Liquidity, price discovery and sentiment, which have only been touched on.

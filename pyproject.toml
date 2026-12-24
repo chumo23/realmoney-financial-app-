@@ -1,0 +1,59 @@
+[project]
+name = "capitalworld"
+version = "0.0.0"
+description = "Research-driven personal finance and economic simulation"
+requires-python = "==3.13.*"
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "pandas==3.1.2",
+    "pyarrow==26.0.1",
+    "duckdb==2.0.1",
+    "sympy==1.14.0",
+    "statsmodels==0.15.0",
+    "arch==9.0.0",
+    "cvxpy==1.9.4",
+    "SALib==1.6.0",
+    "scikit-learn==1.10.0",
+    "matplotlib==3.11.2",
+    "pydantic==2.14.4",
+    "pandera==0.36.0",
+    "sqlalchemy==2.1.10",
+    "alembic==1.20.1",
+    "sqlcipher3==0.6.5",
+    "keyring==25.7.0",
+    "httpx==0.29.0",
+    "feedparser==6.0.14",
+    "pyalex==0.21",
+    "habanero==2.9.2",
+    "arxiv==4.1.1",
+    "pdfplumber==0.11.11",
+    "fastapi==0.167.0",
+    "uvicorn==0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis==6.170.41",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pytest-benchmark==5.3.1",
+    "ruff==0.17.7",
+    "pyright==1.1.414",
+    "pip-audit==2.10.1",
+    "bandit==1.9.4",
+    "cyclonedx-bom==9.0.2",
+]
+
+[tool.uv]
+package = false
+exclude-newer = "2026-12-11T00:00:00Z"
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pyright]
+include = ["checks/python"]
+venvPath = "."
+venv = ".venv"

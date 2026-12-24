@@ -1,0 +1,16 @@
+.env*
+*.db
+*.db-*
+*.sqlite*
+data/private/
+imports/
+exports/
+.venv/
+node_modules/
+dist/
+test-results/
+playwright-report/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.claude/settings.local.json

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "disableClaudeAiConnectors": true,
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "blockWritesOutsideWorkingDirectories": true,
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./data/private/**)",
+      "Read(./imports/**)",
+      "Read(./exports/**)",
+      "mcp__magicui",
+      "mcp__a11y",
+      "mcp__blender",
+      "mcp__plugin_design_slack",
+      "mcp__plugin_design_linear",
+      "mcp__plugin_design_atlassian",
+      "mcp__plugin_design_notion",
+      "mcp__plugin_design_intercom",
+      "mcp__plugin_design_figma"
+    ],
+    "ask": [
+      "Bash(uv add *)",
+      "Bash(uv pip install *)",
+      "Bash(npm install *)",
+      "Bash(npx *)",
+      "Bash(uvx *)",
+      "Bash(git push *)"
+    ]
+  },
+  "enabledPlugins": {
+    "pyright-lsp@anthropic-plugin-directory": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": false,
+    "pydantic-ai@anthropic-plugin-directory": false,
+    "example-skills@curated-skills": false
+  }
+}

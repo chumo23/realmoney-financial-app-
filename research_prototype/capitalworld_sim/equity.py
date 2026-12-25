@@ -39,6 +39,7 @@ class EquityParams(CreditParams):
     rate_memory: float = 60.0         # ADAPTED: months over which investors average the real rate
     news_at_once: float = 1.0         # ADAPTED: share of a value change the dealer quotes at once
     value_floor: float = 0.1          # ADAPTED: least value, as a share of the average company
+    profit_floor: float = 0.25        # ADAPTED: least average profit used for scaling, as a share of the ten-year average
     # Dealer. Order size: buying 1% of the shares moves the price 5%, Gabaix and Koijen (2021)
     price_multiple: float = 5.0
     shares: int = 1_000_000           # per company
@@ -49,7 +50,8 @@ class EquityParams(CreditParams):
     # Household spending from changes in share wealth, per year,
     # Chodorow-Reich, Nenov and Simsek (2021). 0 switches the link off.
     wealth_link: float = 0.032
-    wealth_memory: float = 60.0       # ADAPTED: months of the average that wealth is compared with
+    wealth_habit: float = 0.71        # share of the old reaction left after a quarter, Carroll et al. (2011)
+    lasting_share: float = 0.23       # ADAPTED: part of a gap between price and value that owners treat as lasting
 
 
 class ShareBooks:
@@ -130,10 +132,12 @@ class ShareEconomy(CreditEconomy):
         if len(months) < 60 or months.sum() <= 0:
             return
         total = np.vstack([np.zeros(self.shops), months.cumsum(axis=0)])
+        least = self.p.profit_floor * months.mean()
 
         def span(start, stop):
             made = total[stop] - total[start]
-            return made / np.maximum(made.mean(axis=1), 1)[:, None] - 1
+            scale = np.maximum(made.mean(axis=1), least * (stop - start))[:, None]
+            return (made - made.mean(axis=1)[:, None]) / scale
 
         t = np.arange(12, len(months) - 23, 3)
         quarters = np.stack([span(t - 3 * k - 3, t - 3 * k).ravel() for k in range(4)])
@@ -146,9 +150,11 @@ class ShareEconomy(CreditEconomy):
     def company_value(self):
         """Present value of profit that drifts back to the average, at the real rate plus premium and failure risk."""
         p, months = self.p, np.array(self.reports[-12:])
-        mean = max(float(months.mean()) * 12, 1.0)
+        least = max(p.profit_floor * float(np.mean(self.reports)), 1.0)      # a month, when most companies lose money
+        mean = 12 * max(float(months.mean()), least)
         quarters = months[::-1].reshape(4, 3, -1).sum(axis=1)
-        gaps = quarters / np.maximum(quarters.mean(axis=1), 1)[:, None] - 1
+        usual = quarters.mean(axis=1)
+        gaps = (quarters - usual[:, None]) / np.maximum(usual, 3 * least)[:, None]
         ahead = mean * np.clip(self.weights @ gaps, -1, None)
         risk = 12 * self.failure_odds(self.leverage[:self.shops])
         rate = np.maximum(self.real_rate, 0) + p.premium + np.minimum(risk, 1)
@@ -168,7 +174,7 @@ class ShareEconomy(CreditEconomy):
         self.books = ShareBooks(shares, np.rint(shares * (1 - p.dealer_shares)), p.investor_cash * whole, p.dealer_cash * whole)
         # These deposits are an opening endowment held apart from the real side.
         self.index, self.index_value, self.day = 1.0, 1.0, 0
-        self.usual_wealth = whole
+        self.extra_wealth = 0.0
         self.open = True
 
     def share_price(self):
@@ -245,7 +251,10 @@ class ShareEconomy(CreditEconomy):
             self.books.pay_investors(min(spare, self.books.cash[1] / 2))
         self.books.check()
         self.wealth = float(self.share_price().sum() * p.shares)
-        self.usual_wealth += (self.wealth - self.usual_wealth) / p.wealth_memory
+        # Higher profits already reach owners as dividends, so only the gap between price and value is new to
+        # them. They treat part of it as lasting and react slowly.
+        lasting = p.lasting_share * (self.wealth - float(self.value.sum()))
+        self.extra_wealth += (1 - p.wealth_habit ** (1 / 3)) * (lasting - self.extra_wealth)
 
     def _plan_spending(self):
         plan = super()._plan_spending()
@@ -253,7 +262,7 @@ class ShareEconomy(CreditEconomy):
             return plan
         # Owners spend a little more after share prices rise and a little less after they fall.
         cash = self.accounts.households
-        change = self.p.wealth_link / 12 * (self.wealth - self.usual_wealth) / max(int(cash.sum()), 1)
+        change = self.p.wealth_link / 12 * self.extra_wealth / max(int(cash.sum()), 1)
         level = self.price[self.sellers].mean(axis=1)
         plan = plan + np.floor(change * cash / level * 1000 / DAYS).astype(np.int64)
         return np.clip(plan, 0, np.floor(cash / level * 1000 / DAYS)).astype(np.int64)

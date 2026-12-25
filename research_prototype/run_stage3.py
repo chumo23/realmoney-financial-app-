@@ -1,7 +1,7 @@
 """Stage 3 tests. Pass marks are in docs/research/VALIDATION_REPORT.md and were fixed first.
 
-python run_stage3.py [--trial] [part ...]   parts: market links switches liquidity extreme map long
-Results are merged into results_stage3.json. --trial uses other seeds and a separate file.
+python run_stage3.py [--trial] [part ...]   parts: spending market links switches liquidity extreme map long
+Results are merged into results_stage3_repaired.json. --trial uses other seeds and a separate file.
 """
 
 import copy
@@ -16,10 +16,11 @@ import numpy as np
 from capitalworld_sim.credit import CreditEconomy, CreditParams
 from capitalworld_sim.economy import DAYS
 from capitalworld_sim.equity import EquityParams, ShareEconomy
+from run_stage2 import cycle
 
 TRIAL = "--trial" in sys.argv
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trial_stage3.json" if TRIAL else "results_stage3.json")
-BASE = 90000 if TRIAL else 61000
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trial_stage3.json" if TRIAL else "results_stage3_repaired.json")
+BASE = 92000 if TRIAL else 65000
 OPEN, SETTLE = 240, 60               # months before the market opens, and before anything is measured
 COST = 0.0025                        # cost of each trade for the test strategies, hypothetical
 FAIL = (ArithmeticError, ValueError, OverflowError, np.linalg.LinAlgError)
@@ -169,9 +170,26 @@ def fall(job):
 def links(pool):
     out = {"real side unchanged when off": pool.map(same_side, range(BASE + 100, BASE + 108), chunksize=1)}
     for link in (0.0, 0.032):
-        out[f"fall of 30%, link {link}"] = interval(pool.map(fall, [(s, link) for s in range(BASE + 110, BASE + 170)], chunksize=1))
-    for link in (0.0, 0.016, 0.032, 0.064):
+        out[f"fall of 30%, link {link}"] = interval(pool.map(fall, [(s, link) for s in range(BASE + 2000, BASE + (2016 if TRIAL else 2160))], chunksize=1))
+    for link in (0.0, 0.032, 0.064, 0.128):
         out[f"link {link}"] = many(pool, range(BASE + 180, BASE + 188), 600, wealth_link=link)
+    return out
+
+
+def swings(job):
+    """The business-cycle measures of stage 2, with the share market open."""
+    seed, link = job
+    e = world(seed, 600, wealth_link=link)
+    return cycle({c: e.series(c)[OPEN + SETTLE:] for c in CreditEconomy.COLUMNS})
+
+
+def spending(pool):
+    n, out = 8 if TRIAL else 40, {}
+    got = pool.map(swings, [(s, link) for link in (0.0, 0.032) for s in range(BASE + 3000, BASE + 3000 + n)], chunksize=1)
+    for name, w in (("link off", got[:n]), ("link on", got[n:])):
+        out[name] = {k: interval([x[k] for x in w]) for k in ("output_swing_pct", "investment_ratio", "consumption_ratio", "persistence")}
+        out[name]["E10a_worlds"] = float(np.mean([x["investment_ratio"] > 1 and x["consumption_ratio"] < 1 for x in w]))
+    out["change in consumption ratio"] = interval([b["consumption_ratio"] - a["consumption_ratio"] for a, b in zip(got[:n], got[n:])])
     return out
 
 
@@ -189,7 +207,7 @@ def steady(job):
             "inflation": 1200 * float(np.log(price[-1] / price[0]) / price.size), "spending_swing_pct": 100 * float((output[30:-30] - usual).std()),
             "shop_failures": 12 * float(c("shop_failures").mean()), "return": 1200 * float((index[-1] - index[0]) / index.size),
             "daily_swing": 100 * float(g.std()), "tail": tail(g), "fade_100": fade(abs(g), 100), "largest_gap": float(np.abs(c("index_mispricing")).max()),
-            "worst_day_pct": 100 * float(g.min()), "worst_year_pct": 100 * float(np.exp((index[12:] - index[:-12]).min()) - 1),
+            "worst_day_pct": 100 * float(g.min()), "best_day_pct": 100 * float(g.max()), "worst_year_pct": 100 * float(np.exp((index[12:] - index[:-12]).min()) - 1),
             "unfilled": float(c("unfilled").mean()), "unfilled_last_decade": float(c("unfilled")[-120:].mean()),
             "dealer_least": float(c("dealer_capital").min()), "price_earnings": float((c("share_wealth") / c("earnings")).mean())}
 
@@ -197,7 +215,7 @@ def steady(job):
 def pack(got):
     ok = [x for x in got if "error" not in x]
     good = [x["peak"] <= 0.2 and -2 <= x["inflation"] <= 6 and x["largest_gap"] < np.log(4) for x in ok]
-    pick = {"peak": max, "largest_gap": max, "worst_day_pct": min, "dealer_least": min}
+    pick = {"peak": max, "largest_gap": max, "worst_day_pct": min, "best_day_pct": max, "dealer_least": min}
     return {"errors": [x["error"] for x in got if "error" in x], "stable": sum(good) / len(got),
             "real_side_stable": sum(x["peak"] <= 0.2 and -2 <= x["inflation"] <= 6 for x in ok) / len(got)} | {
             k: float(pick.get(k, np.mean)([x[k] for x in ok])) for k in (ok[0] if ok else ())}
@@ -270,14 +288,14 @@ def extremes(pool):
     out = {}
     for i, n in enumerate(names):
         g = got[4 * i:4 * i + 4]
-        out[n] = [x["error"] for x in g if "error" in x] or {k: float(np.mean([x[k] for x in g])) for k in g[0]}
+        out[n] = [x["error"] for x in g if "error" in x] or {k: float((max if k == "largest_day_pct" else np.mean)([x[k] for x in g])) for k in g[0]}
     return out
 
 
 RANGES = {"value_pull": (0.06, 0.24), "trend_pull": (0.75, 2.25), "herding": (1.4, 2.2), "mispricing_pull": (9.0, 36.0), "mood_bias": (-0.65, 0.0),
           "value_noise": (0.38, 1.5), "trend_noise": (1.0, 3.1), "impact": (0.005, 0.015), "own_noise": (0.25, 1.0), "premium": (0.0255, 0.0743),
           "price_multiple": (3.0, 8.0), "dealer_shares": (0.1, 0.4), "dealer_cash": (0.1, 0.4), "dealer_strain": (0.0, 1.0),
-          "rate_memory": (12.0, 120.0), "wealth_memory": (24.0, 120.0)}
+          "rate_memory": (12.0, 120.0), "wealth_habit": (0.0, 0.9), "lasting_share": (0.0, 1.0), "wealth_link": (0.0, 0.064)}
 
 
 def region(pool):
@@ -290,7 +308,7 @@ def long(pool):
     return many(pool, range(BASE + 1000, BASE + (1008 if TRIAL else 1100)), 1140)
 
 
-PARTS = {"market": market, "links": links, "switches": switches, "liquidity": liquidity, "extreme": extremes, "map": region, "long": long}
+PARTS = {"spending": spending, "market": market, "links": links, "switches": switches, "liquidity": liquidity, "extreme": extremes, "map": region, "long": long}
 
 if __name__ == "__main__":
     warnings.filterwarnings("ignore", category=RuntimeWarning)

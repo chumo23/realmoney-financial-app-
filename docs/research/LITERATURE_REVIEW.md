@@ -80,7 +80,7 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 
 **Share prices from traders.** The Franke and Westerhoff model [FRANKE12] fits US data on heavy tails and turbulence with two kinds of trader. An order book model [CHIARELLA09] gives more detail at a higher cost, and gave larger gains than losses in some settings, the opposite of real markets. Borrowing by investors [THURNER12] is a separate route to crashes: forced sales feed on themselves.
 
-**Linking shares and the economy** can destabilise both [WESTER12]. A study of US counties finds that people spend about 3.2 cents more a year for each extra dollar of share wealth [CHORNEN21].
+**Linking shares and the economy** can destabilise both [WESTER12]. A study of US counties finds that people spend about 3.2 cents more a year for each extra dollar of share wealth [CHORNEN21]. US consumption reacts to lasting changes in wealth and hardly to passing ones [LETLUD04]. It also reacts slowly: about 71% of a change carries over to the next quarter [CAROTS11]. Swedish households spend 39% to 60% of extra dividends but only about 3% of extra capital gains, except the poorer half, who spend about 23% [DIMAGG20].
 
 **Several shares at once.** Schmitt and Westerhoff [SCHWES14] let traders move between two markets hit by shared shocks, which makes the markets move together. For single US shares, about 16% of the variance comes from the whole market, 12% from the industry and 72% from the company [CLMX01]. News about a company's cash flows matters more than twice as much as changes in what investors demand [VUOLT02].
 

@@ -37,7 +37,7 @@ FIN-01 and FIN-02 stay `APPROVED` for the prototype until this change of role is
 | MKT-01 | Share prices | Switching investors and a dealer [FRANKE12, WESTER12] | Order book [CHIARELLA09]; FIN-01 | 3 | BUILT, gate met |
 | MKT-03 | Company value | Profit that fades towards the average, with forecasts learned from reports [OHLSON95, ASHTON11] | PRT-05; last year's profit alone | 3 | BUILT, gate met |
 | MKT-04 | Dealer and share accounts | One dealer with limited cash and shares [GABKOI21, COMFOR10] | Market clearing [BROHOM98] | 3 | BUILT, gate met |
-| MKT-05 | Spending from share wealth | 3.2 cents a year per unit of wealth [CHORNEN21] | No link | 3 | BUILT, gate met |
+| MKT-05 | Spending from share prices | 3.2 cents a year per unit of the lasting gap between price and value, building up slowly [CHORNEN21, LETLUD04, CAROTS11] | All share wealth, which counted profits twice; no link | 3 | BUILT, gate met |
 | MKT-02 | Borrowing by investors | Loan limits and forced sales [THURNER12] | None | 5 | CANDIDATE |
 | HOU-05 | Homes, rent, mortgages | Bids and offers with loan limits [BAPTISTA16] | HOU-01 price equation | 4 | PROPOSED |
 | ECO-10 | Innovation and growth | Research, imitation and competition [DOSI10] | Solow trend | 5 | CANDIDATE |

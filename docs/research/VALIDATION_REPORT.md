@@ -404,3 +404,73 @@ Switching between the two groups is what creates heavy tails and lasting turbule
 | `trend_pull=0.75` | 3 of 4 | 23% | 1.7 times |
 
 Unit tests: 50 of 50 pass.
+
+## Stage 3 repair, household spending: test plan, fixed 25 December 2026 before these tests were run
+Chosen by chumo on 25 December 2026. Code: `run_stage3.py`. Trials used seeds 91,000 to 95,999. The final tests use seeds from 65,000 that were not used before.
+
+**Cause.** The first version counted rising profits twice. Shares yield about 7.3% a year in dividends and households spend 38.6% of income, so one more ringgit of lasting company value already adds about 2.8 sen of spending a year through dividends. That is close to the published 3.2 cents [CHORNEN21], which was then added on top.
+
+**New rule.** Only the gap between price and company value adds spending, because dividends already carry the rest.
+- Owners treat 23% of the gap as lasting. This follows from the model: gaps close at about 20% a year, and at a 6.1% yearly return a gain that fades this fast is worth 6.1/(6.1 + 20.4) of a lasting one. US consumption hardly responds to passing changes in wealth [LETLUD04].
+- The reaction builds up slowly: 71% of the old reaction is left after a quarter [CAROTS11].
+
+Also tried on trial worlds: only a slower reaction, reacting to company value as well, and slower reactions to income. None did better.
+
+| ID | Test | Pass mark |
+|---|---|---|
+| H1 | Swings of household purchases against output, link on, 40 worlds | Average below 1, with the whole 95% interval below 1 |
+| H2 | The same worlds with and without the link | The increase caused by the link has a 95% interval that ends below 0.10 |
+| H3 | E10a from stage 2 | At least 90% of worlds. Trials gave 75% to 92%, so a miss is likely |
+| M11 | Prices fall 30%, 160 pairs of worlds | Purchases drop over the next year, 95% interval below zero |
+| M1 to M9, M12, M13 | As in the stage 3 plan above | Unchanged |
+
+M10 and the switch-off tests are not repeated, because the investors and the dealer have not changed.
+
+**Gate for stage 4:** H1, H2 and the stage 3 gate (M1, M2, M3a, M5, M6, M13).
+
+**Stopped run and one more repair, 25 December 2026.** In one extreme world (half of all deposits lost), nearly all companies lost money in the same quarter. The value formula divided by an average profit close to zero, and the share index rose millions of percent in a day. The number was finite, so M12 as written would have passed it. The run was stopped before the 100-world test. Average profit used for scaling can no longer fall below 25% of its ten-year average (`ADAPTED`). M12 is now stricter: no day may move the index by more than 50%. The same limit is reported for every long run and safe-settings case. All tests start again on the same seeds, because the change should only matter in deep slumps, and equal results elsewhere will show that. The stage 3 results above came from the version with this fault. Their worst single day was a fall of 10%, but their largest daily rise was not recorded.
+
+## Stage 3 repair, household spending: results, 25 December 2026
+Numbers: `research_prototype/results_stage3_repaired.json`. The first version's numbers stay in `results_stage3.json`. **Gate for stage 4: met.** Uncalibrated and not empirically validated.
+
+| Test | First version | Repaired version | Verdict |
+|---|---|---|---|
+| H1 Household purchases against output | 1.23 | 0.88 (0.84 to 0.91) | Pass |
+| H2 Increase caused by the link | 0.34 | 0.00 (-0.04 to 0.05) | Pass |
+| H3 / E10a | 12% of worlds | 95% of worlds, and 85% without the link | Pass |
+| M11 Prices fall 30% | −2.4% | -0.36 (-0.45 to -0.28)% of purchases over a year | Pass |
+| M1 Accounts, real side unchanged with the link off | Pass | No error, 8 of 8 worlds | Pass |
+| M2 Tail index | 3.92 | 3.89 (3.83 to 3.95), 100% of worlds in range | Pass |
+| M3a Turbulence after 100 days | 0.048 | 0.042 (0.037 to 0.048), 98% of worlds | Pass |
+| M3b The same, 0.07 to 0.12 | Fail | 0.042 (0.037 to 0.048) | **Fail** |
+| M4 Link between days | 0.009 | 0.008 (0.005 to 0.011) | Pass |
+| M5 Loosely follows value | Pass | within a factor of two 100.0% of the time; swings 3.0 times value; five-year link 0.48 | Pass |
+| M6 No easy profit | Pass | recent winners -0.4 points, loses 58%; last month's losers -7.5 points, loses 100%; cheapest against value +2.3 points, loses 18%; equal split +0.2 points, loses 43%; daily trend -29.8 points, loses 100% | Pass |
+| M7 Company news against mispricing | 8.3 | 8.6 (8.1 to 9.1) | Pass |
+| M8 Market-wide part of variance | 0.43 | 0.42 (0.41 to 0.44) | **Fail** |
+| M9 Before failure | -26% | -24 (-26 to -22)% | Pass |
+| M12 Extreme conditions | Pass | Largest daily move 10%, limit 50%. Half of deposits lost: 10% unemployment ten years later | Pass |
+| M13 100 worlds, 95 years | 97 stable | 96 stable. Unemployment 2.1%, highest month 65.5%. Inflation 0.3%. Largest daily rise 9% | Pass |
+
+With the link on, output swings 1.65 (1.59 to 1.71)% and investment swings 5.8 (5.6 to 6.0) times as much as output. Without the link: 1.61 (1.55 to 1.67)% and 5.6 (5.3 to 5.9).
+
+**Read H3 with care.** Trials gave 75% to 92% of worlds, and the same 40 worlds without the link give 85%, below the mark. The link should not improve this result, so part of the 95% may be chance.
+
+**One world collapsed.** Unemployment reached 65.5% in one of the 100 long worlds. Four worlds in all passed the 20% limit. The cause was not studied.
+
+The spending and share price results are identical before and after the profit-scaling repair, so that repair only acts in deep slumps.
+
+Largest daily rise in any safe-settings case: 10%.
+
+**Strength of the link (8 worlds each).**
+
+| Spending per ringgit a year | Stable worlds | Swing in household purchases |
+|---|---|---|
+| 0.0 | 100% | 1.6% |
+| 0.032 | 100% | 1.5% |
+| 0.064 | 100% | 1.7% |
+| 0.128 | 100% | 1.7% |
+
+**Safe settings.** 36 cases, 4 worlds of 40 years each. 36 were fully stable.
+
+Unit tests: 52 of 52 pass.

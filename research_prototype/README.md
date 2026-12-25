@@ -10,7 +10,7 @@ Reference version of the eight stock and portfolio models, and stages 1 to 3 of 
 
     python run_stage1.py                # virtual economy, about 20 minutes on 4 cores; name parts to run fewer
     python run_stage2.py                # with banks and government, about 40 minutes on 4 cores; writes results_stage2_repaired.json
-    python run_stage3.py                # with the share market, about an hour on 4 cores
+    python run_stage3.py                # with the share market, about 75 minutes on 4 cores; writes results_stage3_repaired.json
 
 | Module | Models |
 |---|---|

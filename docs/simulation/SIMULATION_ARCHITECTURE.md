@@ -72,7 +72,7 @@ Parameter values in the papers are starting points, not facts about any country.
 
 ## Connecting shares to the real side of the virtual economy
 - Investors' value estimate comes from each firm's own accounts through MKT-03, with quarterly reports on different days.
-- Household spending responds weakly to share wealth: 3.2 cents a year per unit of wealth [CHORNEN21]. Twice that strength made the economy unstable in half of the trial worlds.
+- Household spending responds weakly to share prices. Profits reach households as dividends, so only the gap between price and company value adds spending, and only the part owners treat as lasting. Adding share wealth on top of dividends counted profits twice.
 - Investors and the dealer trade with an opening endowment kept apart from the real side, so with the spending link off the real side is identical to stage 2.
 - The dealer is a real participant with a balance sheet. Without one, money would appear when prices move by formula.
 - Investors cannot spend cash they do not have.

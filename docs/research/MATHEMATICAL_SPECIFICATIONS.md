@@ -919,7 +919,7 @@ Ohlson measures profit against a normal return on book value. Shops here pay out
 
 **Variables.** `E` profit = change in net worth + dividends; `Ē` average over the last 12 months.
 
-**Parameters and units.** Premium 4.32% a year, the paper's estimate from earnings growth; ω and w learned; real rate averaged over 60 months, our choice; least value 10% of an average company, our choice. `UNCALIBRATED`.
+**Parameters and units.** Premium 4.32% a year, the paper's estimate from earnings growth; ω and w learned; real rate averaged over 60 months, our choice; least value 10% of an average company, our choice. When most companies lose money, the average profit used for scaling stays at 25% of its ten-year average or more, our choice. `UNCALIBRATED`.
 
 **Estimation.** Every year, investors fit w and ω by least squares to the last ten years of reports. The chance of failure is the bank's own estimate from ECO-06.
 
@@ -996,47 +996,49 @@ fill orders up to available shares and cash; move cash the other way; check both
 
 **Tests required.** Unit: nobody sells shares or spends cash they lack; damaged books are reported. Integration: M1, M10, M12.
 
-## MKT-05: Household spending from share wealth
+## MKT-05: Household spending from share prices
 
-**Simulation purpose.** Let share prices affect the real economy.
+**Simulation purpose.** Let share prices affect the real economy, without counting company profits twice.
 
-**Original research.** Chodorow-Reich, Nenov and Simsek (2021) [CHORNEN21].
+**Original research.** Chodorow-Reich, Nenov and Simsek (2021) [CHORNEN21] for the size. Lettau and Ludvigson (2004) [LETLUD04] for lasting against passing changes. Carroll, Otsuka and Slacalek (2011) [CAROTS11] for speed.
 
-**DOI or source.** [10.1257/aer.20200208](https://doi.org/10.1257/aer.20200208), summary read.
+**DOI or source.** [10.1257/aer.20200208](https://doi.org/10.1257/aer.20200208), summary and extract read. [10.1257/000282804322970805](https://doi.org/10.1257/000282804322970805), working paper version. [10.1111/j.1538-4616.2010.00365.x](https://doi.org/10.1111/j.1538-4616.2010.00365.x), working paper version.
 
-**Equations.** `PUBLISHED` size: 3.2 cents a year for each dollar of share wealth. `ADAPTED` form:
+**Equations.** `PUBLISHED` size: 3.2 cents a year for each dollar of share wealth. `PUBLISHED` speed: 0.71 of the reaction carries over each quarter. `ADAPTED` form:
 ```
-extra spending per month = 0.032/12·(share wealth − its usual level)
-usual level: moving average with a memory of 60 months
+lasting part  G = θ·(market price of all shares − company value of all shares)
+felt part     X = X₋₁ + (1 − 0.71^(1/3))·(G − X₋₁)
+extra spending per month = 0.032/12·X
+θ = R/(R + δ),  δ = φ·μ·n·252
 ```
+δ is how fast a gap closes in a year in MKT-01. A gain that fades at rate δ is worth θ of a lasting one at return R.
 
-**Variables.** Share wealth = price of all shares.
+**Variables.** `X` share wealth that owners react to.
 
-**Parameters and units.** 0.032 a year, published for the US; 60 months, our choice. `UNCALIBRATED`.
+**Parameters and units.** 0.032 a year; 0.71 a quarter; θ 0.23, from R 6.1% and δ 20.4% measured in a trial world. `UNCALIBRATED`.
 
-**Estimation.** Taken from the paper.
+**Estimation.** Published values for the US. θ is worked out from the model, not estimated.
 
 **Required data.** None.
 
-**Initial and boundary conditions.** Spending never falls below zero or above the household's deposits.
+**Initial and boundary conditions.** Starts at zero. Spending never falls below zero or above the household's deposits.
 
-**Assumptions.** Shares belong to households in proportion to their deposits, as dividends already did. Households do not choose their own shares yet.
+**Assumptions.** Shares belong to households in proportion to their deposits. Changes in company value reach owners as dividends, which are income. One more ringgit of lasting value adds about 2.8 sen of spending a year that way (dividend yield 7.3% times 0.386 of income).
 
-**Empirical evidence.** The estimate compares US counties with more and less share wealth.
+**Empirical evidence.** Swedish households spend 39% to 60% of extra dividends and, among the richer groups, about 3% of extra capital gains [DIMAGG20]. US consumption hardly responds to passing changes in wealth [LETLUD04]. CHORNEN21 treats its price changes as lasting.
 
-**Known limitations.** The response starts the next month. In reality it may build up over one to two years.
+**Known limitations.** Households do not choose shares, and rich and poor react alike. A change in value caused by interest rates alone adds no spending.
 
 **Computational complexity.** O(households) per month.
 
-**Alternatives considered.** No link, available as a switch.
+**Alternatives considered.** Reacting to all share wealth against a five-year average, the first version, which counted profits twice. Only slowing that reaction. No link, available as a switch.
 
-**Reason for selection.** A published size, measured with a clear method.
+**Reason for selection.** Removes the double count and brings the swings of household purchases back below those of output on trial worlds.
 
 **Modifications for the game.** Shares are held through one common pool of investors.
 
 **Pseudocode.** ```
-compare share wealth with its usual level; adjust each household's plan in proportion to deposits
+measure the gap between price and value; let the lasting part build up slowly; adjust each household's plan in proportion to deposits
 ```
 
-**Tests required.** Unit: a price fall lowers planned spending. Integration: M11, M13.
-
+**Tests required.** Unit: a price fall lowers planned spending; no gap, no extra spending. Integration: H1, H2, M11, M13.

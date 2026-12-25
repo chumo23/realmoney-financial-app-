@@ -88,9 +88,9 @@ def test_value_falls_with_debt_and_rises_with_profit(world):
 
 def test_price_fall_lowers_planned_spending():
     e = ShareEconomy(EquityParams(open_month=24, wealth_link=0.032), 4).run(48)
-    e.wealth = e.usual_wealth
+    e.extra_wealth = 0.0
     usual = e._plan_spending().sum()
-    e.wealth = 0.5 * e.usual_wealth
+    e.extra_wealth = -0.1 * e.wealth
     assert e._plan_spending().sum() < usual
 
 
@@ -101,3 +101,16 @@ def test_weak_dealer_moves_prices_more():
     before = a.gap.copy()
     a._share_day(target), b._share_day(target)
     assert np.abs(b.gap - before).sum() == pytest.approx(2 * np.abs(a.gap - before).sum(), rel=0.3)
+
+
+def test_only_the_gap_between_price_and_value_adds_spending():
+    e = ShareEconomy(EquityParams(open_month=24, value_noise=0.0, trend_noise=0.0, trend_pull=0.0), 6).run(30)
+    assert np.allclose(e.gap, 0) and abs(e.extra_wealth) < 1e-3 * e.wealth
+
+
+def test_a_quarter_with_losses_everywhere_does_not_break_values(world):
+    e = ShareEconomy(world.p, 3).run(48)
+    usual = e.company_value().sum()
+    for month in range(-3, 0):
+        e.reports[month] = -np.abs(e.reports[month])
+    assert 0 < e.company_value().sum() < 2 * usual

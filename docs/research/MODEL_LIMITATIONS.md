@@ -40,7 +40,8 @@
 - **Several values are our choices**, tuned on trial worlds: starting public debt, how slowly taxes adjust, how fast machine gaps close and how little net worth owners may leave.
 
 ## Found by stage 3, the share market
-- **Household purchases swing too much.** With the link from share wealth to spending on, they swing about 1.2 times as much as output. In real data, and without the link, they swing less. A slower reaction helped only partly in trials.
+- **Share prices now matter only a little for the economy.** The first version counted company profits twice and made household purchases swing 1.2 times as much as output. The repaired rule brings this to 0.88, as without the link, and a 30% price fall lowers purchases by about 0.4% over a year. A share crash alone does not cause a recession here.
+- **Rare collapses.** Four of 100 long worlds went above 20% unemployment, and one reached 65.5%. The cause was not studied.
 - **Turbulence fades too soon.** After 100 days the size of daily moves is linked by about 0.05, against 0.07 to 0.12 in real indices.
 - **Shares move together too much.** The market explains about 43% of a share's daily variance, against 16% in US data. Spreading money over many companies therefore reduces risk less than it does in reality.
 - **Falls are no more turbulent than rises.** In real markets they usually are.
@@ -52,8 +53,8 @@
 
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.
-- 77 of 95 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
-- 56 were read in text or substantial extract, through an automated page reader. 24 were read as an abstract or record page. 15 were read only through another source, only located, or are still to be looked up.
+- 81 of 99 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
+- 59 were read in text or substantial extract, through an automated page reader. 25 were read as an abstract or record page. 15 were read only through another source, only located, or are still to be looked up.
 - Several Malaysian papers could not be opened.
 
 ## Mechanisms marked UNVALIDATED

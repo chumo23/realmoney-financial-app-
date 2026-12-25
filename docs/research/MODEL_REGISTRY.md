@@ -2,7 +2,7 @@
 
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
 
-Statuses are defined in `RESEARCH_POLICY.md`. The new roles and the architecture were **approved on 24 December 2026. Stages 1 and 2 were approved and are built. Stage 3 and later are not approved**. Models of later stages stay PROPOSED until their stage is approved. Nothing is calibrated or empirically validated.
+Statuses are defined in `RESEARCH_POLICY.md`. The new roles and the architecture were **approved on 24 December 2026. Stages 1 and 2 were approved and are built. Stage 3 was approved on 25 December 2026 and is built. Stage 4 and later are not approved**. Models of later stages stay PROPOSED until their stage is approved. Nothing is calibrated or empirically validated.
 
 ## The eight existing models under the new objective
 Six stay as they are or grow in importance. Two change role. None is discarded.
@@ -34,7 +34,10 @@ FIN-01 and FIN-02 stay `APPROVED` for the prototype until this change of role is
 | ECO-07 | Failure and entry | Negative net worth or unpaid bills mean exit; lenders bear losses [ASSENZA15, CAIANI16] | Threshold rule [GUALDI15] | 2 | BUILT, gate missed by one mark |
 | ECO-08 | Interest rate | Smoothed Taylor rule [TAYLOR93, MCNELIS23] | Fixed rate | 2 | BUILT, gate missed by one mark |
 | ECO-09 | Taxes and benefits | Simple tax and unemployment benefit [CAIANI16, DOSI10] | No government | 2 | BUILT, gate missed by one mark |
-| MKT-01 | Share prices | Switching investors and a dealer [FRANKE12, WESTER12] | Order book [CHIARELLA09]; FIN-01 | 3 | PROPOSED |
+| MKT-01 | Share prices | Switching investors and a dealer [FRANKE12, WESTER12] | Order book [CHIARELLA09]; FIN-01 | 3 | BUILT, gate met |
+| MKT-03 | Company value | Profit that fades towards the average, with forecasts learned from reports [OHLSON95, ASHTON11] | PRT-05; last year's profit alone | 3 | BUILT, gate met |
+| MKT-04 | Dealer and share accounts | One dealer with limited cash and shares [GABKOI21, COMFOR10] | Market clearing [BROHOM98] | 3 | BUILT, gate met |
+| MKT-05 | Spending from share wealth | 3.2 cents a year per unit of wealth [CHORNEN21] | No link | 3 | BUILT, gate met |
 | MKT-02 | Borrowing by investors | Loan limits and forced sales [THURNER12] | None | 5 | CANDIDATE |
 | HOU-05 | Homes, rent, mortgages | Bids and offers with loan limits [BAPTISTA16] | HOU-01 price equation | 4 | PROPOSED |
 | ECO-10 | Innovation and growth | Research, imitation and competition [DOSI10] | Solow trend | 5 | CANDIDATE |

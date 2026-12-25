@@ -311,3 +311,96 @@ In one E14 world the average markup was undefined for two months because no shop
 The three with the highest unemployment all limit bank lending: low bank capital, a strict risk limit, and little recovered from failed shops. The likely reason is that shops then cannot replace machines, but this was not tested separately.
 
 Unit tests: 37 of 37 pass.
+
+## Stage 3, share market: test plan, fixed 25 December 2026 before these tests were run
+Approved by chumo on 25 December 2026. Code: `research_prototype/run_stage3.py`. Trials used other seeds (1 to 5 and 90,000 to 90,999). The final tests use seeds from 61,000 that were not used before. Unless stated, each world runs 300 months first, then is measured for 50 years.
+
+**Changes made during trials**
+- The market opens after 20 years, once the companies' profits have settled.
+- Investors first valued companies on the last 12 months of profit. Buying recent winners then beat the market by about 10 percentage points a year, because the news reached prices late. Investors now fit a forecast to past company reports every year.
+- A first version gave single shares shocks 2.3 times as large as the shared ones, to match the published split of variance. Buying cheap shares then beat the market by 28 points a year and never lost over five years. Single-share shocks are now 0.35 times the shared ones.
+
+| ID | Test | Pass mark | Basis |
+|---|---|---|---|
+| M1 | Every share and every ringgit in the share market, every month of every run. Real side with the spending link off, 8 worlds | No error. Real side identical to stage 2 | Identity |
+| M2 | Large daily moves | Tail index between 2.5 and 5, and excess kurtosis above zero, in 90% of worlds. Six real indices give 3.2 to 3.7 | SCHWES14 |
+| M3a | Lasting turbulence | Size of daily moves still related after 100 days, and less than after 1 day, in 90% of worlds | SCHWES14, CONT01 |
+| M3b | Strength of that link after 100 days | Average between 0.07 and 0.12, as in six real indices. Trials gave 0.045, so a miss is expected | SCHWES14 |
+| M4 | Today's return says little about tomorrow's | Link below 0.05 in size in 90% of worlds | CONT01 |
+| M5 | Prices follow company value loosely | Within a factor of two of value at least 90% of the time. Yearly price swings larger than value swings. Five-year changes linked, 95% interval above zero | BLACK86, SHILLER81 |
+| M6 | No easy profit after costs, for five simple rules | Average gain over the index below 4.4% a year, the published gap between cheap and dear US shares. Each rule loses to the index in at least 10% of five-year periods | HOU14 |
+| M7 | Single shares move mostly on company news | News variance at least twice the variance of mispricing | VUOLT02 |
+| M8 | Market-wide part of a share's daily variance | 0.10 to 0.28. US data gave 0.16, or 0.28 with industries. Trials gave 0.42, so a miss is expected | CLMX01 |
+| M9 | Shares of companies that fail | Fall against the market in the year before, 95% interval below zero | Theory |
+| M10 | E7, liquidity | The same sale moves prices further when the dealer has lost most of its cash, 95% interval above zero | COMFOR10 |
+| M11 | Prices fall by 30% in one of two twin worlds | Household purchases drop over the next year, 95% interval below zero. No effect with the link off | CHORNEN21 |
+| M12 | E14, extreme conditions | No impossible value for 10 years. Outcomes reported | None |
+| M13 | E13, 100 worlds for 95 years after the market opens | At least 95 with no month above 20% unemployment, average inflation between −2% and 6%, and the market never beyond a factor of four from value | GUALDI15 |
+
+**Gate for stage 4:** M1, M2, M3a, M5, M6 and M13. These cover the approved wording: prices follow company value loosely, heavy tails and lasting turbulence, no free money.
+
+## Stage 3, share market: results, 25 December 2026
+Numbers: `research_prototype/results_stage3.json`. **Gate for stage 4: met.** M3b and M8 are missed, as the trials suggested. Uncalibrated and not empirically validated.
+
+| ID | Result | Verdict |
+|---|---|---|
+| M1 | No accounting error in any run. Real side identical in 8 of 8 worlds with the link off | Pass |
+| M2 | Tail index 3.92 (3.86 to 3.98). In range in 100% of worlds | Pass |
+| M3a | Link in the size of daily moves: 0.15 after 1 day, 0.12 after 20, 0.048 after 100. As required in 100% of worlds | Pass |
+| M3b | 0.048 (0.043 to 0.052) after 100 days, against 0.07 to 0.12 in real indices | **Fail**, as expected |
+| M4 | Link between one day and the next 0.009 (0.006 to 0.013). Small enough in 100% of worlds | Pass |
+| M5 | Within a factor of two 100.0% of the time. Yearly price swings 2.5 (2.4 to 2.6) times value swings. Five-year link 0.51 (0.46 to 0.56) | Pass |
+| M6 | See the table below | Pass |
+| M7 | News variance 8.3 (7.9 to 8.7) times mispricing variance | Pass |
+| M8 | Market-wide part 0.43 (0.41 to 0.44), against 0.10 to 0.28 | **Fail**, as expected |
+| M9 | -26 (-29 to -24)% against the market in the year before failure | Pass |
+| M10 | The same sale: -10.1% with a healthy dealer, -13.3% with a weak one. Difference -3.1 points (-3.8 to -2.4) | Pass |
+| M11 | Purchases over the next year -2.4% (-2.8 to -2.1). Exactly zero with the link off | Pass |
+| M12 | No impossible value. Largest lasting effect: losing half of all deposits leaves 14% unemployment ten years later | Pass |
+| M13 | 97 of 100 worlds stable. Unemployment averages 2.0%, highest month 22.5%. Inflation 0.3% | Pass |
+
+**M6, five simple rules for a small outsider, after costs of 0.25% a trade (hypothetical).**
+
+| Rule | Gain over the index a year | Five-year periods that lose to the index |
+|---|---|---|
+| Recent winners | +0.1 points | 53% |
+| Last month's losers | -6.6 points | 98% |
+| Cheapest against value | +2.4 points | 16% |
+| Equal split | +0.3 points | 40% |
+| Daily trend | -29.7 points | 100% |
+
+The cheap-share rule uses the exact company value that investors use. A player who can work this value out has a real but uncertain advantage. The index itself returned 7.4 (7.0 to 7.9)% a year including dividends, with a worst year of -39% on average, and fell by at least 20% about 16 times a century.
+
+**Switching parts off (8 worlds each).**
+
+| Setting | Daily swing | Tail index | Turbulence after 100 days | Largest gap from value |
+|---|---|---|---|---|
+| All on | 1.10% | 3.9 | 0.048 | 1.8 times |
+| No switching | 1.30% | 5.6 | 0.022 | 3.4 times |
+| No trend followers' pull | 1.11% | 3.9 | 0.049 | 1.8 times |
+| Slow news | 1.14% | 3.9 | 0.051 | 2.1 times |
+| Steady dealer | 0.99% | 3.9 | 0.058 | 1.7 times |
+| No shock in single shares | 1.10% | 3.9 | 0.050 | 1.8 times |
+
+Switching between the two groups is what creates heavy tails and lasting turbulence. **The pull of past price changes itself makes almost no difference.** Turbulence comes from investors changing sides and from the larger random orders of trend followers, so the game should not say that chasing trends causes crashes here.
+
+**Strength of the link from share wealth to spending (8 worlds each).**
+
+| Spending per ringgit of share wealth a year | Stable worlds | Swing in household purchases |
+|---|---|---|
+| 0.0 | 100% | 1.5% |
+| 0.016 | 100% | 1.9% |
+| 0.032 | 100% | 2.3% |
+| 0.064 | 50% | 3.4% |
+
+**Effect on stage 2 results, checked afterwards without a pass mark (16 worlds each).** With the link on, output swings are 1.8% against 1.7% without it. Investment swings 6.0 times as much as output (was 5.9), consumption 1.23 times (was 0.89). The stage 2 mark that was missed, E10a, is reached in 12% of worlds with the link and 81% without. US output swings are about 1.7%.
+
+**This is a new fault.** In real data, consumption swings less than output. On 8 trial worlds, a reaction spread over 12 months lowered the ratio from 1.17 to 0.98, and one spread over 24 months to 1.04. Neither is a full repair, so the tested version was kept unchanged.
+
+**Safe settings.** 32 cases, 4 worlds of 40 years each. 31 were fully stable. The others:
+
+| Setting | Stable worlds | Highest unemployment | Largest gap from value |
+|---|---|---|---|
+| `trend_pull=0.75` | 3 of 4 | 23% | 1.7 times |
+
+Unit tests: 50 of 50 pass.

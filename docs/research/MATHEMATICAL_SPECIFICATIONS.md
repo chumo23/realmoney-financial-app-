@@ -841,3 +841,202 @@ pay benefits; collect tax; add interest to debt; adjust next month's tax rate
 - **Pay** is not cut while a shop wants more staff but lacks machines (`ADAPTED`).
 - **Spending** follows CAIANI16, `PUBLISHED`: `c = a·(income after tax) + b·(deposits)`, with a = 0.38581 and b = 0.25 per quarter, used here as 0.25/3 per month.
 - **Dividends** are all spare cash, as in LENGNICK13, unless net worth would fall below 5% of assets (`ADAPTED`).
+
+# Virtual economy, stage 3
+
+Added 25 December 2026. Built in `research_prototype/capitalworld_sim/equity.py`. **Uncalibrated and not empirically validated.**
+
+## MKT-01: Investors and share prices
+
+**Simulation purpose.** Let share prices come from investors who switch between two ways of trading.
+
+**Original research.** Franke and Westerhoff (2012) [FRANKE12], version DCA-HPM. Shocks shared by several shares follow the idea in Schmitt and Westerhoff (2014) [SCHWES14].
+
+**DOI or source.** [10.1016/j.jedc.2011.10.004](https://doi.org/10.1016/j.jedc.2011.10.004), working paper version read. [10.1016/j.jedc.2014.05.009](https://doi.org/10.1016/j.jedc.2014.05.009), working paper version read through a page reader.
+
+**Equations.** `PUBLISHED` for one market:
+```
+value traders   d_f = φ·(v − p) + ε_f
+trend followers d_c = χ·(p − p₋₁) + ε_c
+price           p₊₁ = p + μ·[n·d_f + (1 − n)·d_c]
+mood            a = α_n·(2n − 1) + α_0 + α_p·(p − v)²
+share on value  n₊₁ = 1/(1 + e^(−a))
+```
+`ADAPTED` for 100 companies:
+```
+ε_i = σ·(shared shock + k·own shock_i)
+mood uses the average gap of all companies, so n is the same for every share
+```
+
+**Variables.** `p` log share price; `v` log value per share; `n` part of investors trading on value.
+
+**Parameters and units.** φ 0.12; χ 1.5; α_0 −0.327; α_n 1.79; α_p 18.43; σ_f 0.758; σ_c 2.087; μ 0.01, all published, per day. k 0.35, chosen on trial worlds. `UNCALIBRATED` for this economy.
+
+**Estimation.** Published values were estimated for the S&P 500, 1980 to 2007. k was set so that company news outweighs mispricing [VUOLT02] and cheap shares are not a sure win.
+
+**Required data.** None. Values come from the companies inside the simulation.
+
+**Initial and boundary conditions.** The market opens after 240 months with every price at value and half of the investors on each side.
+
+**Assumptions.** Two kinds of investor. Everyone sees the same company value. No borrowing and no short selling.
+
+**Empirical evidence.** The source matched heavy tails and lasting turbulence in the S&P 500. No match is claimed for this version beyond the tests in `VALIDATION_REPORT.md`.
+
+**Known limitations.** Falls are no more turbulent than rises, unlike real markets. All shares share one mood. Company sectors do not exist.
+
+**Computational complexity.** O(companies) per day.
+
+**Alternatives considered.** Order book [CHIARELLA09]; GARCH market model FIN-01, kept as a benchmark.
+
+**Reason for selection.** It won the source paper's contest between several versions, and its parts can be explained to a player.
+
+**Modifications for the game.** 100 companies instead of one index, with shared and own shocks.
+
+**Pseudocode.** ```
+each day: publish due company reports; both groups form orders; dealer moves prices and fills orders; mood updates
+```
+
+**Tests required.** Unit: price equals value times gap; same seed, same market. Integration: M2 to M8.
+
+## MKT-03: What a company is worth
+
+**Simulation purpose.** Give investors a value for each company from its own accounts.
+
+**Original research.** Ohlson (1995) [OHLSON95]: profit above or below normal fades at a steady rate. Equity premium from Fama and French (2002) [FAMFRE02].
+
+**DOI or source.** [10.1111/j.1911-3846.1995.tb00461.x](https://doi.org/10.1111/j.1911-3846.1995.tb00461.x), formula taken from Ashton, Peasnell and Wang [ASHTON11], [10.1080/09638180.2010.493661](https://doi.org/10.1080/09638180.2010.493661). [10.1111/1540-6261.00437](https://doi.org/10.1111/1540-6261.00437), abstract read.
+
+**Equations.** `PUBLISHED`: `V = book value + ω/(1 + r − ω)·(abnormal profit)`.
+
+`ADAPTED`:
+```
+V_i = Ē/r_i + F_i/(1 + r_i − ω)
+F_i = expected gap between company i's profit next year and the average Ē
+    = Ē·Σ w_k·(gap in quarter k),  k = 1..4
+r_i = real interest rate + premium + yearly chance of failure_i
+```
+Ohlson measures profit against a normal return on book value. Shops here pay out nearly all profit and own little, so profits of about four times book value are usual. Measured his way, companies would trade at under two years of profit. Profit is therefore measured against the average company.
+
+**Variables.** `E` profit = change in net worth + dividends; `Ē` average over the last 12 months.
+
+**Parameters and units.** Premium 4.32% a year, the paper's estimate from earnings growth; ω and w learned; real rate averaged over 60 months, our choice; least value 10% of an average company, our choice. `UNCALIBRATED`.
+
+**Estimation.** Every year, investors fit w and ω by least squares to the last ten years of reports. The chance of failure is the bank's own estimate from ECO-06.
+
+**Required data.** Company accounts from the simulation.
+
+**Initial and boundary conditions.** Before there are five years of reports, ω is 0.6, the value ASHTON11 calls consistent with most earlier work. At least one unit of average profit is assumed.
+
+**Assumptions.** All investors use the same forecast. Reports arrive each quarter, on different days for different companies.
+
+**Empirical evidence.** None claimed.
+
+**Known limitations.** Interest rates of the last five years are treated as lasting forever. Small changes in the rate move all values.
+
+**Computational complexity.** O(companies) per month, and one small regression a year.
+
+**Alternatives considered.** PRT-05 with a fixed growth rate; the last 12 months of profit alone, which let recent winners beat the market.
+
+**Reason for selection.** Uses only what companies report, handles losses, and links debt to price.
+
+**Modifications for the game.** The formula is measured against average profit instead of book value.
+
+**Pseudocode.** ```
+yearly: fit weights to old reports; monthly: forecast next year's profit; value = average part + fading part
+```
+
+**Tests required.** Unit: value falls with debt and rises with profit. Integration: M5, M6, M9.
+
+## MKT-04: The dealer and the share accounts
+
+**Simulation purpose.** Fill orders, keep every share and every ringgit accounted for, and let trading become harder when the dealer is weak.
+
+**Original research.** Order size from Gabaix and Koijen (2021) [GABKOI21]. Direction of the dealer effect from Comerton-Forde and others (2010) [COMFOR10].
+
+**DOI or source.** [10.3386/w28967](https://doi.org/10.3386/w28967), part read. [10.1111/j.1540-6261.2009.01530.x](https://doi.org/10.1111/j.1540-6261.2009.01530.x), abstract read.
+
+**Equations.** `ACCOUNTING`:
+```
+shares of investors + shares of dealer = 1,000,000 per company
+cash of investors + cash of dealer = constant
+```
+`ADAPTED`:
+```
+shares ordered = order·μ/M·1,000,000
+μ is multiplied by K^(−λ),  K = dealer capital / aim,  K kept between 0.25 and 4
+```
+
+**Variables.** `M` price rise in percent when investors buy 1% of a company; `K` relative capital.
+
+**Parameters and units.** M 5, from the paper's estimate for the whole market (range 3 to 8; single shares are nearer 1); λ 0.5, hypothetical; dealer aims for 20% of shares and cash worth 20% of all companies, hypothetical. `UNCALIBRATED`.
+
+**Estimation.** None for λ and the dealer's size.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Investors and the dealer start with cash of 20% of all company value each. This is an opening endowment held apart from the real side.
+
+**Assumptions.** One dealer stands for everyone who provides liquidity. It quotes a new price as soon as a company reports.
+
+**Empirical evidence.** New York dealers' data show wider spreads when dealers lose money or hold large positions.
+
+**Known limitations.** The form of the effect is ours. The dealer is large. Orders beyond available shares or cash stay unfilled and are counted.
+
+**Computational complexity.** O(companies) per day.
+
+**Alternatives considered.** Brock and Hommes style market clearing [BROHOM98], which needs no dealer.
+
+**Reason for selection.** Without a dealer that has a balance sheet, money would appear when prices move by formula.
+
+**Modifications for the game.** The dealer pays capital above its aim to investors. When a company fails, its old shares become worthless and its new owners receive new ones.
+
+**Pseudocode.** ```
+fill orders up to available shares and cash; move cash the other way; check both totals
+```
+
+**Tests required.** Unit: nobody sells shares or spends cash they lack; damaged books are reported. Integration: M1, M10, M12.
+
+## MKT-05: Household spending from share wealth
+
+**Simulation purpose.** Let share prices affect the real economy.
+
+**Original research.** Chodorow-Reich, Nenov and Simsek (2021) [CHORNEN21].
+
+**DOI or source.** [10.1257/aer.20200208](https://doi.org/10.1257/aer.20200208), summary read.
+
+**Equations.** `PUBLISHED` size: 3.2 cents a year for each dollar of share wealth. `ADAPTED` form:
+```
+extra spending per month = 0.032/12·(share wealth − its usual level)
+usual level: moving average with a memory of 60 months
+```
+
+**Variables.** Share wealth = price of all shares.
+
+**Parameters and units.** 0.032 a year, published for the US; 60 months, our choice. `UNCALIBRATED`.
+
+**Estimation.** Taken from the paper.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Spending never falls below zero or above the household's deposits.
+
+**Assumptions.** Shares belong to households in proportion to their deposits, as dividends already did. Households do not choose their own shares yet.
+
+**Empirical evidence.** The estimate compares US counties with more and less share wealth.
+
+**Known limitations.** The response starts the next month. In reality it may build up over one to two years.
+
+**Computational complexity.** O(households) per month.
+
+**Alternatives considered.** No link, available as a switch.
+
+**Reason for selection.** A published size, measured with a clear method.
+
+**Modifications for the game.** Shares are held through one common pool of investors.
+
+**Pseudocode.** ```
+compare share wealth with its usual level; adjust each household's plan in proportion to deposits
+```
+
+**Tests required.** Unit: a price fall lowers planned spending. Integration: M11, M13.
+

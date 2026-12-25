@@ -1,6 +1,6 @@
 # Simulation architecture
 
-**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1. Stage 2 was approved later the same day.** Stage 3 and later each need approval. Replaces v0.2, which was approved the same day for a narrower goal.
+**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1. Stage 2 was approved later the same day, and stage 3 on 25 December 2026.** Stage 4 and later each need approval. Replaces v0.2, which was approved the same day for a narrower goal.
 
 ## Objective
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
@@ -71,8 +71,9 @@ Bank fails if  assets after losses < liabilities
 Parameter values in the papers are starting points, not facts about any country. Every value will be labelled **uncalibrated** until tested. Full specifications come first in each stage.
 
 ## Connecting shares to the real side of the virtual economy
-- Investors' value estimate comes from each firm's own accounts through PRT-05, with a delay.
-- Household spending responds weakly to share wealth.
+- Investors' value estimate comes from each firm's own accounts through MKT-03, with quarterly reports on different days.
+- Household spending responds weakly to share wealth: 3.2 cents a year per unit of wealth [CHORNEN21]. Twice that strength made the economy unstable in half of the trial worlds.
+- Investors and the dealer trade with an opening endowment kept apart from the real side, so with the spending link off the real side is identical to stage 2.
 - The dealer is a real participant with a balance sheet. Without one, money would appear when prices move by formula.
 - Investors cannot spend cash they do not have.
 
@@ -121,7 +122,7 @@ Each stage starts with full specifications and ends with a test report for your 
 |---|---|---|
 | 1 (built, gate met 24 Dec 2026) | Households, firms, jobs, goods, shared ledger | Books balance. Prices respond to shortages. Stable for 100 virtual years. Safe parameter region mapped |
 | 2 (built and repaired 24 Dec 2026, gate missed by one mark) | Banks, loans, machines, failures, government, central bank | Cycles without scripted shocks. More failures in downturns. Investment swings more than output |
-| 3 | Share market built on company accounts | Prices follow company value loosely. Heavy tails and lasting turbulence. No free money |
+| 3 (built 25 Dec 2026, gate met) | Share market built on company accounts | Prices follow company value loosely. Heavy tails and lasting turbulence. No free money |
 | 4 | Homes, rent and mortgages | Prices respond to supply, lending and rates. Cycles fade when price expectations are switched off |
 | 5 | Several banks, contagion, innovation | Rare but wide failures. Long-run growth |
 | 6 | You: portfolio, property, running a business, one-way sync, scenarios | Your real spending never affects your score. Your choices matter, without a guaranteed winning strategy |

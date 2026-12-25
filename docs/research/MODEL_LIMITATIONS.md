@@ -39,10 +39,21 @@
 - **Inflation runs below the 2% target**, at about 0.4%.
 - **Several values are our choices**, tuned on trial worlds: starting public debt, how slowly taxes adjust, how fast machine gaps close and how little net worth owners may leave.
 
+## Found by stage 3, the share market
+- **Household purchases swing too much.** With the link from share wealth to spending on, they swing about 1.2 times as much as output. In real data, and without the link, they swing less. A slower reaction helped only partly in trials.
+- **Turbulence fades too soon.** After 100 days the size of daily moves is linked by about 0.05, against 0.07 to 0.12 in real indices.
+- **Shares move together too much.** The market explains about 43% of a share's daily variance, against 16% in US data. Spreading money over many companies therefore reduces risk less than it does in reality.
+- **Falls are no more turbulent than rises.** In real markets they usually are.
+- **Large falls are frequent.** The index drops by 20% or more about 16 times a century.
+- **Chasing trends does not cause crashes here.** Changes of mood and large random orders do. Do not teach the opposite from this version.
+- **Knowing the exact company value is an advantage.** Buying the cheapest shares beat the index by about 2.4 points a year, though not in every five-year period. Show the player company accounts, not the investors' value estimate.
+- **Households do not choose shares.** They own the market together in proportion to deposits. Companies cannot raise money by selling shares.
+- **Several values are our choices**, tuned on trial worlds: the size of shocks to single shares, the dealer's size and how weakness of the dealer affects prices.
+
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.
-- 65 of 83 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
-- 49 were read in text or substantial extract, through an automated page reader. 20 were read as an abstract, record page or reliable description. 14 were only located or are still to be looked up.
+- 77 of 95 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
+- 56 were read in text or substantial extract, through an automated page reader. 24 were read as an abstract or record page. 15 were read only through another source, only located, or are still to be looked up.
 - Several Malaysian papers could not be opened.
 
 ## Mechanisms marked UNVALIDATED

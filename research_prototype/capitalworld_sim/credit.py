@@ -318,6 +318,7 @@ class CreditEconomy(Economy):
         dividend = np.maximum(0, np.minimum(books.firms - keep, safe))
         share = self._to_owners(int(dividend.sum()))
         books.post("profits", share, -dividend)
+        self.dividend = dividend
         # The bank pays out everything above its capital target, bond interest included.
         # While it turns borrowers away for lack of capital, it keeps its profit instead.
         extra = books.equity - int(p.bank_capital * int(books.loans.sum())) if self.refused == 0 or not p.credit else 0
@@ -363,7 +364,7 @@ class CreditEconomy(Economy):
         broke = (worth < 0) | (self.unpaid if p.unpaid_fails else False)
         failed = np.flatnonzero(broke)
         self.seen.append((self.leverage.astype(np.float32), broke))
-        self.failed = failed.size
+        self.failed, self.failed_firms = failed.size, failed
         self.bailout = 0
         for f in failed:
             cash = np.zeros(p.firms, np.int64)

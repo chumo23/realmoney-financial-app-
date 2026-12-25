@@ -241,6 +241,7 @@ input[type="checkbox"] {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
 	gap: 0 48px;
+	align-items: start;
 }
 .empty {
 	padding: 64px 0;
@@ -370,6 +371,32 @@ td {
 th:first-child {
 	text-align: left;
 	padding-left: 0;
+}
+caption h2 {
+	color: var(--ink);
+	margin: 0;
+}
+.total > * {
+	font-weight: 600;
+	border-bottom: 0;
+}
+.statement .card {
+	margin-bottom: 16px;
+}
+@media print {
+	.top,
+	.message,
+	.picker button,
+	.statement > button {
+		display: none;
+	}
+	main {
+		padding: 0;
+		animation: none;
+	}
+	tr {
+		break-inside: avoid;
+	}
 }
 td .bar {
 	height: 4px;
@@ -509,6 +536,7 @@ dd {
 		flex: 0 0 100%;
 		justify-content: space-between;
 		gap: 0 8px;
+		font-size: 14px;
 	}
 	.picker {
 		justify-content: space-between;
@@ -520,5 +548,8 @@ dd {
 	th,
 	td {
 		padding-left: 8px;
+	}
+	td.money {
+		white-space: normal;
 	}
 }

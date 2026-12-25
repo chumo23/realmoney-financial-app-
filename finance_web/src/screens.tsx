@@ -5,9 +5,11 @@ import {
 	type Category,
 	type Entry,
 	type EntryList,
+	type Line,
 	type MonthRow,
 	owes,
 	type Setup,
+	type StatementData,
 	send,
 	TYPES,
 	useLoad,
@@ -368,6 +370,154 @@ export function History({ setup, stamp, onOpen }: ScreenProps) {
 						)
 					) : null}
 				</section>
+			) : null}
+		</>
+	);
+}
+
+function StatementLines({
+	title,
+	lines,
+	total,
+}: {
+	title: string;
+	lines: Line[];
+	total: number;
+}) {
+	return (
+		<table>
+			<caption>
+				<h2>{title}</h2>
+			</caption>
+			<tbody>
+				{lines.map((line) => (
+					<tr key={line.name}>
+						<th scope="row">{line.name}</th>
+						<td className="money">{money(line.sen)}</td>
+					</tr>
+				))}
+				<tr className="total">
+					<th scope="row">Total {title.toLowerCase()}</th>
+					<td className="money">{money(total)}</td>
+				</tr>
+			</tbody>
+		</table>
+	);
+}
+
+export function Statements({ setup, stamp }: ScreenProps) {
+	const now = setup.today.slice(0, 7);
+	const [month, setMonth] = useState(now);
+	const { data, error } = useLoad<StatementData>(
+		`statement?month=${month}`,
+		stamp,
+	);
+	const reasons: Line[] = data
+		? [
+				{ name: "Net for the month", sen: data.net_sen },
+				{ name: "Starting balances of new accounts", sen: data.opening_sen },
+				{ name: "Balance adjustments", sen: data.adjustment_sen },
+				{
+					name: "Refunds that belong to another month",
+					sen: data.refund_timing_sen,
+				},
+			].filter((line, i) => i === 0 || line.sen)
+		: [];
+	return (
+		<>
+			<h1>Monthly statement</h1>
+			<MonthPicker month={month} onChange={setMonth} last={now} />
+			<Problem text={error} />
+			{data ? (
+				<div className="statement">
+					{data.month === now ? (
+						<p className="summary">
+							This month so far. It changes as you add entries.
+						</p>
+					) : null}
+					<section className="card totals">
+						<div>
+							<h2>Net</h2>
+							<p className="money biggest">{money(data.net_sen)}</p>
+						</div>
+						<div>
+							<h2>Income</h2>
+							<p className="money big">{money(data.income_sen)}</p>
+						</div>
+						<div>
+							<h2>Spending</h2>
+							<p className="money big">{money(data.spent_sen)}</p>
+						</div>
+					</section>
+					<p className="summary">
+						Net is income minus spending. Transfers between your accounts are
+						not counted.
+					</p>
+					<div className="columns">
+						<StatementLines
+							title="Income"
+							lines={data.income}
+							total={data.income_sen}
+						/>
+						<StatementLines
+							title="Spending"
+							lines={data.spending}
+							total={data.spent_sen}
+						/>
+					</div>
+					{data.accounts.length ? (
+						<>
+							<table>
+								<caption>
+									<h2>Accounts</h2>
+								</caption>
+								<thead>
+									<tr>
+										<th scope="col">Account</th>
+										<th scope="col">Start</th>
+										<th scope="col">{data.month === now ? "Now" : "End"}</th>
+										<th scope="col">Change</th>
+									</tr>
+								</thead>
+								<tbody>
+									{data.accounts.map((a) => (
+										<tr key={a.id}>
+											<th scope="row">{a.name}</th>
+											<td className="money">{money(a.start_sen)}</td>
+											<td className="money">{money(a.end_sen)}</td>
+											<td className="money">
+												{money(a.end_sen - a.start_sen)}
+											</td>
+										</tr>
+									))}
+								</tbody>
+							</table>
+							<table>
+								<caption>
+									<h2>Why the total changed</h2>
+								</caption>
+								<tbody>
+									{reasons.map((line) => (
+										<tr key={line.name}>
+											<th scope="row">{line.name}</th>
+											<td className="money">{money(line.sen)}</td>
+										</tr>
+									))}
+									<tr className="total">
+										<th scope="row">Change in all accounts</th>
+										<td className="money">{money(data.change_sen)}</td>
+									</tr>
+								</tbody>
+							</table>
+							<p className="summary">
+								Money you owe is shown as a minus amount.
+							</p>
+						</>
+					) : null}
+					<button type="button" onClick={() => window.print()}>
+						Print or save as PDF
+					</button>
+				</div>
 			) : null}
 		</>
 	);

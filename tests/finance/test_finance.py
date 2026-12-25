@@ -128,6 +128,35 @@ def test_opening_balance_and_adjustment_are_not_income_or_spending(book):
     assert reports.months(book.con, 2026)[11] == {"month": "2026-12", "income_sen": 0, "spent_sen": 0}
 
 
+def check_statement(con, month):
+    """The statement agrees with the year table and explains every change in the balances."""
+    s = reports.statement(con, month)
+    row = reports.months(con, int(month[:4]))[int(month[5:]) - 1]
+    assert (s["income_sen"], s["spent_sen"]) == (row["income_sen"], row["spent_sen"])
+    assert s["net_sen"] == s["income_sen"] - s["spent_sen"]
+    assert s["change_sen"] == sum(a["end_sen"] - a["start_sen"] for a in s["accounts"])
+    assert s["change_sen"] == s["net_sen"] + s["opening_sen"] + s["adjustment_sen"] + s["refund_timing_sen"]
+    return s
+
+
+def test_monthly_statement_by_hand(book):
+    bank = book.account("A", opening=100_000, start="2026-11-01")
+    loan = book.account("L", "loan", -50_000, start="2026-11-01")
+    shoes = book.add("expense", 20_000, bank, "2026-11-28", "Shopping")
+    book.add("income", 380_000, bank, "2026-12-01", "Salary")
+    book.add("expense", 30_000, bank, "2026-12-02", "Food")
+    book.add("transfer", 10_000, bank, "2026-12-03", "Loan interest", to_account_id=loan, fee_sen=2_000)
+    book.add("refund", 5_000, bank, "2026-12-04", refund_of=shoes)
+    ledger.set_balance(book.con, bank, 424_000, TODAY)
+    s = check_statement(book.con, "2026-12")
+    assert s["income"] == [{"name": "Salary", "sen": 380_000}]
+    assert s["spending"] == [{"name": "Food", "sen": 30_000}, {"name": "Loan interest", "sen": 2_000}]
+    assert (s["net_sen"], s["refund_timing_sen"], s["adjustment_sen"]) == (348_000, 5_000, -1_000)
+    assert [(a["start_sen"], a["end_sen"]) for a in s["accounts"]] == [(80_000, 424_000), (-50_000, -42_000)]
+    november = check_statement(book.con, "2026-11")
+    assert (november["net_sen"], november["opening_sen"]) == (-15_000, 50_000)
+
+
 # Corrections
 
 def test_edit_and_delete_reverse_and_keep_history(book):
@@ -266,6 +295,12 @@ def test_generated_entries_always_balance(store, actions):
                 expected[account] += sen
         assert {a: book.balance(a) for a in accounts} == expected
         ledger.verify(con)
+        for month in range(1, 12):
+            check_statement(con, f"2026-{month:02}")
+        last = check_statement(con, "2026-12")
+        assert {a["id"]: a["end_sen"] for a in last["accounts"] if a["end_sen"]} == {
+            a: sen for a, sen in expected.items() if sen
+        }
         con.execute("ROLLBACK")
 
 

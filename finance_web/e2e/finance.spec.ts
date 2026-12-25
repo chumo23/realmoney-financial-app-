@@ -118,6 +118,12 @@ test("a new user can record, correct, budget, back up, erase and restore", async
 		"RM 5.00 over RM 10.00",
 	);
 
+	await page.getByRole("link", { name: "Statements" }).click();
+	await expect(page.locator(".biggest")).toHaveText("−RM 15.00");
+	await expect(
+		page.getByRole("row", { name: "Change in all accounts" }),
+	).toContainText("RM 985.00");
+
 	await page.getByRole("link", { name: "Settings" }).click();
 	await accessible(page);
 	await field("Passphrase").fill("made-up words here");
@@ -147,9 +153,18 @@ test("every screen is accessible and fits a narrow window", async ({
 	const problems = await start(page, 5322);
 	for (const width of [1280, 390]) {
 		await page.setViewportSize({ width, height: 844 });
-		for (const name of ["Home", "History", "Budgets", "Accounts", "Settings"]) {
+		for (const name of [
+			"Home",
+			"History",
+			"Statements",
+			"Budgets",
+			"Accounts",
+			"Settings",
+		]) {
 			await page.getByRole("link", { name, exact: true }).click();
 			await expect(page.locator("h1").first()).toBeAttached();
+			if (name === "Statements")
+				await expect(page.getByText("Total spending")).toBeVisible();
 			await accessible(page);
 			await fits(page, `${name} at ${width}`);
 			if (process.env.SHOTS)

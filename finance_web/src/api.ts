@@ -62,6 +62,23 @@ export interface BudgetRow {
 	limit_sen: number | null;
 	spent_sen: number;
 }
+export interface Line {
+	name: string;
+	sen: number;
+}
+export interface StatementData {
+	month: string;
+	income: Line[];
+	spending: Line[];
+	income_sen: number;
+	spent_sen: number;
+	net_sen: number;
+	accounts: { id: number; name: string; start_sen: number; end_sen: number }[];
+	change_sen: number;
+	opening_sen: number;
+	adjustment_sen: number;
+	refund_timing_sen: number;
+}
 export interface MonthRow {
 	month: string;
 	income_sen: number;

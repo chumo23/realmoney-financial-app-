@@ -22,7 +22,7 @@ If the records cannot be opened, run `.venv\Scripts\python.exe -m finance --reco
 |---|---|
 | `schema.py` | Tables. Entry, journal and posting history cannot be changed or deleted |
 | `ledger.py` | Posting rules, corrections, checks |
-| `reports.py` | Month totals, budgets, history |
+| `reports.py` | Month totals, monthly statement, budgets, history |
 | `store.py` | Encryption, backup, restore, erase |
 | `api.py` | Local service: this PC only, session token, no amounts in logs |
 | `demo.py` | Made-up data |

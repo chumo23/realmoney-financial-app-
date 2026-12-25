@@ -1,6 +1,9 @@
 """Read-only questions about the records. Spending is net of refunds and counted in the purchase's month."""
 
+from collections import defaultdict
 from typing import Any
+
+from finance.ledger import postings
 
 # A refund is reported with its purchase, so it lowers the month the money was spent in.
 REPORTED = """
@@ -70,3 +73,58 @@ def budgets(con: Any, month: str) -> list[dict[str, Any]]:
     )
     result = [{**dict(r), "spent_sen": spent.get(r["id"], 0)} for r in rows]
     return [r for r in result if not r["archived"] or r["spent_sen"]]
+
+
+def statement(con: Any, month: str) -> dict[str, Any]:
+    """Income, spending and net for a month, tied to how the account balances changed.
+
+    Change in all accounts = net + starting balances + adjustments + refund timing. The last item exists
+    because a refund lowers its purchase's month, while the money may arrive in another month.
+    """
+    names = {r["id"]: r["name"] for r in con.execute("SELECT id, name FROM category")}
+    lines: dict[str, dict[int, int]] = {"income": defaultdict(int), "spending": defaultdict(int)}
+    start: dict[int, int] = defaultdict(int)
+    change: dict[int, int] = defaultdict(int)
+    other = {"opening": 0, "adjustment": 0, "refund_timing": 0}
+    for row in con.execute(REPORTED):
+        entry = dict(row)
+        arrived, reported = entry["date"][:7], entry["report_date"][:7]
+        if arrived <= month:
+            for (column, target), sen in postings(entry).items():
+                if column == "account_id":
+                    (change if arrived == month else start)[target] += sen
+        if entry["kind"] in ("opening", "adjustment") and arrived == month:
+            other[entry["kind"]] += entry["amount_sen"]
+        if entry["kind"] == "refund":
+            other["refund_timing"] += entry["amount_sen"] * ((arrived == month) - (reported == month))
+        if reported == month:
+            if entry["kind"] == "income":
+                lines["income"][entry["category_id"]] += entry["amount_sen"]
+            elif entry["kind"] == "expense":
+                lines["spending"][entry["category_id"]] += entry["amount_sen"]
+            elif entry["kind"] == "refund":
+                lines["spending"][entry["category_id"]] -= entry["amount_sen"]
+            elif entry["fee_sen"]:
+                lines["spending"][entry["category_id"]] += entry["fee_sen"]
+    income, spending = (sum(lines[side].values()) for side in ("income", "spending"))
+    return {
+        "month": month,
+        **{
+            side: [
+                {"name": names[key], "sen": sen}
+                for key, sen in sorted(found.items(), key=lambda item: -item[1])
+            ]
+            for side, found in lines.items()
+        },
+        "income_sen": income,
+        "spent_sen": spending,
+        "net_sen": income - spending,
+        "accounts": [
+            {"id": r["id"], "name": r["name"], "start_sen": start[r["id"]],
+             "end_sen": start[r["id"]] + change[r["id"]]}
+            for r in con.execute("SELECT id, name FROM account ORDER BY id")
+            if start[r["id"]] or change[r["id"]]
+        ],
+        "change_sen": sum(change.values()),
+        **{f"{name}_sen": sen for name, sen in other.items()},
+    }

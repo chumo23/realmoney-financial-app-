@@ -2,10 +2,24 @@ import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { type Entry, type Setup, useLoad } from "./api";
 import { AccountForm, EntryDetails, EntryForm, RefundForm } from "./forms";
-import { Accounts, Budgets, History, Home, Settings } from "./screens";
+import {
+	Accounts,
+	Budgets,
+	History,
+	Home,
+	Settings,
+	Statements,
+} from "./screens";
 import "./style.css";
 
-const PAGES = ["home", "history", "budgets", "accounts", "settings"];
+const PAGES = [
+	"home",
+	"history",
+	"statements",
+	"budgets",
+	"accounts",
+	"settings",
+];
 type Open = { what: "add" | "details" | "edit" | "refund"; entry?: Entry };
 
 function App() {
@@ -81,6 +95,7 @@ function App() {
 			<main key={route}>
 				{page === "home" ? <Home {...props} /> : null}
 				{page === "history" ? <History {...props} /> : null}
+				{page === "statements" ? <Statements {...props} /> : null}
 				{page === "budgets" ? <Budgets {...props} /> : null}
 				{page === "accounts" ? <Accounts {...props} chosen={account} /> : null}
 				{page === "settings" ? <Settings {...props} /> : null}

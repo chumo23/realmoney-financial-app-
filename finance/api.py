@@ -235,6 +235,11 @@ def create_app(
         with store.read() as con:
             return reports.months(con, year)
 
+    @app.get("/api/statement")
+    def statement(month: Month) -> dict[str, Any]:
+        with store.read() as con:
+            return reports.statement(con, month)
+
     @app.get("/api/budgets")
     def budgets(month: Month) -> list[dict[str, Any]]:
         with store.read() as con:

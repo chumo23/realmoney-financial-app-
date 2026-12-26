@@ -21,7 +21,8 @@ from finance.store import Store, sql
 
 log = logging.getLogger("finance")
 # Windows takes file types from the registry, where another program may have changed them.
-for ending, kind in ((".js", "text/javascript"), (".css", "text/css"), (".svg", "image/svg+xml")):
+for ending, kind in ((".js", "text/javascript"), (".css", "text/css"), (".svg", "image/svg+xml"),
+                     (".woff2", "font/woff2")):
     mimetypes.add_type(kind, ending)
 MAX_BACKUP = 500_000_000
 HEADERS = {
@@ -239,6 +240,11 @@ def create_app(
     def statement(month: Month) -> dict[str, Any]:
         with store.read() as con:
             return reports.statement(con, month)
+
+    @app.get("/api/trends")
+    def trends() -> dict[str, Any]:
+        with store.read() as con:
+            return reports.trends(con, today())
 
     @app.get("/api/budgets")
     def budgets(month: Month) -> list[dict[str, Any]]:

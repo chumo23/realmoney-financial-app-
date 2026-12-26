@@ -47,7 +47,7 @@ test.afterEach(() => {
 });
 
 const accessible = async (page: Page) => {
-	await page.waitForTimeout(250); // the fade-in changes contrast while it runs
+	await page.waitForTimeout(500); // the fade-in changes contrast while it runs
 	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 };
 
@@ -69,6 +69,11 @@ test("a new user can record, correct, budget, back up, erase and restore", async
 	const problems = await start(page, 5321, "--empty");
 	const button = (name: string | RegExp) => page.getByRole("button", { name });
 	const field = (name: string) => page.getByLabel(name, { exact: true });
+	const pick = (group: string, name: string) =>
+		page
+			.getByRole("group", { name: group, exact: true })
+			.getByRole("radio", { name, exact: true })
+			.check();
 	const now = new Date();
 	const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
@@ -86,8 +91,8 @@ test("a new user can record, correct, budget, back up, erase and restore", async
 	await page.keyboard.press("Enter");
 	await expect(page.locator("input[type=date]")).toHaveValue("");
 	await field("Amount").fill("12.345");
-	await field("Paid from").selectOption({ label: "Bank A" });
-	await field("Category").selectOption({ label: "Food" });
+	await pick("Paid from", "Bank A");
+	await pick("Category", "Food");
 	await button("Today").click();
 	await page.getByLabel("Note (optional)").fill("Lunch");
 	await button("Save").click();
@@ -114,8 +119,9 @@ test("a new user can record, correct, budget, back up, erase and restore", async
 	await button("Set limit for Food").click();
 	await page.getByLabel("Monthly limit").fill("10");
 	await button("Save").click();
+	await expect(page.locator(".budget.over")).toContainText("RM 5.00 over");
 	await expect(page.locator(".budget.over")).toContainText(
-		"RM 5.00 over RM 10.00",
+		"RM 15.00 spent of RM 10.00",
 	);
 
 	await page.getByRole("link", { name: "Statements" }).click();
@@ -147,6 +153,64 @@ test("a new user can record, correct, budget, back up, erase and restore", async
 	expect(problems).toEqual([]);
 });
 
+test("a typed sentence fills the form and shows what will change", async ({
+	page,
+}) => {
+	const problems = await start(page, 5323);
+	const dialog = page.getByRole("dialog");
+	const chosen = (group: string, name: string) =>
+		dialog
+			.getByRole("group", { name: group, exact: true })
+			.getByRole("radio", { name, exact: true });
+	const have = page.locator(".biggest");
+	const before = await have.textContent();
+
+	await page.getByLabel("Type an entry").fill("Lunch RM12.50 e-wallet");
+	await page.keyboard.press("Enter");
+	await expect(dialog.getByLabel("Amount", { exact: true })).toHaveValue(
+		"12.50",
+	);
+	await expect(chosen("Category", "Food")).toBeChecked();
+	await expect(chosen("Paid from", "E-wallet")).toBeChecked();
+	await expect(dialog.getByLabel("Note (optional)")).toHaveValue("Lunch");
+	await accessible(page);
+
+	// A choice made by hand stays when the sentence changes
+	await chosen("Category", "Leisure").check();
+	const sentence = dialog.getByLabel("Type it the way you would say it");
+	await sentence.fill("Lunch 14 e-wallet");
+	await expect(chosen("Category", "Leisure")).toBeChecked();
+	await sentence.press("Enter");
+	await expect(page.getByRole("status")).toHaveText("Lunch saved, RM 14.00");
+	await expect(have).not.toHaveText(before ?? "");
+	await expect(page.getByLabel("Type an entry")).toHaveValue("");
+
+	// Moving money leaves net worth alone, apart from a fee
+	await page.waitForTimeout(500); // the figure counts to its new value
+	const worth = await have.textContent();
+	await page.getByLabel("Type an entry").fill("top up e-wallet 50");
+	await page.getByRole("button", { name: "Add entry" }).click();
+	await expect(chosen("To", "E-wallet")).toBeChecked();
+	await expect(dialog.getByText(/does not count as spending/)).toBeVisible();
+	await accessible(page);
+	if (process.env.SHOTS)
+		await page.screenshot({ path: `${process.env.SHOTS}/Transfer-1280.png` });
+	await dialog.getByRole("button", { name: /^Save/ }).click();
+	await expect(page.getByRole("status")).toContainText("RM 50.00");
+	await expect(have).toHaveText(worth ?? "");
+
+	// The charts answer to taps, and a category leads to its entries
+	await page.getByRole("button", { name: "Net worth change" }).click();
+	await expect(page.locator(".bridge")).toContainText("Now");
+	await accessible(page);
+	await page.getByRole("button", { name: "Money flow" }).click();
+	await page.locator(".flow button").first().click();
+	await page.getByRole("link", { name: "See entries" }).click();
+	await expect(page.locator("h1")).toHaveText("History");
+	await expect(page.getByLabel("Category")).not.toHaveValue("");
+	expect(problems).toEqual([]);
+});
+
 test("every screen is accessible and fits a narrow window", async ({
 	page,
 }) => {
@@ -172,6 +236,19 @@ test("every screen is accessible and fits a narrow window", async ({
 					path: `${process.env.SHOTS}/${name}-${width}.png`,
 					fullPage: true,
 				});
+			if (name === "Accounts") {
+				await page.locator(".tiles a").first().click();
+				await expect(page.locator(".trend")).toBeVisible();
+				await accessible(page);
+				await fits(page, `One account at ${width}`);
+				await page.getByRole("button", { name: "Add entry" }).click();
+				await accessible(page);
+				if (process.env.SHOTS)
+					await page.screenshot({
+						path: `${process.env.SHOTS}/Add-${width}.png`,
+					});
+				await page.getByRole("button", { name: "Close", exact: true }).click();
+			}
 		}
 	}
 	await page.getByRole("link", { name: "History" }).click();

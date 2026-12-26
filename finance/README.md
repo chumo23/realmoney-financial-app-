@@ -22,12 +22,16 @@ If the records cannot be opened, run `.venv\Scripts\python.exe -m finance --reco
 |---|---|
 | `schema.py` | Tables. Entry, journal and posting history cannot be changed or deleted |
 | `ledger.py` | Posting rules, corrections, checks |
-| `reports.py` | Month totals, monthly statement, budgets, history |
+| `reports.py` | Month totals, monthly statement, budgets, history, daily balances for the charts |
 | `store.py` | Encryption, backup, restore, erase |
 | `api.py` | Local service: this PC only, session token, no amounts in logs |
 | `demo.py` | Made-up data |
 
+The screens are in `finance_web/src`. `style.css` holds the dark glass design system: colour names, sizes and what each colour means. `charts.tsx` draws every chart without a chart package. `quick.ts` turns a typed sentence such as "Lunch 12.50 e-wallet" into form fields with fixed word rules, on this PC only. The font is Geist, kept in `font/` with its licence.
+
 ## Rules worth knowing
+- Green is income, gains and the main action. Coral is spending, loss and warnings. Violet is savings and net worth.
+- A typed sentence never saves by itself, and never changes a field the person set by hand.
 - Money is whole sen. Accounts are negative when you owe.
 - An edit adds a version and reverses the old postings. A refund counts in its purchase's month.
 - The link to the game is not built. Each entry already keeps what it needs: ID, version, kind, date, amount and refund reference.

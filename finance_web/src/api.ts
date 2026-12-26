@@ -79,6 +79,11 @@ export interface StatementData {
 	adjustment_sen: number;
 	refund_timing_sen: number;
 }
+export interface Trends {
+	first: string;
+	balances: Record<string, number[]>;
+	spent: Record<string, number>;
+}
 export interface MonthRow {
 	month: string;
 	income_sen: number;

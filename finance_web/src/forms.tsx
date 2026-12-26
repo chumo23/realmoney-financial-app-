@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import {
 	type Account,
 	type AccountType,
+	type BudgetRow,
 	type Category,
 	type Entry,
 	type Kind,
@@ -15,13 +16,17 @@ import {
 import { dateWords, money, parseSen, plain } from "./money";
 import {
 	AmountInput,
+	categoryIcon,
 	DateInput,
 	Dialog,
 	entryLine,
 	Field,
+	Icon,
 	names,
 	Problem,
+	shade,
 } from "./parts";
+import { readQuick } from "./quick";
 
 type Change = { target: HTMLInputElement & HTMLSelectElement };
 type Submit = { preventDefault: () => void };
@@ -93,7 +98,210 @@ function CategorySelect({
 	);
 }
 
+/** One tap per choice. Real radio buttons underneath, so the keyboard and "required" work as usual. */
+function Tiles({
+	legend,
+	kind,
+	children,
+}: {
+	legend: string;
+	kind: string;
+	children: ReactNode;
+}) {
+	return (
+		<fieldset className={`tile-set ${kind}`}>
+			<legend>{legend}</legend>
+			<div>{children}</div>
+		</fieldset>
+	);
+}
+
+function AccountTiles({
+	setup,
+	legend,
+	value,
+	onChange,
+	allow,
+}: {
+	setup: Setup;
+	legend: string;
+	value: string;
+	onChange: (id: string) => void;
+	allow: (account: Account) => boolean;
+}) {
+	const group = useId();
+	return (
+		<Tiles legend={legend} kind="account-set">
+			{setup.accounts
+				.filter((a) => (!a.archived || String(a.id) === value) && allow(a))
+				.map((a) => (
+					<label key={a.id} className={shade(a.type)}>
+						<input
+							type="radio"
+							required
+							name={group}
+							aria-label={a.name}
+							checked={String(a.id) === value}
+							onChange={() => onChange(String(a.id))}
+						/>
+						<span>{a.name}</span>
+						<small className="money">{standing(a, a.balance_sen)}</small>
+					</label>
+				))}
+		</Tiles>
+	);
+}
+
+function CategoryTiles({
+	setup,
+	kind,
+	value,
+	onChange,
+}: {
+	setup: Setup;
+	kind: Category["kind"];
+	value: string;
+	onChange: (id: string) => void;
+}) {
+	const group = useId();
+	return (
+		<Tiles legend="Category" kind="category-set">
+			{setup.categories
+				.filter(
+					(c) => c.kind === kind && (!c.archived || String(c.id) === value),
+				)
+				.map((c) => (
+					<label key={c.id}>
+						<input
+							type="radio"
+							required
+							name={group}
+							aria-label={c.name}
+							checked={String(c.id) === value}
+							onChange={() => onChange(String(c.id))}
+						/>
+						<Icon name={categoryIcon(c.name, kind === "income")} size={18} />
+						<span>{c.name}</span>
+					</label>
+				))}
+		</Tiles>
+	);
+}
+
+/** A balance in words that suit the account: debts are "owed". */
+const standing = (a: Account, sen: number) =>
+	owes(a.type) && sen !== 0
+		? `${money(Math.abs(sen))} ${sen < 0 ? "owed" : "in credit"}`
+		: money(sen);
+
+type Move = Pick<
+	Entry,
+	"kind" | "amount_sen" | "account_id" | "to_account_id" | "fee_sen"
+>;
+/** What one entry does to one account's balance. */
+const effect = (e: Move, account: number) =>
+	(e.account_id === account
+		? e.kind === "expense" || e.kind === "transfer"
+			? -e.amount_sen
+			: e.amount_sen
+		: 0) + (e.to_account_id === account ? e.amount_sen - e.fee_sen : 0);
+
 const text = (id: number | null | undefined) => (id == null ? "" : String(id));
+
+/** Shows what saving will change, before it is saved. */
+function Outcome({
+	setup,
+	move,
+	entry,
+	category,
+	date,
+}: {
+	setup: Setup;
+	move: Move;
+	entry?: Entry;
+	category: string;
+	date: string;
+}) {
+	const month = (date || setup.today).slice(0, 7);
+	const budgets = useLoad<BudgetRow[]>(`budgets?month=${month}`, 0);
+	const after = (a: Account) =>
+		a.balance_sen + effect(move, a.id) - (entry ? effect(entry, a.id) : 0);
+	const spends = (e: Move) =>
+		e.kind === "expense" ? e.amount_sen : e.kind === "transfer" ? e.fee_sen : 0;
+	const cost = spends(move);
+	const account = setup.accounts.find((a) => a.id === move.account_id);
+	const target = setup.accounts.find((a) => a.id === move.to_account_id);
+	const row =
+		move.kind === "expense" || cost
+			? budgets.data?.find((b) => String(b.id) === category && b.limit_sen)
+			: undefined;
+	const before =
+		(row?.spent_sen ?? 0) -
+		(entry &&
+		String(entry.category_id) === category &&
+		entry.date.startsWith(month)
+			? spends(entry)
+			: 0);
+	const limit = row?.limit_sen ?? 1;
+	const left = limit - before - cost;
+	const width = (sen: number) =>
+		`${Math.min(Math.max(sen / limit, 0), 1) * 100}%`;
+	return (
+		<section className="outcome" aria-label="After saving">
+			<div className={`plate ${account ? shade(account.type) : "shade"}`}>
+				<span>{account?.name ?? "No account chosen"}</span>
+				<small className="money">
+					{account
+						? `Now ${standing(account, account.balance_sen)}`
+						: "Choose an account to see its new balance."}
+				</small>
+				{account ? (
+					<p>
+						<small>After saving</small>
+						<span className="money big">
+							{standing(account, after(account))}
+						</span>
+					</p>
+				) : null}
+			</div>
+			{account &&
+			!owes(account.type) &&
+			account.balance_sen >= 0 &&
+			after(account) < 0 ? (
+				<p className="warning">
+					{account.name} would go below zero. You can still save it.
+				</p>
+			) : null}
+			{row ? (
+				<div className={left < 0 ? "budget over" : "budget"}>
+					<span>{row.name} budget</span>
+					<span className="money">
+						{money(Math.abs(left))} {left < 0 ? "over" : "left"}
+					</span>
+					<div className="bar" aria-hidden="true">
+						<div style={{ width: width(before + cost) }} />
+						<div className="spent" style={{ width: width(before) }} />
+					</div>
+				</div>
+			) : null}
+			<p className="summary">
+				{move.kind === "transfer"
+					? `${target ? `${target.name} becomes ${standing(target, after(target))}. ` : ""}${
+							cost
+								? `Only the ${money(cost)} in fees or interest counts as spending.`
+								: "Moving your own money does not count as spending."
+						}`
+					: move.kind === "income"
+						? "Income counts in the month you receive it."
+						: move.kind === "refund"
+							? "A refund lowers the spending of the month you first paid."
+							: "Spending counts on the day you choose, even on a card."}
+			</p>
+		</section>
+	);
+}
+
+type Said = "kind" | "amount" | "from" | "to" | "category" | "date" | "note";
 
 export function EntryForm({
 	setup,
@@ -101,17 +309,55 @@ export function EntryForm({
 	onSaved,
 	entry,
 	account,
-}: FormProps & { entry?: Entry; account?: number }) {
+	typed = "",
+}: FormProps & { entry?: Entry; account?: number; typed?: string }) {
 	const [id] = useState(() => entry?.entry_id ?? crypto.randomUUID());
-	const [kind, setKind] = useState<Kind>(entry?.kind ?? "expense");
-	const [amount, setAmount] = useState(entry ? plain(entry.amount_sen) : "");
-	const [from, setFrom] = useState(text(entry?.account_id ?? account));
-	const [to, setTo] = useState(text(entry?.to_account_id));
-	const [category, setCategory] = useState(text(entry?.category_id));
+	const [sentence, setSentence] = useState(typed);
+	const [mine, setMine] = useState<Said[]>([]);
+	const read = (words: string) => {
+		const said = readQuick(words, setup);
+		return {
+			...said,
+			from: said.from || text(account),
+			// Nothing typed means nothing said about the date, so the person chooses it.
+			date: words.trim() ? said.date : "",
+		};
+	};
+	const [fields, setFields] = useState<Record<Said, string>>(() =>
+		entry
+			? {
+					kind: entry.kind,
+					amount: plain(entry.amount_sen),
+					from: text(entry.account_id),
+					to: text(entry.to_account_id),
+					category: text(entry.category_id),
+					date: entry.date,
+					note: entry.note,
+				}
+			: read(typed),
+	);
 	const [fee, setFee] = useState(entry?.fee_sen ? plain(entry.fee_sen) : "");
-	const [date, setDate] = useState(entry?.date ?? "");
-	const [note, setNote] = useState(entry?.note ?? "");
 	const { busy, error, setError, run } = useSave();
+	const { amount, from, to, category, date, note } = fields;
+	const kind = fields.kind as Kind;
+	/** A field the person set by hand is no longer changed by the sentence. */
+	const set = (name: Said) => (value: string) => {
+		setMine((old) => [...old, name]);
+		setFields((old) => ({ ...old, [name]: value }));
+	};
+	const type = (words: string) => {
+		setSentence(words);
+		const said = read(words);
+		setFields((old) => {
+			const next = { ...old };
+			for (const name of Object.keys(old) as Said[])
+				if (!mine.includes(name)) next[name] = said[name];
+			// A category belongs to one kind of entry.
+			if (next.kind !== said.kind && !mine.includes("category"))
+				next.category = "";
+			return next;
+		});
+	};
 	const refund = kind === "refund";
 	const target = setup.accounts.find((a) => String(a.id) === to);
 	const feeName = target?.type === "loan" ? "Loan interest" : "Fees";
@@ -123,6 +369,7 @@ export function EntryForm({
 			)?.id,
 		);
 	const hasFee = kind === "transfer" && fee.trim() !== "";
+	const known = Math.max(parseSen(amount) ?? 0, 0);
 
 	const save = (e: Submit) => {
 		e.preventDefault();
@@ -146,10 +393,14 @@ export function EntryForm({
 			refund_of: entry?.refund_of ?? null,
 		};
 		run(async () => {
-			if (entry)
+			if (entry) {
 				await send("PUT", `entries/${id}`, { ...body, version: entry.version });
-			else await send("POST", "entries", { ...body, entry_id: id });
-			onSaved("Saved");
+				return onSaved("Saved");
+			}
+			await send("POST", "entries", { ...body, entry_id: id });
+			const name =
+				note || names(setup).category(body.category_id) || "Transfer";
+			onSaved(`${name} saved, ${money(sen)}`);
 		});
 	};
 
@@ -157,101 +408,137 @@ export function EntryForm({
 		<Dialog
 			title={entry ? (refund ? "Edit refund" : "Edit entry") : "Add entry"}
 			onClose={onClose}
+			wide
 		>
-			<form onSubmit={save}>
-				{refund ? null : (
-					<fieldset className="choice">
-						<legend>Type</legend>
-						{(["expense", "income", "transfer"] as const).map((k) => (
-							<label key={k}>
-								<input
-									type="radio"
-									name="kind"
-									checked={kind === k}
-									onChange={() => {
-										setKind(k);
-										setCategory("");
-									}}
-								/>
-								<span>{k[0].toUpperCase() + k.slice(1)}</span>
-							</label>
-						))}
-					</fieldset>
-				)}
-				<Field label={kind === "transfer" ? "Amount leaving" : "Amount"}>
-					<AmountInput value={amount} onChange={setAmount} />
-				</Field>
-				<Field
-					label={
-						kind === "transfer"
-							? "From"
-							: kind === "expense"
-								? "Paid from"
-								: "Received in"
-					}
-				>
-					<AccountSelect
-						setup={setup}
-						value={from}
-						onChange={setFrom}
-						allow={(a) => kind === "transfer" || a.type !== "loan"}
-					/>
-				</Field>
-				{kind === "transfer" ? (
-					<>
-						<Field label="To">
-							<AccountSelect
-								setup={setup}
-								value={to}
-								onChange={setTo}
-								allow={(a) => String(a.id) !== from}
+			<form onSubmit={save} className="entry-form">
+				{entry ? null : (
+					<div className="sentence">
+						<Field label="Type it the way you would say it">
+							<input
+								data-first
+								autoComplete="off"
+								placeholder="Lunch 12.50"
+								value={sentence}
+								onChange={(e: Change) => type(e.target.value)}
 							/>
 						</Field>
-						<Field
-							label={
-								target?.type === "loan"
-									? "Interest included (optional)"
-									: "Fees included (optional)"
-							}
-							hint="Only this part counts as spending."
-						>
-							<AmountInput value={fee} onChange={setFee} required={false} />
+					</div>
+				)}
+				<div className="details">
+					<div className="first">
+						<Field label={kind === "transfer" ? "Amount leaving" : "Amount"}>
+							<AmountInput value={amount} onChange={set("amount")} />
 						</Field>
-						{hasFee ? (
-							<Field label="Category for that part">
-								<CategorySelect
-									setup={setup}
-									kind="expense"
-									value={feeCategory}
-									onChange={setCategory}
-								/>
-							</Field>
-						) : null}
-					</>
-				) : refund ? null : (
-					<Field label="Category">
-						<CategorySelect
+						{refund ? null : (
+							<fieldset className="choice">
+								<legend>Type</legend>
+								{(["expense", "income", "transfer"] as const).map((k) => (
+									<label key={k}>
+										<input
+											type="radio"
+											name="kind"
+											checked={kind === k}
+											onChange={() => {
+												set("kind")(k);
+												set("category")("");
+											}}
+										/>
+										<span>{k[0].toUpperCase() + k.slice(1)}</span>
+									</label>
+								))}
+							</fieldset>
+						)}
+					</div>
+					{kind === "transfer" || refund ? null : (
+						<CategoryTiles
 							setup={setup}
 							kind={kind === "income" ? "income" : "expense"}
 							value={category}
-							onChange={setCategory}
+							onChange={set("category")}
 						/>
-					</Field>
-				)}
-				<Field label="Date">
-					<DateInput value={date} onChange={setDate} today={setup.today} />
-				</Field>
-				<Field label="Note (optional)">
-					<input
-						value={note}
-						maxLength={300}
-						onChange={(e: Change) => setNote(e.target.value)}
+					)}
+					<AccountTiles
+						setup={setup}
+						legend={
+							kind === "transfer"
+								? "From"
+								: kind === "expense"
+									? "Paid from"
+									: "Received in"
+						}
+						value={from}
+						onChange={set("from")}
+						allow={(a) => kind === "transfer" || a.type !== "loan"}
 					/>
-				</Field>
-				<Problem text={error} />
-				<button type="submit" className="main" disabled={busy}>
-					Save
-				</button>
+					{kind === "transfer" ? (
+						<>
+							<AccountTiles
+								setup={setup}
+								legend="To"
+								value={to}
+								onChange={set("to")}
+								allow={(a) => String(a.id) !== from}
+							/>
+							<div className="pair-fields">
+								<Field
+									label={
+										target?.type === "loan"
+											? "Interest included (optional)"
+											: "Fees included (optional)"
+									}
+									hint="Only this part counts as spending."
+								>
+									<AmountInput value={fee} onChange={setFee} required={false} />
+								</Field>
+								{hasFee ? (
+									<Field label="Category for that part">
+										<CategorySelect
+											setup={setup}
+											kind="expense"
+											value={feeCategory}
+											onChange={set("category")}
+										/>
+									</Field>
+								) : null}
+							</div>
+						</>
+					) : null}
+					<div className="pair-fields">
+						<Field label="Date">
+							<DateInput
+								value={date}
+								onChange={set("date")}
+								today={setup.today}
+							/>
+						</Field>
+						<Field label="Note (optional)">
+							<input
+								value={note}
+								maxLength={300}
+								onChange={(e: Change) => set("note")(e.target.value)}
+							/>
+						</Field>
+					</div>
+				</div>
+				<div className="after">
+					<Outcome
+						setup={setup}
+						entry={entry}
+						date={date}
+						category={kind === "transfer" ? feeCategory : category}
+						move={{
+							kind,
+							amount_sen: known,
+							account_id: Number(from),
+							to_account_id: kind === "transfer" ? Number(to) : null,
+							fee_sen: hasFee ? Math.max(parseSen(fee) ?? 0, 0) : 0,
+						}}
+					/>
+					<Problem text={error} />
+					<button type="submit" className="main" disabled={busy}>
+						Save{known ? ` ${money(known)}` : ""}
+					</button>
+				</div>
 			</form>
 		</Dialog>
 	);

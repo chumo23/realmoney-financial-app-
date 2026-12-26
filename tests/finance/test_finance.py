@@ -159,6 +159,34 @@ def test_monthly_statement_by_hand(book):
 
 # Corrections
 
+def check_trends(con):
+    """The daily lines end on the real balances, and the daily spending adds up to the month's."""
+    t = reports.trends(con, TODAY)
+    now = ledger.balances(con)
+    assert {key: line[-1] for key, line in t["balances"].items()} == {key: now.get(key, 0) for key in t["balances"]}
+    assert sum(t["spent"].values()) == reports.statement(con, TODAY.isoformat()[:7])["spent_sen"]
+    for month in ("2026-09", "2026-10", "2026-11"):
+        ends = {a["id"]: a["end_sen"] for a in reports.statement(con, month)["accounts"]}
+        after = date(2026, int(month[5:]) + 1, 1) - date.fromisoformat(t["first"])
+        if after.days > 0:
+            assert {k: line[after.days - 1] for k, line in t["balances"].items() if line[after.days - 1]} == {
+                k: v for k, v in ends.items() if v}
+    return t
+
+
+def test_daily_balances_and_spending_by_hand(book):
+    bank = book.account("Bank", opening=100_000, start="2026-11-28")
+    card = book.account("Card", "card", start="2026-12-01")
+    shoes = book.add("expense", 9_000, card, "2026-12-02", "Shopping")
+    book.add("refund", 2_000, card, "2026-12-04", refund_of=shoes, category="Shopping")
+    book.add("transfer", 5_000, bank, "2026-12-03", "Fees", to_account_id=card, fee_sen=100)
+    t = check_trends(book.con)
+    assert t["first"] == "2026-11-28"
+    assert t["balances"][bank][:7] == [100_000] * 5 + [95_000] * 2
+    assert t["balances"][card][:7] == [0, 0, 0, 0, -9_000, -4_100, -2_100]
+    assert t["spent"] == {"2026-12-02": 7_000, "2026-12-03": 100}
+
+
 def test_edit_and_delete_reverse_and_keep_history(book):
     bank, cash = book.account("A", opening=100_000), book.account("B", "cash")
     lunch = book.add("expense", 1_500, bank, category="Food")
@@ -298,6 +326,7 @@ def test_generated_entries_always_balance(store, actions):
         for month in range(1, 12):
             check_statement(con, f"2026-{month:02}")
         last = check_statement(con, "2026-12")
+        check_trends(con)
         assert {a["id"]: a["end_sen"] for a in last["accounts"] if a["end_sen"]} == {
             a: sen for a, sen in expected.items() if sen
         }

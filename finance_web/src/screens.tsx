@@ -11,13 +11,25 @@ import {
 	type Setup,
 	type StatementData,
 	send,
+	type Trends,
 	TYPES,
 	useLoad,
 	useSave,
 } from "./api";
+import { TrendChart } from "./charts";
 import { AccountForm, BalanceForm } from "./forms";
 import { money, monthWords, parseSen, plain, shiftMonth } from "./money";
-import { AmountInput, Dialog, EntryRows, Field, Problem } from "./parts";
+import {
+	AmountInput,
+	Dialog,
+	EntryRows,
+	Field,
+	Figure,
+	Icon,
+	categoryIcon,
+	Problem,
+	shade,
+} from "./parts";
 
 type Change = { target: HTMLInputElement & HTMLSelectElement };
 type Submit = { preventDefault: () => void };
@@ -29,13 +41,13 @@ export interface ScreenProps {
 	onOpen: (entry: Entry) => void;
 }
 
-const HAVE = ["bank", "ewallet", "cash"];
-const sum = (accounts: Account[], types: string[]) =>
+export const HAVE = ["bank", "ewallet", "cash"];
+export const sum = (accounts: Account[], types: string[]) =>
 	accounts
 		.filter((a) => types.includes(a.type))
 		.reduce((total, a) => total + a.balance_sen, 0);
 
-function Owed({ sen }: { sen: number }) {
+export function Owed({ sen }: { sen: number }) {
 	return (
 		<>
 			{money(Math.abs(sen))}
@@ -44,119 +56,35 @@ function Owed({ sen }: { sen: number }) {
 	);
 }
 
-function BudgetBar({ row }: { row: BudgetRow }) {
+/** `today` marks how far the month has gone, so leave it out for past months. */
+export function BudgetBar({ row, today }: { row: BudgetRow; today?: string }) {
 	const limit = row.limit_sen ?? 0;
 	const left = limit - row.spent_sen;
 	const share = Math.min(Math.max(row.spent_sen / limit, 0), 1);
+	const pace = today
+		? Number(today.slice(8)) /
+			new Date(
+				Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0),
+			).getUTCDate()
+		: null;
+	const state =
+		left < 0 ? "over" : pace !== null && share > pace ? "ahead" : "";
 	return (
-		<div className={left < 0 ? "budget over" : "budget"}>
+		<div className={`budget ${state}`}>
 			<span>{row.name}</span>
 			<span className="money">
-				{left < 0
-					? `${money(-left)} over ${money(limit)}`
-					: `${money(left)} left of ${money(limit)}`}
+				{left < 0 ? `${money(-left)} over` : `${money(left)} left`}
 			</span>
 			<div className="bar" aria-hidden="true">
 				<div style={{ width: `${share * 100}%` }} />
-			</div>
-		</div>
-	);
-}
-
-export function Home({ setup, stamp, onSaved, onOpen }: ScreenProps) {
-	const [adding, setAdding] = useState(false);
-	const month = setup.today.slice(0, 7);
-	const budgets = useLoad<BudgetRow[]>(`budgets?month=${month}`, stamp);
-	const recent = useLoad<EntryList>("entries?limit=6", stamp);
-	const open = setup.accounts.filter((a) => !a.archived);
-	const limited = budgets.data?.filter((b) => b.limit_sen) ?? [];
-	if (!open.length)
-		return (
-			<section className="empty">
-				<h1>Start with one account</h1>
-				<p>Add a bank account, e-wallet or cash, with what is in it now.</p>
-				<button type="button" className="main" onClick={() => setAdding(true)}>
-					Add account
-				</button>
-				{adding ? (
-					<AccountForm
-						setup={setup}
-						onClose={() => setAdding(false)}
-						onSaved={(m) => {
-							setAdding(false);
-							onSaved(m);
-						}}
-					/>
+				{pace !== null ? (
+					<span className="pace" style={{ left: `${pace * 100}%` }} />
 				) : null}
-			</section>
-		);
-	const owed = (type: "card" | "loan", label: string) =>
-		open.some((a) => a.type === type) ? (
-			<div>
-				<h2>{label}</h2>
-				<p className="money big">
-					<Owed sen={sum(open, [type])} />
-				</p>
 			</div>
-		) : null;
-	return (
-		<>
-			<h1 className="hidden">Home</h1>
-			<section className="card">
-				<div className="totals">
-					<div>
-						<h2>Money you have</h2>
-						<p className="money biggest">{money(sum(open, HAVE))}</p>
-					</div>
-					{owed("card", "Owed on cards")}
-					{owed("loan", "Owed on loans")}
-					{open.some((a) => a.type === "savings") ? (
-						<div>
-							<h2>Savings, at what you put in</h2>
-							<p className="money big">{money(sum(open, ["savings"]))}</p>
-						</div>
-					) : null}
-				</div>
-				<ul className="places">
-					{open
-						.filter((a) => HAVE.includes(a.type))
-						.map((a) => (
-							<li key={a.id}>
-								<a href={`#accounts/${a.id}`}>{a.name}</a>
-								<span className="money">{money(a.balance_sen)}</span>
-								{a.balance_sen < 0 ? (
-									<small>Below zero. An entry may be missing.</small>
-								) : null}
-							</li>
-						))}
-				</ul>
-			</section>
-			<div className="columns">
-				<section>
-					<h2>Budgets, {monthWords(month)}</h2>
-					<Problem text={budgets.error} />
-					{limited.map((b) => (
-						<BudgetBar key={b.id} row={b} />
-					))}
-					{budgets.data && !limited.length ? (
-						<p>
-							No limits yet. <a href="#budgets">Set a budget</a>
-						</p>
-					) : null}
-				</section>
-				<section>
-					<h2>Recent entries</h2>
-					<Problem text={recent.error} />
-					{recent.data ? (
-						<EntryRows
-							entries={recent.data.entries}
-							setup={setup}
-							onOpen={onOpen}
-						/>
-					) : null}
-				</section>
-			</div>
-		</>
+			<small className="money">
+				{money(row.spent_sen)} spent of {money(limit)}
+			</small>
+		</div>
 	);
 }
 
@@ -186,11 +114,16 @@ function MonthPicker({
 	);
 }
 
-export function History({ setup, stamp, onOpen }: ScreenProps) {
+export function History({
+	setup,
+	stamp,
+	onOpen,
+	chosen,
+}: ScreenProps & { chosen: number | null }) {
 	const now = setup.today.slice(0, 7);
 	const [period, setPeriod] = useState("month");
 	const [month, setMonth] = useState(now);
-	const [category, setCategory] = useState("");
+	const [category, setCategory] = useState(chosen ? String(chosen) : "");
 	const [account, setAccount] = useState("");
 	const [search, setSearch] = useState("");
 	const [limit, setLimit] = useState(100);
@@ -211,7 +144,6 @@ export function History({ setup, stamp, onOpen }: ScreenProps) {
 	);
 	return (
 		<>
-			<h1>History</h1>
 			<div className="filters">
 				<Field label="Show">
 					<select
@@ -346,11 +278,17 @@ export function History({ setup, stamp, onOpen }: ScreenProps) {
 			) : null}
 			<Problem text={list.error} />
 			{list.data ? (
-				<section>
-					<p className="summary">
-						{list.data.count} {list.data.count === 1 ? "entry" : "entries"} ·
-						Income {money(list.data.income_sen)} · Spending{" "}
-						{money(list.data.spent_sen)}
+				<section className="glass">
+					<p className="counts money">
+						<span>
+							{list.data.count} {list.data.count === 1 ? "entry" : "entries"}
+						</span>
+						<span>
+							Income <b className="plus">{money(list.data.income_sen)}</b>
+						</span>
+						<span>
+							Spending <b className="minus">{money(list.data.spent_sen)}</b>
+						</span>
 					</p>
 					<EntryRows
 						entries={list.data.entries}
@@ -384,15 +322,23 @@ function StatementLines({
 	lines: Line[];
 	total: number;
 }) {
+	const most = Math.max(1, ...lines.map((l) => l.sen));
 	return (
-		<table>
+		<table className={title.toLowerCase()}>
 			<caption>
 				<h2>{title}</h2>
 			</caption>
 			<tbody>
 				{lines.map((line) => (
 					<tr key={line.name}>
-						<th scope="row">{line.name}</th>
+						<th scope="row">
+							{line.name}
+							<div className="bar" aria-hidden="true">
+								<div
+									style={{ width: `${(Math.max(line.sen, 0) / most) * 100}%` }}
+								/>
+							</div>
+						</th>
 						<td className="money">{money(line.sen)}</td>
 					</tr>
 				))}
@@ -425,7 +371,6 @@ export function Statements({ setup, stamp }: ScreenProps) {
 		: [];
 	return (
 		<>
-			<h1>Monthly statement</h1>
 			<MonthPicker month={month} onChange={setMonth} last={now} />
 			<Problem text={error} />
 			{data ? (
@@ -435,18 +380,20 @@ export function Statements({ setup, stamp }: ScreenProps) {
 							This month so far. It changes as you add entries.
 						</p>
 					) : null}
-					<section className="card totals">
+					<section className="glass totals">
 						<div>
 							<h2>Net</h2>
-							<p className="money biggest">{money(data.net_sen)}</p>
+							<p className="money biggest">
+								<Figure sen={data.net_sen} />
+							</p>
 						</div>
 						<div>
 							<h2>Income</h2>
-							<p className="money big">{money(data.income_sen)}</p>
+							<p className="money big plus">{money(data.income_sen)}</p>
 						</div>
 						<div>
 							<h2>Spending</h2>
-							<p className="money big">{money(data.spent_sen)}</p>
+							<p className="money big minus">{money(data.spent_sen)}</p>
 						</div>
 					</section>
 					<p className="summary">
@@ -584,19 +531,26 @@ export function Budgets({ setup, stamp, onSaved }: ScreenProps) {
 		rows.reduce((t, r) => t + (r[key] ?? 0), 0);
 	return (
 		<>
-			<h1>Budgets</h1>
 			<MonthPicker month={month} onChange={setMonth} last={now} />
 			<Problem text={error} />
 			{limited.length ? (
-				<p className="summary">
-					Spent {money(total(limited, "spent_sen"))} of{" "}
-					{money(total(limited, "limit_sen"))} in categories with a limit
-				</p>
+				<div className="lead">
+					<p className="money biggest">
+						<Figure sen={total(limited, "spent_sen")} />
+					</p>
+					<p className="summary">
+						spent of {money(total(limited, "limit_sen"))} in categories with a
+						limit
+					</p>
+				</div>
 			) : null}
-			<ul className="rows">
+			<ul className="limits">
 				{limited.map((b) => (
 					<li key={b.id}>
-						<BudgetBar row={b} />
+						<BudgetBar
+							row={b}
+							today={month === now ? setup.today : undefined}
+						/>
 						<button
 							type="button"
 							aria-label={`Change limit for ${b.name}`}
@@ -665,6 +619,8 @@ export function Accounts({
 			});
 			done(a.archived ? "Account reopened" : "Account closed");
 		});
+	const trends = useLoad<Trends>("trends", stamp);
+	const line = (account && trends.data?.balances[account.id]) || [];
 	const forms = (
 		<>
 			{dialog === "add" || (dialog === "edit" && account) ? (
@@ -690,21 +646,31 @@ export function Accounts({
 				<p>
 					<a href="#accounts">All accounts</a>
 				</p>
-				<h1>{account.name}</h1>
-				<p>
-					{TYPES[account.type]}
-					{account.archived ? " · Closed" : ""}
-				</p>
-				<p className="money biggest">
-					{owes(account.type) ? (
-						<>
-							<Owed sen={account.balance_sen} />
-							{account.balance_sen > 0 ? null : <small> owed</small>}
-						</>
-					) : (
-						money(account.balance_sen)
-					)}
-				</p>
+				<div className="hero">
+					<div className={`plate ${shade(account.type)}`}>
+						<p>
+							{TYPES[account.type]}
+							{account.archived ? " · Closed" : ""}
+						</p>
+						<p className="money biggest">
+							{owes(account.type) ? (
+								<>
+									<Owed sen={account.balance_sen} />
+									{account.balance_sen > 0 ? null : <small> owed</small>}
+								</>
+							) : (
+								<Figure sen={account.balance_sen} />
+							)}
+						</p>
+					</div>
+					{trends.data && line.length > 1 ? (
+						<TrendChart
+							name={account.name}
+							first={trends.data.first}
+							line={line}
+						/>
+					) : null}
+				</div>
 				<div className="actions">
 					<button type="button" onClick={() => setDialog("match")}>
 						Match real balance
@@ -735,15 +701,13 @@ export function Accounts({
 			</>
 		);
 	const rows = (closed: boolean) => (
-		<ul className="rows">
+		<ul className="tiles">
 			{setup.accounts
 				.filter((a) => Boolean(a.archived) === closed)
 				.map((a) => (
-					<li key={a.id}>
-						<span>
-							<a href={`#accounts/${a.id}`}>{a.name}</a>
-							<small>{TYPES[a.type]}</small>
-						</span>
+					<li key={a.id} className={closed ? "shade" : shade(a.type)}>
+						<a href={`#accounts/${a.id}`}>{a.name}</a>
+						<small>{TYPES[a.type]}</small>
 						<span className="money">
 							{owes(a.type) ? (
 								<Owed sen={a.balance_sen} />
@@ -758,7 +722,6 @@ export function Accounts({
 	);
 	return (
 		<>
-			<h1>Accounts</h1>
 			{rows(false)}
 			<button type="button" onClick={() => setDialog("add")}>
 				Add account
@@ -823,6 +786,7 @@ function Categories({
 								.filter((c) => c.kind === kind)
 								.map((c) => (
 									<li key={c.id}>
+										<Icon name={categoryIcon(c.name, kind === "income")} />
 										<span>
 											{c.name}
 											{c.archived ? <small>Hidden</small> : null}
@@ -1074,12 +1038,13 @@ function Erase({ onSaved }: { onSaved: (m: string) => void }) {
 
 export function Settings({ setup, onSaved }: ScreenProps) {
 	return (
-		<>
-			<h1>Settings</h1>
+		<div className="settings-columns">
 			<Categories setup={setup} onSaved={onSaved} />
-			<Backup today={setup.today} onSaved={onSaved} />
-			<Restore onSaved={onSaved} />
-			<Erase onSaved={onSaved} />
-		</>
+			<div>
+				<Backup today={setup.today} onSaved={onSaved} />
+				<Restore onSaved={onSaved} />
+				<Erase onSaved={onSaved} />
+			</div>
+		</div>
 	);
 }

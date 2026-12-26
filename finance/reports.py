@@ -1,6 +1,7 @@
 """Read-only questions about the records. Spending is net of refunds and counted in the purchase's month."""
 
 from collections import defaultdict
+from datetime import date, timedelta
 from typing import Any
 
 from finance.ledger import postings
@@ -128,3 +129,38 @@ def statement(con: Any, month: str) -> dict[str, Any]:
         "change_sen": sum(change.values()),
         **{f"{name}_sen": sen for name, sen in other.items()},
     }
+
+
+def trends(con: Any, today: date) -> dict[str, Any]:
+    """Each account's balance at the end of every day since three months before this one, and this month's spending."""
+    month = today.isoformat()[:7]
+    first = today.replace(day=1)
+    for _ in range(3):
+        first = (first - timedelta(days=1)).replace(day=1)
+    opened = con.execute("SELECT MIN(date) FROM current_entry WHERE kind = 'opening'").fetchone()[0]
+    first = min(max(first, date.fromisoformat(opened)), today) if opened else today
+    before: dict[int, int] = defaultdict(int)
+    moves: dict[tuple[int, str], int] = defaultdict(int)
+    spent: dict[str, int] = defaultdict(int)
+    for row in con.execute(REPORTED):
+        entry = dict(row)
+        for (column, target), sen in postings(entry).items():
+            if column != "account_id":
+                continue
+            if entry["date"] < first.isoformat():
+                before[target] += sen
+            else:
+                moves[target, entry["date"]] += sen
+        if entry["report_date"][:7] == month:
+            spent[entry["report_date"]] += {
+                "expense": entry["amount_sen"], "refund": -entry["amount_sen"]
+            }.get(entry["kind"], entry["fee_sen"])
+    days = [(first + timedelta(days=n)).isoformat() for n in range((today - first).days + 1)]
+    balances = {}
+    for account in (r["id"] for r in con.execute("SELECT id FROM account ORDER BY id")):
+        total, line = before[account], []
+        for day in days:
+            total += moves[account, day]
+            line.append(total)
+        balances[account] = line
+    return {"first": days[0], "balances": balances, "spent": {day: sen for day, sen in spent.items() if sen}}

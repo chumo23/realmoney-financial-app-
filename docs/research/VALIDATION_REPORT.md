@@ -549,6 +549,8 @@ Trials used seeds 95000 to 96999. Final runs use seeds from 75000, not used befo
 **Known before the final runs.** One of 12 long trial worlds collapsed to 84% unemployment. Prices fell while the interest rate was already zero, home prices dropped and debts grew heavier. Such traps are described in economics, but this one lasted because nothing in the model ends it.
 
 ## Stage 4 repair: results, 26 December 2026
+
+> **Later correction.** Stage 5 found a lease fault in this version. The main results were rerun after the fix and are almost unchanged. See the end of the stage 5 results.
 Numbers: `research_prototype/results_stage4_repaired.json`. The first version's numbers stay in `results_stage4.json`. **Gate for stage 5: met.** Uncalibrated and not empirically validated.
 
 | ID | Test | Result (95% interval) | Verdict |
@@ -581,3 +583,144 @@ Numbers: `research_prototype/results_stage4_repaired.json`. The first version's 
 **Safe settings.** 66 cases, 4 worlds of 30 years each. 66 were fully stable.
 
 Unit tests: 61 of 61 pass.
+## Stage 5, several banks, crises and innovation: test plan, fixed 26 December 2026 before the final runs
+
+Eight banks open in month 240, each with its own clients and capital, and lend to each other. Machine makers start research in the same month. Measured from month 360. Final seeds 80000 to 81099 have not been used before.
+
+| Test | What is measured | Pass mark |
+|---|---|---|
+| T1 | Accounts and separation, 8 worlds | No accounting error in any run. With several banks and research switched off, every stage 4 series is identical |
+| T2 | Growth of productivity, 40 worlds of 40 years | Average 1% to 3% a year. Labour productivity grew about 1.6% a year in the United States and the euro area from 1890 to the First World War [BERCETLEC16]. One setting was chosen for this, so a pass is not evidence of realism |
+| T3 | Wages keep up, same worlds | Growth of real pay within 0.5 points of productivity growth |
+| T4 | System-wide bank crises, same worlds | They happen, but no more than 4 per 100 years, the rate after 1971 in [SCHTAY12]. A crisis means banks with a fifth of all bank assets fail within a year, the closure share in [LAEVAL20] |
+| T5 | Output in the two years after a crisis, same worlds | Lower than before, 95% interval below zero, average fall 1% to 15% |
+| T6 | The largest bank loses its capital and a tenth of its assets, 40 pairs | At least one other bank fails in most worlds, and output is lower over two years, 95% interval below zero |
+| T7 | The same shock when the state covers other banks' losses | No other bank fails |
+| T8 | The same shock without two-way loans between banks | Fewer other banks fail, 95% intervals apart |
+| T9 | The same shock with twice the bank capital | Fewer other banks fail, 95% intervals apart |
+| T10 | Twice the research spending, 24 pairs | Growth rises, 95% interval above zero |
+| T11 | No research, 24 pairs | Output per year grows by less than 0.3% |
+| T12 | The rest of the economy, 40 worlds | Household purchases swing less than output and investment swings more, 95% intervals on the right side of 1. Average unemployment below 5%. Late home loans 0.3% to 3% |
+| T13 | Six extreme shocks, 4 worlds each | No error, every series finite |
+| T14 | 100 worlds, 85 years | At least 95 with unemployment never above 20% and inflation between -2% and 6% |
+| R7 | Home price momentum, as in stage 4 | Unchanged mark, 0.2 to 0.7. Trials gave about 0.05, so a miss is expected |
+
+**Gate for the next stage:** T1, T4, T6, T10, T13 and T14, which cover "rare but wide failures" and "long-run growth" in the approved roadmap.
+
+**Seen in trials, before these marks were set.**
+- The first versions failed. When banks were rescued with little capital, or with rescue money the state never got back, public debt and taxes rose until the economy collapsed. When a weak bank stopped payroll loans, healthy firms failed. Both rules were changed.
+- With bank capital of about 4% of assets, 18 or 19 of 24 long worlds stayed stable. At about 5% it was 19 of 20, and 20 of 20 at about 6%. The version tested here uses about 5%. So the capital level was chosen partly for stability.
+- Passing each firm's cost savings straight into its prices made slumps more common and was dropped. Wages rising with the inflation target did not help and was dropped too.
+- Real pay lagged productivity by about 0.45 to 0.6 points a year in trials, so T3 may fail.
+- Trial seeds: 97000 to 98999.
+
+## Stage 5, first version: results, 26 December 2026. Gate missed
+
+Kept on record in `results_stage5_first.json`. Testing stopped after T14 failed, so T6 to T11, T13 and the settings map were not run on this version.
+
+| Test | Result | Verdict |
+|---|---|---|
+| T1 | 8 of 8 worlds identical to stage 4. But one of the 100 long worlds stopped with an accounting error | **Fail** |
+| T2 | 1.59 (1.48 to 1.71)% a year | Pass |
+| T3 | Real pay grew 1.08% a year, 0.51 points less than productivity | **Fail** |
+| T4 | 0.44 (0.19 to 0.75) crises per 100 years | Pass |
+| T5 | -3.5 (-7.5 to 0.5)%, 7 crises | **Fail** |
+| T12 | Purchases 0.71, investment 4.6 times output. Unemployment 3.7%. Late loans 0.68% | Pass |
+| T14 | 93 of 100 stable. Highest unemployment in the worst worlds: 88%, 83%, 83%, 79%, 50%, 23% | **Fail** |
+| R7 | Momentum 0.10 | **Fail**, as expected |
+
+**Three causes, three changes.**
+1. **Accounting error, a stage 4 fault.** A tenant who came to own the home they rented could keep the lease and rent a second home. Their money was then used twice. The checks stopped the run. The lease now ends. Stage 4 could have met this too, but none of its final runs stopped on it.
+2. **Every bank failing together.** The state now covers further losses between banks once banks holding 35% of all bank assets have failed within a year. Broad state guarantees are among the measures that define a systemic crisis in [LAEVAL20]. The 35% is hypothetical.
+3. **Too few machines.** Machine makers' pay fell to about 30% of the average in long runs, so they could not hire, shops ran short of machines, and unemployment rose while customers left empty-handed. A maker with unfilled orders and pay below average now raises pay, as other firms do after an unfilled vacancy.
+
+## Stage 5, repaired version: test plan, fixed 26 December 2026 before the final runs
+
+All marks above stay the same, T1 to T14 and R7. New seeds, 82000 to 83099. The rule for T14 is unchanged.
+
+**Seen in trials.** With changes 1 and 2, 22 of 24 new long worlds were stable. With all three, 24 of 24. Crises became rarer, about 0.25 per 100 years, well below the roughly 2 to 4 seen in real countries. Real pay still lagged productivity by about 0.36 points. This is the second version put through the final tests, so a pass counts for a little less than a first-time pass.
+
+## Stage 5, repaired version: results, 26 December 2026. Gate missed on T14
+
+11 of 15 marks passed. Data: `results_stage5_repaired.json`. Brackets show 95% intervals.
+
+| Test | Result | Verdict |
+|---|---|---|
+| T1 | 8 of 8 worlds identical to stage 4. Accounting errors in all runs: 0 | Pass |
+| T2 | 1.43 (1.34 to 1.52)% a year | Pass |
+| T3 | Real pay grew 0.52 points a year less than productivity | **Fail** |
+| T4 | 0.94 (0.56 to 1.38) crises per 100 years | Pass |
+| T5 | -3.9 (-5.1 to -2.7)%, 15 crises | Pass |
+| T6 | 2.8 (2.3 to 3.3) other banks fail. Output -3.0 (-3.6 to -2.4)% over two years, -4.3 (-5.1 to -3.6)% over five | Pass |
+| T7 | 0.0 (0.0 to 0.0) other banks fail. Output -1.3 (-1.8 to -0.8)% | Pass |
+| T8 | 1.9 (1.4 to 2.3) other banks fail | **Fail** |
+| T9 | 1.2 (0.9 to 1.5) other banks fail | Pass |
+| T10 | Growth changes by 2.00 (1.74 to 2.25) points | Pass |
+| T11 | Output grows -0.11 (-0.18 to -0.05)% a year | Pass |
+| T12 | Purchases 0.65 (0.62 to 0.68), investment 4.17 (4.02 to 4.31) times output. Unemployment 4.6 (4.3 to 4.8)%. Late loans 0.67% | Pass |
+| T13 | All finite | Pass |
+| T14 | 91 of 100 stable. Highest unemployment in the worst worlds: 53%, 37%, 28%, 24%, 24%, 23% | **Fail** |
+| R7 | Momentum 0.15 (0.11 to 0.19) | **Fail** |
+
+**The slumps that did not end.** Nine of the 100 long worlds passed 20% unemployment. We ran those nine for 20 more years (`run_stage5_followup.py`; not a planned test). Five recovered. **Four kept sinking, to between 81% and 98% unemployment.** The T14 figures for the worst worlds therefore understate the problem, because the test stopped while they were still falling. The interest rate was at or near zero when the slumps deepened. Worlds with a single bank show similar slumps, so several banks are not their only cause.
+
+**How one large bank failure spreads.** The largest bank loses its capital and a tenth of its assets. 40 pairs each.
+
+| Setting | Other banks that fail | Output over two years | Output over five years | Rescue cost, % of a year's income |
+|---|---|---|---|---|
+| Standard | 2.8 (2.3 to 3.3) | -3.0 (-3.6 to -2.4)% | -4.3 (-5.1 to -3.6)% | 18 (17 to 20) |
+| State never steps in for other banks | 6.0 (5.6 to 6.5) | -3.9 (-4.4 to -3.5)% | -6.3 (-7.1 to -5.5)% | 27 (25 to 29) |
+| State always covers other banks | 0.0 (0.0 to 0.0) | -1.3 (-1.8 to -0.8)% | -2.1 (-2.7 to -1.5)% | 14 (13 to 16) |
+| No two-way loans (one-way loans remain) | 1.9 (1.4 to 2.3) | -2.5 (-3.0 to -2.1)% | -3.7 (-4.4 to -3.1)% | 18 (17 to 20) |
+| 1 link per bank | 2.4 (2.0 to 2.8) | -3.0 (-3.5 to -2.5)% | -4.3 (-5.0 to -3.6)% | 19 (18 to 21) |
+| 2 links | 2.6 (2.1 to 3.1) | -2.2 (-2.8 to -1.6)% | -3.9 (-4.7 to -3.1)% | 19 (17 to 21) |
+| 5 links | 2.5 (2.1 to 3.0) | -2.7 (-3.3 to -2.1)% | -4.7 (-5.5 to -4.0)% | 20 (18 to 23) |
+| 7 links | 2.6 (2.2 to 3.1) | -3.4 (-4.0 to -2.8)% | -4.9 (-5.8 to -4.1)% | 19 (18 to 20) |
+| Twice the bank capital | 1.2 (0.9 to 1.5) | -3.2 (-3.6 to -2.8)% | -5.4 (-5.9 to -4.9)% | 16 (14 to 19) |
+| Twice the two-way loans | 2.8 (2.2 to 3.3) | -3.0 (-3.5 to -2.5)% | -4.5 (-5.2 to -3.8)% | 19 (17 to 21) |
+
+- T8 failed by a hair: the two intervals overlap by about 0.01 banks.
+- The number of links made no clear difference, so the source's finding that contagion peaks at a middle number of links is **not reproduced** with 8 banks.
+- With twice the capital, fewer banks fail but output falls as much, because the shocked bank loses more in this test.
+
+**What changes growth and crises.** 24 worlds each, 30 years.
+
+| Setting | Productivity growth a year | Crises per 100 years | Unemployment | Stable worlds |
+|---|---|---|---|---|
+| Base | 1.31 (1.15 to 1.46)% | 1.4 | 4.5 (4.1 to 5.0)% | 22 of 24 |
+| One bank | 1.56 (1.39 to 1.73)% | none possible | 4.9 (4.6 to 5.3)% | 23 of 24 |
+| State covers other banks | 1.40 (1.25 to 1.54)% | 0.7 | 4.1 (3.7 to 4.4)% | 24 of 24 |
+| No state backstop | 1.35 (1.17 to 1.53)% | 1.2 | 4.6 (4.1 to 5.1)% | 22 of 24 |
+| Twice the bank capital | 1.48 (1.33 to 1.63)% | 0.0 | 4.9 (4.7 to 5.1)% | 23 of 24 |
+| A quarter less bank capital | 1.46 (1.32 to 1.60)% | 4.6 | 6.3 (5.5 to 7.1)% | 20 of 24 |
+| No research | 0.00 (0.00 to 0.00)% | 1.7 | 3.1 (2.6 to 3.5)% | 23 of 24 |
+| Twice the research | 3.30 (3.09 to 3.51)% | 1.4 | 5.4 (5.1 to 5.8)% | 24 of 24 |
+| Half the research | 0.62 (0.56 to 0.68)% | 2.9 | 4.5 (3.9 to 5.1)% | 23 of 24 |
+| No copying | 0.64 (0.59 to 0.70)% | 0.8 | 3.5 (3.2 to 3.8)% | 24 of 24 |
+
+- Faster growth raises unemployment: 5.4% with twice the research, against 4.5% as standard and 3.1% with none.
+- In 100 long worlds there were 0.73 (0.55 to 0.92) crises per 100 years, and output was -3.7 (-4.5 to -2.9)% lower in the two years after.
+- Banks with a quarter less capital had about three times as many crises. The crisis rate therefore depends on an uncalibrated setting.
+
+**Extreme shocks.** Every series stayed finite. If every bank loses its capital at once, unemployment peaks at 19% on average and is back to 6% ten years later. If half of all deposits vanish, it peaks at 55%. If ideas come ten times as often, it stays at 16%.
+
+**Safe settings.** 40 cases, one setting changed at a time, 4 worlds of 30 years each. 35 had 4 of 4 stable. The others: `partners=1.0` 3 of 4, `closing_cost=0.2` 1 of 4, `to_new=0.25` 3 of 4, `payback=18.0` 3 of 4, `capital_glide=120.0` 3 of 4. A closing cost of 20% of a bank's assets is outside the safe range.
+
+| Seed | Highest unemployment in the test | With 20 more years | In the last month |
+|---|---|---|---|
+| 83016 | 23% | 23% | 6% |
+| 83020 | 21% | 21% | 12% |
+| 83025 | 28% | 85% | 81% |
+| 83028 | 24% | 24% | 1% |
+| 83050 | 37% | 99% | 98% |
+| 83056 | 53% | 89% | 89% |
+| 83075 | 21% | 91% | 89% |
+| 83078 | 23% | 23% | 4% |
+| 83090 | 20% | 20% | 11% |
+
+The table above follows the nine slumped worlds.
+
+**Stage 4 rechecked** after the lease correction, with the same seeds: 97 of 100 long worlds stable (before: 97), purchases 0.91 (0.89 to 0.93) times output (before: 0.90 (0.88 to 0.92)), late loans 0.89% (before: 0.89%). Data: `results_stage4_recheck.json`. The other stage 4 tests were not repeated.
+
+This was the second version put through the final tests.
+

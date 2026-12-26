@@ -61,6 +61,16 @@
 - Household purchases swing 0.90 times as much as output over 85 years, after the repair.
 - **A long slump can feed on itself.** In one practice world prices fell while the interest rate was already zero, home prices dropped, debts grew heavier and unemployment reached 84%. Nothing in the model ends such a slump. None of the 100 final long worlds did this: 3 passed the 20% limit, and the worst reached 21%.
 
+## Found by stage 5, several banks and innovation
+- **Some worlds fall into a slump that never ends.** At least 4 of 100 sank to 81% to 98% unemployment within 105 virtual years of measurement. Only the nine worlds already in trouble were followed that long. The interest rate is at zero and nothing in the model lifts spending. Worlds with one bank do it too. **Do not put a player into the economy before this is fixed.**
+- **Bank crises are rarer than in reality**, under 1 per 100 years against roughly 2 to 4, and their number depends on an uncalibrated capital level.
+- **How many links banks have makes no clear difference here**, unlike in the source model.
+- **The average pace of growth is an input.** One setting was chosen to land near 2% a year. The model can show what more research does, not how fast a real economy grows.
+- **Real pay lags productivity** by 0.4 to 0.5 points a year, so owners' share of income slowly rises. Do not teach this as a law of growth.
+- **Faster growth brings more unemployment** (4.5% as standard, 5.4% with twice the research). This comes from slow hiring rules and is not a finding about technology.
+- No bank runs, no fire sales, no loans to share investors, and no foreign banks.
+- Home prices keep less of last year's movement (0.15) than after stage 4 (0.21).
+
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.
 - 81 of 99 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.

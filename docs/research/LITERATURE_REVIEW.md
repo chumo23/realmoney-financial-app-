@@ -74,7 +74,7 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 
 **Credit and machines add deep crises.** Assenza and co-authors [ASSENZA15] add capital goods and lending. In their tests, only the full model produced deep crises. Its investment was too volatile, at 15.3 against 7.5 in the data.
 
-**Growth and competition.** Dosi and co-authors [DOSI10] reproduce a long list of facts about firms and business cycles, but do not model financial markets.
+**Growth and competition.** Dosi and co-authors [DOSI10] reproduce a long list of facts about firms and business cycles, but do not model financial markets. Growth in their model comes from research that machine makers pay for. In data, labour productivity grew about 1.6% a year in the United States and the euro area from 1890 to the First World War [BERCETLEC16].
 
 **Stability is not guaranteed.** Gualdi and co-authors [GUALDI15] show that a small change in how fast firms hire and fire can move unemployment from near zero to near total. Near the edge, small events become large ones.
 
@@ -92,7 +92,11 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 
 **Why home loans fail.** Life events such as job loss, illness or divorce are needed for about 94% of US defaults on homes worth less than the loan [GANNOE23]. Defaulters have little cash: a median of about $500, against more than $6,000 for all households in the survey [GERARDI18]. Foreclosed homes sell for about 27% less [CAMGIGPAT11].
 
-**Contagion.** Better-connected banks share small losses, but a rare failure can then spread widely [GAIKAP10].
+**Contagion.** Better-connected banks share small losses, but a rare failure can then spread widely [GAIKAP10]. Studies of real bank networks find that contagion is unlikely but cannot be ruled out, and they rest on strong assumptions [UPPER11].
+
+**How often crises happen and what they cost.** There were 151 systemic banking crises between 1970 and 2017 [LAEVAL20]. In 14 rich countries the yearly chance was 4% after 1971, and output fell 7.9% against its trend [SCHTAY12]. Financial recessions are about twice as deep as normal ones, 3% against 1.5% from peak to trough [JORSCHTAY13]. Closing a bank costs about 10% of its assets, on top of losses on the assets themselves [JAMES91].
+
+**Budget rules in a crisis.** In a model with several banks, rules that force budget cuts in slumps make crises more likely, and escape clauses remove most of the harm to growth [DOSI15].
 
 **How to judge such models.** Matching known patterns is a minimum and does not prove the mechanism is right [FAGIOLO19]. The field's leading survey says that estimating large economic agent-based models "is in its infancy" [AXTFAR25].
 

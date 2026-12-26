@@ -1,6 +1,6 @@
 # Simulation architecture
 
-**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1. Stage 2 was approved later the same day, stage 3 on 25 December 2026 and stage 4 on 26 December 2026.** Stage 5 and later each need approval. Replaces v0.2, which was approved the same day for a narrower goal.
+**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1. Stage 2 was approved later the same day, stage 3 on 25 December 2026 and stages 4 and 5 on 26 December 2026.** Stage 6 needs its own approval. Replaces v0.2, which was approved the same day for a narrower goal.
 
 ## Objective
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
@@ -36,7 +36,7 @@ flowchart TB
 | Households | 1,000 to 3,000 | 1,000 in [LENGNICK13], 3,000 in [ASSENZA15] |
 | Consumer-goods firms | 100 to 200 | Same |
 | Machine makers | 20 to 50 | 50 in [ASSENZA15] |
-| Banks | 1, later 5 to 10 | One in [ASSENZA15]; several are needed for contagion |
+| Banks | 1 until month 240, then 8 | One in [ASSENZA15]; several are needed for contagion |
 | Investor groups | Fundamental and trend followers | [FRANKE12] |
 | Share dealer, government, central bank | 1 each | Needed for the accounts to close |
 
@@ -123,8 +123,8 @@ Each stage starts with full specifications and ends with a test report for your 
 | 1 (built, gate met 24 Dec 2026) | Households, firms, jobs, goods, shared ledger | Books balance. Prices respond to shortages. Stable for 100 virtual years. Safe parameter region mapped |
 | 2 (built and repaired 24 Dec 2026, gate missed by one mark) | Banks, loans, machines, failures, government, central bank | Cycles without scripted shocks. More failures in downturns. Investment swings more than output |
 | 3 (built 25 Dec 2026, gate met) | Share market built on company accounts | Prices follow company value loosely. Heavy tails and lasting turbulence. No free money |
-| 4 | Homes, rent and mortgages | Prices respond to supply, lending and rates. Cycles fade when price expectations are switched off |
-| 5 | Several banks, contagion, innovation | Rare but wide failures. Long-run growth |
+| 4 (built and repaired 26 Dec 2026, gate met) | Homes, rent and mortgages | Prices respond to supply, lending and rates. Cycles fade when price expectations are switched off |
+| 5 (built 26 Dec 2026, gate missed: 91 of 100 long worlds stable, 95 needed) | Several banks, contagion, innovation | Rare but wide failures. Long-run growth |
 | 6 | You: portfolio, property, running a business, one-way sync, scenarios | Your real spending never affects your score. Your choices matter, without a guaranteed winning strategy |
 
 Graphics and the app interface follow once the economy is stable.

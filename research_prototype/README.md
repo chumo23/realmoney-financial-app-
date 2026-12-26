@@ -1,6 +1,6 @@
 # CapitalWorld research prototype
 
-Reference version of the eight stock and portfolio models, and stages 1 to 4 of the virtual economy. Research code, not the app engine.
+Reference version of the eight stock and portfolio models, and stages 1 to 5 of the virtual economy. Research code, not the app engine.
 
 **Every parameter in the tests is a made-up test value. Nothing here is fitted to a real market, and no output is a forecast.**
 
@@ -12,6 +12,9 @@ Reference version of the eight stock and portfolio models, and stages 1 to 4 of 
     python run_stage2.py                # with banks and government, about 40 minutes on 4 cores; writes results_stage2_repaired.json
     python run_stage3.py                # with the share market, about 75 minutes on 4 cores; writes results_stage3_repaired.json
     python run_stage4.py                # with homes and mortgages, about 60 minutes on 4 cores; writes results_stage4_repaired.json
+    python run_stage5.py                # with several banks and research, about 90 minutes on 4 cores; writes results_stage5_repaired.json
+    python run_stage5_followup.py 83050  # follow one slumped world for 20 more years
+    python run_stage4_recheck.py homes long  # stage 4 main results after the lease fix
 
 | Module | Models |
 |---|---|
@@ -27,6 +30,8 @@ Reference version of the eight stock and portfolio models, and stages 1 to 4 of 
 | `credit.py` | ECO-05 to ECO-09: machines, bank, failures, central bank, taxes and benefits |
 | `equity.py` | MKT-01, MKT-03 to MKT-05: investors, company value, dealer, spending from share wealth |
 | `housing.py` | HOU-05 to HOU-07: buying, selling, renting, mortgages, personal crises |
+| `banking.py` | ECO-11: several banks, loans between them, failures and rescues |
+| `innovation.py` | ECO-10: research, better machines, growth |
 | `ledger.py` | One-way sync rules from the Economic Rulebook |
 
 Equations and sources: `docs/research/MATHEMATICAL_SPECIFICATIONS.md`.

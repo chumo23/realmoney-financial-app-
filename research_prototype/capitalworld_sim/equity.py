@@ -157,9 +157,13 @@ class ShareEconomy(CreditEconomy):
         gaps = (quarters - usual[:, None]) / np.maximum(usual, 3 * least)[:, None]
         ahead = mean * np.clip(self.weights @ gaps, -1, None)
         risk = 12 * self.failure_odds(self.leverage[:self.shops])
-        rate = np.maximum(self.real_rate, 0) + p.premium + np.minimum(risk, 1)
+        rate = np.maximum(self.real_rate - self.growth_outlook(), 0) + p.premium + np.minimum(risk, 1)
         value = mean / rate + ahead / (1 + rate - self.persistence)
-        return np.maximum(value, p.value_floor * mean / (max(self.real_rate, 0) + p.premium))
+        return np.maximum(value, p.value_floor * mean / (max(self.real_rate - self.growth_outlook(), 0) + p.premium))
+
+    def growth_outlook(self):
+        """Real growth of profits that investors expect in the long run. None before stage 5."""
+        return 0.0
 
     # --- the market -----------------------------------------------------------------
     def open_market(self):

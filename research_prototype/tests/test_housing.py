@@ -91,3 +91,12 @@ def test_crises_and_savings_interest_move_no_net_money():
     assert (e.trouble > 0).any()
     assert int(books.households.sum()) == cash and int(books.savings.sum()) == saved
     assert books.households.min() >= 0 and books.savings.min() >= 0
+
+
+def test_tenant_who_comes_to_own_the_home_does_not_keep_the_lease():
+    e = HousingEconomy(HousingParams(homes_open=24, leave_years=1 / 12), 6).run(30)      # everyone leaves every month
+    k = int(np.flatnonzero(e.tenant >= 0)[0])
+    h = int(e.tenant[k])
+    e.owner[k] = h
+    e._renew()
+    assert e.home[h] == -1 and e.tenant[k] == -1

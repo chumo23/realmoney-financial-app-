@@ -221,6 +221,7 @@ class CreditEconomy(Economy):
         use = np.minimum(self.staff() * self.place / np.maximum(self.machines, 1), 1)
         growth = p.profit_weight * np.clip((profit - p.normal_profit) / p.normal_profit, -5, 5)
         growth += p.use_weight * (use - p.target_use) / p.target_use
+        growth += self.sales_trend()
         moves = self.is_shop & (self.rng.random(p.firms) < 1 / 3)
         size = np.maximum(self.machines, self.place)
         return np.where(moves, (growth + 3 * p.wear) * size * dear, 0)
@@ -235,12 +236,13 @@ class CreditEconomy(Economy):
         leverage = np.clip(after / np.maximum(self._worth() + after, 1), 0, 1)
         leverage = np.where(self._worth() <= 0, 1, leverage)
         odds = self.failure_odds(leverage)
-        room = np.floor(p.risk_limit * max(books.equity - self.home_capital(), 0) / odds - books.loans)
+        room = np.floor(p.risk_limit * self.lending_capital() / odds - books.loans)
         lent = np.clip(need, 0, np.maximum(room, 0)).astype(np.int64)
         new = loan_rate(self.policy / 12, p.repay, p.loan_markup, 1 / odds)
         self.rates = np.where(lent > 0, (self.rates * books.loans + new * lent) / np.maximum(books.loans + lent, 1), self.rates)
         books.post("new loans", 0, lent, loans=lent)
         self.refused += int((need - lent).sum())
+        self._note_refusals(need - lent)
         return lent
 
     def _invest(self):
@@ -267,7 +269,7 @@ class CreditEconomy(Economy):
             for f in rng.permutation(np.flatnonzero(want)):
                 visit = self.shops + rng.choice(p.makers, min(p.makers_visited, p.makers), replace=False)
                 left, money = int(want[f]), int(budget[f])
-                for k in visit[self.price[visit].argsort()]:
+                for k in visit[self.maker_score(visit, f).argsort()]:
                     ask = min(left, money * GOOD // int(self.price[k]))
                     orders[k] += ask
                     got = min(ask, int(self.stock[k]))
@@ -278,6 +280,7 @@ class CreditEconomy(Economy):
                     self.income[k] += paid
                     self.stock[k] -= got
                     self.sold += got
+                    self._installed(f, k, got)
                     self.machines[f] += got
                     self.book[f] += paid
                     self.invested += got
@@ -319,9 +322,8 @@ class CreditEconomy(Economy):
         share = self._to_owners(int(dividend.sum()))
         books.post("profits", share, -dividend)
         self.dividend = dividend
-        # The bank pays out everything above its capital target, bond interest included.
-        # While it turns borrowers away for lack of capital, it keeps its profit instead.
-        extra = books.equity - self.home_capital() - int(p.bank_capital * int(books.loans.sum())) if self.refused == 0 or not p.credit else 0
+        share = share + self._research_pay()
+        extra = self.bank_surplus()
         if extra > 0:
             bank_share = self._to_owners(extra)
             books.post("bank dividend", bank_share, equity=-extra)
@@ -333,6 +335,39 @@ class CreditEconomy(Economy):
         self.reserve = np.where(has_job, np.maximum(self.reserve, gross),
                                 np.round(self.reserve * (1 - p.reservation_cut))).astype(np.int64)
         self._failures()
+
+    def bank_surplus(self):
+        """The bank pays out everything above its capital target, bond interest included.
+        While it turns borrowers away for lack of capital, it keeps its profit instead."""
+        p, books = self.p, self.accounts
+        if self.refused and p.credit:
+            return 0
+        return books.equity - self.home_capital() - int(p.bank_capital * int(books.loans.sum()))
+
+    def lending_capital(self):
+        """Equity that carries business loans. Stage 5 returns one figure per firm, for its own bank."""
+        return max(self.accounts.equity - self.home_capital(), 0)
+
+    # Places where stage 5 adds several banks and innovation. They change nothing before it.
+    def _note_refusals(self, refused):
+        pass
+
+    def maker_score(self, makers, shop):
+        return self.price[makers]
+
+    def _installed(self, shop, maker, amount):
+        pass
+
+    def _research_pay(self):
+        return 0
+
+    def sales_trend(self):
+        """Growth of sales per quarter that shops plan for. None before stage 5."""
+        return 0.0
+
+    def trend_level(self):
+        """Productivity level by month, which the central bank takes out of output."""
+        return 1.0
 
     def home_capital(self):
         """Equity the bank holds against home loans. There are none before stage 4."""
@@ -394,11 +429,15 @@ class CreditEconomy(Economy):
                 crew = np.flatnonzero(self.employer == f)
                 self.employer[crew[self.rng.random(crew.size) < p.layoffs]] = -1
             self.rates[f] = self.policy / 12 * p.loan_markup
+        self._settle_banks()
+        self.net_worth = self._worth()
+
+    def _settle_banks(self):
+        p, books = self.p, self.accounts
         floor = int((p.bank_capital * int(books.loans.sum()) + self.home_capital()) / 4)
         if books.equity < floor:
             self.bailout = floor - books.equity
             books.post("bank rescue", equity=self.bailout, debt=self.bailout)
-        self.net_worth = self._worth()
 
     def _learn_risk(self):
         """Yearly logistic fit of failure on leverage over the last ten years, with a weak first guess."""
@@ -418,7 +457,7 @@ class CreditEconomy(Economy):
         p = self.p
         if len(self.history) < 13:
             return
-        price, output = self.series("price"), self.series("sold")
+        price, output = self.series("price"), self.series("sold") / self.trend_level()
         inflation = self.inflation = price[-1] / price[-13] - 1
         gap = np.log(max(output[-3:].mean(), 1.0) / max(output[-60:].mean(), 1.0))   # safe if trade stops
         if p.fixed_rate is not None:
@@ -490,7 +529,7 @@ class CreditEconomy(Economy):
             self.invested / GOOD, self.failed, owed / START_PRICE,
             float((self.rates * books.loans).sum() / owed * 12) if owed else np.nan, self.policy,
             books.equity / START_PRICE, books.debt / START_PRICE, float(self.leverage[:s].mean()),
-            self.refused / START_PRICE, self.tax, self.machines.sum() / self.place, self.bailout / START_PRICE,
+            self.refused / START_PRICE, self.tax, (self.machines / self.place).sum(), self.bailout / START_PRICE,
             float(made_daily[s:].sum()) * DAYS / GOOD,
             int(self.seen[-1][1][:s].sum()),
         ))

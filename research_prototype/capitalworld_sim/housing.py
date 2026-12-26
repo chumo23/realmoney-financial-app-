@@ -239,11 +239,15 @@ class HousingEconomy(ShareEconomy):
         p, w, y = self.p, self._means(h), 12 * self.year_income[h]
         if invest:
             top = w / (1 - p.landlord_ltv)
-            cover = self._cover()
+            cover = self._cover() * self.home_credit(h)
             return min(top, w / (1 - cover))
         owed = sum(payment(int(self.accounts.mortgages[k]), self.mortgage_rate, self.months_left[k]) for k in np.flatnonzero(self.owner == h))
-        loan = min(p.max_lti * y, largest_loan(max(p.max_payment * y / 12 - owed, 0), self.mortgage_rate + p.payment_test, p.term))
+        loan = self.home_credit(h) * min(p.max_lti * y, largest_loan(max(p.max_payment * y / 12 - owed, 0), self.mortgage_rate + p.payment_test, p.term))
         return min(w + loan, w / max(1 - p.max_ltv, 0.01))
+
+    def home_credit(self, h):
+        """1 when the household's bank is making home loans, 0 when it is not. Stage 5 uses it."""
+        return 1
 
     def _cover(self):
         """Largest landlord loan, as a share of the price, that the rent supports."""
@@ -371,7 +375,7 @@ class HousingEconomy(ShareEconomy):
         seller, debt = self.owner[k], int(books.mortgages[k])
         saved, cash = int(books.savings[h]), self._means(h)
         loan = max(price - cash, 0)
-        most = int(price * (self._cover() if invest else p.max_ltv))
+        most = int(price * self.home_credit(h) * (self._cover() if invest else p.max_ltv))
         if invest and saved < price:                                  # landlords use the largest loan
             loan = max(loan, min(most, price))
         loan = min(loan, most)
@@ -392,10 +396,11 @@ class HousingEconomy(ShareEconomy):
             s[self.former[k]] += gap
         else:
             lost = -gap
+        books.home_sold = k
         books.home("home sale", c, s, m, -lost)
         self.from_hand += from_cash
         self.losses += lost
-        if seller >= 0 and self.home[seller] == k:
+        if seller >= 0 and self.home[seller] == k and self.tenant[k] != seller:
             self.home[seller] = NOBODY
         if not invest and self.tenant[k] >= 0:
             self.home[self.tenant[k]] = NOBODY
@@ -506,6 +511,7 @@ class HousingEconomy(ShareEconomy):
         interest = np.ceil(debt * self.mortgage_rate / 12).astype(np.int64)
         due = np.minimum(np.ceil(payment(debt.astype(float), self.mortgage_rate, self.months_left[owed])).astype(np.int64), debt + interest)
         c, s, m, earned = np.zeros(H, np.int64), np.zeros(H, np.int64), np.zeros_like(books.mortgages), 0
+        paid_in = np.zeros_like(books.mortgages)
         for k, full, i in zip(owed, due, interest):
             h = self.owner[k]
             a = min(int(full), int(books.households[h] + c[h]))
@@ -516,7 +522,9 @@ class HousingEconomy(ShareEconomy):
             gain = min(a + b, int(i))
             earned += gain
             m[k] -= a + b - gain
+            paid_in[k] = gain
             self.missed[k] = 0 if a + b >= full else self.missed[k] + 1
+        books.interest_by_home = paid_in
         books.home("mortgage payments", c, s, m, earned)
         repaid = -int(m.sum())
         self.months_left[owed] = np.maximum(self.months_left[owed] - 1, 1)
@@ -563,7 +571,8 @@ class HousingEconomy(ShareEconomy):
             s = np.zeros_like(books.savings)
             s[heir], s[h] = books.savings[h], -books.savings[h]
             books.home("inheritance", 0, s)
-            if self.home[h] >= 0 and self.owner[self.home[h]] != h:
+            # Someone can come to own the home they rent, so look at the lease and not at the owner.
+            if self.home[h] >= 0 and self.tenant[self.home[h]] == h:
                 self._end_lease(self.home[h])
             self.home[h] = NOBODY
             mine = self.owner == h

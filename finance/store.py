@@ -3,6 +3,7 @@
 import importlib
 import os
 import secrets
+import shutil
 import threading
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -12,7 +13,7 @@ from typing import Any, Protocol
 
 from finance import ledger
 from finance.errors import UserError
-from finance.schema import DEFAULT_CATEGORIES, SCHEMA, SCHEMA_VERSION, TABLES
+from finance.schema import DEFAULT_CATEGORIES, SCHEMA, SCHEMA_VERSION, TABLES, UPGRADES
 
 sql: Any = importlib.import_module("sqlcipher3.dbapi2")  # it ships no type information
 MIN_PASSPHRASE = 12
@@ -85,14 +86,32 @@ class Store:
         self.folder = folder
         self.path = folder / "ledger.db"
         self.previous = folder / "ledger-before-restore.db"
+        self.older = folder / "ledger-before-upgrade.db"
         self._keys = keys
         self._lock = threading.RLock()
         folder.mkdir(parents=True, exist_ok=True)
         if not self.path.exists():
             self._create()
         with self.read() as con:
-            if con.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
-                raise UserError("These records were made by a different version of the app.", 500)
+            version = con.execute("PRAGMA user_version").fetchone()[0]
+        if version in UPGRADES:
+            self._upgrade(version)
+        elif version != SCHEMA_VERSION:
+            raise UserError("These records were made by a newer version of the app.", 500)
+
+    def _upgrade(self, version: int) -> None:
+        """Add the newer tables in one step. A copy of the file from before is kept."""
+        shutil.copyfile(self.path, self.older)
+        with self.read() as con:
+            try:
+                while version < SCHEMA_VERSION:
+                    added = UPGRADES[version]
+                    version += 1
+                    con.executescript(f"BEGIN IMMEDIATE; {added} PRAGMA user_version = {version}; COMMIT;")
+            except BaseException:
+                if con.in_transaction:
+                    con.execute("ROLLBACK")
+                raise
 
     def _key(self) -> str:
         key = self._keys.get()
@@ -182,10 +201,12 @@ class Store:
                 version = con.execute("PRAGMA copy.user_version").fetchone()[0]
             except sql.DatabaseError:
                 raise UserError("That passphrase does not open this file, or it is not a backup.") from None
-            if version != SCHEMA_VERSION:
-                raise UserError("This backup was made by a different version of the app.")
+            if version > SCHEMA_VERSION:
+                raise UserError("This backup was made by a newer version of the app.")
             con.execute("BEGIN")
-            for table in TABLES:
+            for table, since in TABLES.items():
+                if since > version:
+                    continue
                 columns = ", ".join(r["name"] for r in con.execute(f"PRAGMA main.table_info({table})"))
                 con.execute(
                     f"INSERT INTO main.{table} ({columns}) SELECT {columns} FROM copy.{table}"  # nosec B608
@@ -205,7 +226,7 @@ class Store:
     def erase(self) -> None:
         """Delete every record and change the key, so any leftover copy on this PC is unreadable."""
         with self._lock:
-            for path in (self.previous, self.path):
+            for path in (self.older, self.previous, self.path):
                 path.unlink(missing_ok=True)
             self._keys.set(secrets.token_hex(32))
             self._create()

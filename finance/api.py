@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from finance import ledger, reports
+from finance import ledger, plans, reports
 from finance.errors import UserError
 from finance.store import Store, sql
 
@@ -35,6 +35,7 @@ HEADERS = {
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
 Month = Annotated[str, StringConstraints(pattern=r"^\d{4}-(0[1-9]|1[0-2])$")]
 Sen = Annotated[int, Field(strict=True, ge=-ledger.MAX_SEN, le=ledger.MAX_SEN)]
+Key = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$")]
 
 
 class Body(BaseModel):
@@ -85,12 +86,43 @@ class EntryFields(Body):
 
 class NewEntry(EntryFields):
     kind: Literal["income", "expense", "transfer", "refund"]
-    entry_id: Annotated[str, StringConstraints(pattern=r"^[0-9a-f-]{36}$")]
+    entry_id: Key
 
 
 class EntryChange(EntryFields):
     kind: Literal["income", "expense", "transfer", "refund", "opening"]
     version: int
+
+
+class Plan(Body):
+    name: Name
+    kind: Literal["income", "expense", "transfer"]
+    amount_sen: Sen
+    account_id: int
+    to_account_id: int | None = None
+    category_id: int | None = None
+    fee_sen: Sen = 0
+    unit: Literal["once", "week", "month", "year"]
+    step: Annotated[int, Field(strict=True, ge=1, le=12)] = 1
+    next: str
+    last: str | None = None
+
+
+class Payment(EntryFields):
+    kind: Literal["income", "expense", "transfer"]
+    due: str
+
+
+class Due(Body):
+    due: str
+
+
+class Goal(Body):
+    name: Name
+    target_sen: Annotated[int, Field(strict=True, gt=0, le=ledger.MAX_SEN)]
+    account_id: int
+    by_date: str | None = None
+    finished: bool = False
 
 
 class Passphrase(Body):
@@ -261,6 +293,47 @@ def create_app(
                 "INSERT INTO budget VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET limit_sen = excluded.limit_sen",
                 (category_id, body.month, body.limit_sen),
             )
+
+    @app.get("/api/plans")
+    def list_plans() -> dict[str, Any]:
+        with store.read() as con:
+            return plans.overview(con, today())
+
+    @app.put("/api/plans/{plan_id}")
+    def save_plan(plan_id: Key, body: Plan, version: int = 0) -> None:
+        """Version 0 adds a plan. Sending the same new plan twice adds it once."""
+        with store.write() as con:
+            plans.save_plan(con, plan_id, version, body.model_dump(), today())
+
+    @app.delete("/api/plans/{plan_id}")
+    def stop_plan(plan_id: Key, version: int) -> None:
+        with store.write() as con:
+            plans.remove(con, "plan", plan_id, version)
+
+    @app.post("/api/plans/{plan_id}/entries")
+    def record_payment(plan_id: Key, body: Payment) -> None:
+        with store.write() as con:
+            plans.record(con, plan_id, body.due, body.model_dump(exclude={"due"}), today())
+
+    @app.put("/api/plans/{plan_id}/skip")
+    def skip(plan_id: Key, body: Due) -> None:
+        with store.write() as con:
+            plans.skip(con, plan_id, body.due)
+
+    @app.delete("/api/plans/{plan_id}/skip")
+    def unskip(plan_id: Key, due: str) -> None:
+        with store.write() as con:
+            plans.unskip(con, plan_id, due)
+
+    @app.put("/api/goals/{goal_id}")
+    def save_goal(goal_id: Key, body: Goal, version: int = 0) -> None:
+        with store.write() as con:
+            plans.save_goal(con, goal_id, version, body.model_dump(), today())
+
+    @app.delete("/api/goals/{goal_id}")
+    def remove_goal(goal_id: Key, version: int) -> None:
+        with store.write() as con:
+            plans.remove(con, "goal", goal_id, version)
 
     @app.post("/api/backup")
     def backup(body: Passphrase) -> Response:

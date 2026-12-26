@@ -553,3 +553,35 @@ export function Ring({ lines }: { lines: Line[] }) {
 		</div>
 	);
 }
+
+/** The next five weeks as a line, with a mark on each day something is due. */
+export function DueStrip({
+	today,
+	marks,
+}: {
+	today: string;
+	marks: { due: string; kind: string }[];
+}) {
+	return (
+		<ol className="strip" aria-hidden="true">
+			{Array.from({ length: 35 }, (_, i) => shiftDay(today, i)).map((day) => (
+				<li key={day}>
+					{["expense", "transfer", "income"].map((kind) =>
+						marks.some((m) => m.due === day && m.kind === kind) ? (
+							<i key={kind} className={kind} />
+						) : null,
+					)}
+					<small>
+						{day === today
+							? "Today"
+							: day.endsWith("-01")
+								? monthWords(day.slice(0, 7)).slice(0, 3)
+								: marks.some((m) => m.due === day)
+									? Number(day.slice(8))
+									: ""}
+					</small>
+				</li>
+			))}
+		</ol>
+	);
+}

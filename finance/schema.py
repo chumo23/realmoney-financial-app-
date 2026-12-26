@@ -1,11 +1,26 @@
 """Database schema. History tables are append-only: triggers refuse any change or removal."""
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
-# Copy order for backup and restore: parents before children.
-TABLES = ("account", "category", "budget", "entry_version", "journal", "posting")
+# Copy order for backup and restore: parents before children. The number is the version that added each table.
+TABLES = {
+    "account": 1, "category": 1, "budget": 1, "entry_version": 1, "journal": 1, "posting": 1,
+    "plan_version": 2, "skip_version": 2, "goal_version": 2,
+}
 
-SCHEMA = """
+
+def _append_only(*tables: str) -> str:
+    return "".join(
+        f"""
+CREATE TRIGGER {table}_no_{action.lower()} BEFORE {action} ON {table}
+BEGIN SELECT RAISE(ABORT, 'history is append-only'); END;
+"""  # nosec B608
+        for table in tables
+        for action in ("UPDATE", "DELETE")
+    )
+
+
+RECORDS = """
 CREATE TABLE account (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE COLLATE NOCASE,
@@ -80,14 +95,74 @@ CREATE VIEW current_entry AS
 SELECT v.* FROM entry_version v
 WHERE v.deleted = 0
   AND v.version = (SELECT MAX(m.version) FROM entry_version m WHERE m.entry_id = v.entry_id);
-""" + "".join(
-    f"""
-CREATE TRIGGER {table}_no_{action.lower()} BEFORE {action} ON {table}
-BEGIN SELECT RAISE(ABORT, 'history is append-only'); END;
-"""  # nosec B608
-    for table in ("entry_version", "journal", "posting")
-    for action in ("UPDATE", "DELETE")
-)
+""" + _append_only("entry_version", "journal", "posting")
+
+# Plans and goals never touch a balance. Like entries, they have made-up text IDs and every change adds a
+# version, so copies on two devices can be merged later. Anything that can be worked out is not stored:
+# the next due date, whether a payment was recorded, and how far a goal has come.
+PLANS = """
+CREATE TABLE plan_version (
+    plan_id TEXT NOT NULL,
+    version INTEGER NOT NULL CHECK (version > 0),
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+    recorded_at TEXT NOT NULL,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK (kind IN ('income', 'expense', 'transfer')),
+    amount_sen INTEGER NOT NULL CHECK (amount_sen > 0),
+    account_id INTEGER NOT NULL REFERENCES account (id),
+    to_account_id INTEGER REFERENCES account (id),
+    category_id INTEGER REFERENCES category (id),
+    fee_sen INTEGER NOT NULL DEFAULT 0 CHECK (fee_sen >= 0 AND fee_sen <= amount_sen),
+    unit TEXT NOT NULL CHECK (unit IN ('once', 'week', 'month', 'year')),
+    step INTEGER NOT NULL DEFAULT 1 CHECK (step BETWEEN 1 AND 12),
+    first TEXT NOT NULL CHECK (first GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]'),
+    last TEXT CHECK (last >= first),
+    PRIMARY KEY (plan_id, version),
+    CHECK ((kind = 'transfer') = (to_account_id IS NOT NULL))
+);
+
+-- A due date the person chose to skip. "Deleted" means it was brought back.
+CREATE TABLE skip_version (
+    plan_id TEXT NOT NULL,
+    due TEXT NOT NULL CHECK (due GLOB '[0-9][0-9][0-9][0-9]-[0-1][0-9]-[0-3][0-9]'),
+    version INTEGER NOT NULL CHECK (version > 0),
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+    recorded_at TEXT NOT NULL,
+    PRIMARY KEY (plan_id, due, version)
+);
+
+CREATE TABLE goal_version (
+    goal_id TEXT NOT NULL,
+    version INTEGER NOT NULL CHECK (version > 0),
+    deleted INTEGER NOT NULL DEFAULT 0 CHECK (deleted IN (0, 1)),
+    recorded_at TEXT NOT NULL,
+    name TEXT NOT NULL,
+    target_sen INTEGER NOT NULL CHECK (target_sen > 0),
+    account_id INTEGER NOT NULL REFERENCES account (id),
+    by_date TEXT,
+    finished_on TEXT,
+    PRIMARY KEY (goal_id, version)
+);
+
+CREATE VIEW current_plan AS
+SELECT v.* FROM plan_version v
+WHERE v.deleted = 0
+  AND v.version = (SELECT MAX(m.version) FROM plan_version m WHERE m.plan_id = v.plan_id);
+
+CREATE VIEW current_skip AS
+SELECT v.* FROM skip_version v
+WHERE v.deleted = 0
+  AND v.version = (SELECT MAX(m.version) FROM skip_version m WHERE m.plan_id = v.plan_id AND m.due = v.due);
+
+CREATE VIEW current_goal AS
+SELECT v.*, (SELECT m.recorded_at FROM goal_version m WHERE m.goal_id = v.goal_id AND m.version = 1) AS created_at
+FROM goal_version v
+WHERE v.deleted = 0
+  AND v.version = (SELECT MAX(m.version) FROM goal_version m WHERE m.goal_id = v.goal_id);
+""" + _append_only("plan_version", "skip_version", "goal_version")
+
+SCHEMA = RECORDS + PLANS
+UPGRADES = {1: PLANS}  # what to add to records of each older version
 
 DEFAULT_CATEGORIES = {
     "expense": (

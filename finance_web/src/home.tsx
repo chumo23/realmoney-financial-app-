@@ -5,6 +5,7 @@ import {
 	type EntryList,
 	type Line,
 	owes,
+	type PlansData,
 	type StatementData,
 	type Trends,
 	useLoad,
@@ -13,6 +14,7 @@ import { BridgeChart, DayGrid, MoneyFlow, Ring, TrendChart } from "./charts";
 import { AccountForm } from "./forms";
 import { money, monthWords } from "./money";
 import { EntryRows, Figure, Problem, shade } from "./parts";
+import { billsLeft, DueRows, GoalBar } from "./plans";
 import { BudgetBar, HAVE, Owed, type ScreenProps, sum } from "./screens";
 
 function Fact({
@@ -115,6 +117,7 @@ export function Home({
 	stamp,
 	onSaved,
 	onOpen,
+	onRecord,
 	top,
 }: ScreenProps & { top: ReactNode }) {
 	const [adding, setAdding] = useState(false);
@@ -124,6 +127,7 @@ export function Home({
 	const budgets = useLoad<BudgetRow[]>(`budgets?month=${month}`, stamp);
 	const trends = useLoad<Trends>("trends", stamp);
 	const recent = useLoad<EntryList>("entries?limit=5", stamp);
+	const planned = useLoad<PlansData>("plans", stamp);
 	const open = setup.accounts.filter((a) => !a.archived);
 	if (!open.length)
 		return (
@@ -177,6 +181,8 @@ export function Home({
 				[],
 			)
 		: [];
+	const bills = planned.data ? billsLeft(planned.data, setup) : 0;
+	const goals = planned.data?.goals.filter((g) => !g.finished_on) ?? [];
 	const debts = open.filter((a) => owes(a.type));
 	const notes = s && budgets.data ? facts(s, budgets.data) : [];
 	return (
@@ -185,7 +191,11 @@ export function Home({
 				{top}
 				<Problem
 					text={
-						statement.error || budgets.error || trends.error || recent.error
+						statement.error ||
+						budgets.error ||
+						trends.error ||
+						recent.error ||
+						planned.error
 					}
 				/>
 				<div className="hero">
@@ -203,7 +213,9 @@ export function Home({
 						) : null}
 						<div className="facts">
 							<Fact label="Can spend now" sen={sum(open, HAVE)}>
-								Bank, e-wallet, cash
+								{bills
+									? `${money(sum(open, HAVE) - bills)} after bills due this month`
+									: "Bank, e-wallet, cash"}
 							</Fact>
 							{limited.length ? (
 								<div className="fact">
@@ -281,6 +293,42 @@ export function Home({
 						<DayGrid today={setup.today} spent={trends.data.spent} />
 					) : null}
 				</div>
+				{planned.data ? (
+					<div className="columns later">
+						<section>
+							<div className="heading">
+								<h2>Coming up</h2>
+								<a href="#plans">See all</a>
+							</div>
+							{planned.data.due.length ? (
+								<DueRows
+									data={planned.data}
+									due={planned.data.due.slice(0, 4)}
+									setup={setup}
+									onRecord={onRecord}
+								/>
+							) : (
+								<p>
+									Nothing planned. <a href="#plans">Add a bill or payday</a>
+								</p>
+							)}
+						</section>
+						<section>
+							<div className="heading">
+								<h2>Savings goals</h2>
+								<a href="#plans">See all</a>
+							</div>
+							{goals.slice(0, 3).map((g) => (
+								<GoalBar key={g.goal_id} goal={g} />
+							))}
+							{goals.length ? null : (
+								<p>
+									No goals yet. <a href="#plans">Add a goal</a>
+								</p>
+							)}
+						</section>
+					</div>
+				) : null}
 			</div>
 			<section className="side" aria-label="Accounts and latest entries">
 				<div className="heading">

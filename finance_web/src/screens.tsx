@@ -8,6 +8,7 @@ import {
 	type Line,
 	type MonthRow,
 	owes,
+	type Plan,
 	type Setup,
 	type StatementData,
 	send,
@@ -39,6 +40,7 @@ export interface ScreenProps {
 	stamp: number;
 	onSaved: (message: string) => void;
 	onOpen: (entry: Entry) => void;
+	onRecord: (plan: Plan, due: string) => void;
 }
 
 export const HAVE = ["bank", "ewallet", "cash"];

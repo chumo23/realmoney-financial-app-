@@ -211,17 +211,98 @@ test("a typed sentence fills the form and shows what will change", async ({
 	expect(problems).toEqual([]);
 });
 
-test("every screen is accessible and fits a narrow window", async ({
+test("a bill can be planned, recorded, skipped and stopped, and a goal follows savings", async ({
 	page,
 }) => {
-	const problems = await start(page, 5322);
-	for (const width of [1280, 390]) {
+	const problems = await start(page, 5324);
+	const button = (name: string | RegExp) => page.getByRole("button", { name });
+	const dialog = page.getByRole("dialog");
+	const status = page.getByRole("status");
+	const have = page.locator(".biggest");
+	const worth = await have.textContent();
+	await expect(page.getByText(/after bills due this month/)).toBeVisible();
+
+	// The demo's phone bill is a day late. Recording it takes it off the list
+	await button(/^Record Phone bill/)
+		.first()
+		.click();
+	await expect(dialog.getByLabel("Amount", { exact: true })).toHaveValue(
+		"45.00",
+	);
+	await accessible(page);
+	await dialog.getByRole("button", { name: /^Save/ }).click();
+	await expect(status).toHaveText("Phone bill saved, RM 45.00");
+	await expect(have).not.toHaveText(worth ?? "");
+	await expect(page.locator(".dues .late")).toHaveCount(0);
+
+	await page.getByRole("link", { name: "Plans", exact: true }).click();
+	await button("Plan a payment").click();
+	await dialog.getByLabel("Name").fill("Gym");
+	await dialog.getByLabel("Usual amount").fill("89");
+	await dialog.getByLabel("Repeats").selectOption("Every week");
+	const now = new Date();
+	const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+	await dialog.getByLabel("Next due date").fill(today);
+	await dialog.getByRole("radio", { name: "Health", exact: true }).check();
+	await dialog.getByRole("radio", { name: "Bank A", exact: true }).check();
+	await accessible(page);
+	if (process.env.SHOTS)
+		await page.screenshot({ path: `${process.env.SHOTS}/PlanForm-1280.png` });
+	await dialog.getByRole("button", { name: "Save" }).click();
+	await expect(status).toHaveText("Gym planned");
+	const gym = page.locator(".dues li", { hasText: "Gym" });
+	await expect(gym.first()).toContainText("Today");
+	const count = await gym.count();
+	await button(/^Skip Gym/)
+		.first()
+		.click();
+	await expect(gym).toHaveCount(count - 1);
+	await button(/^Bring back Gym/).click();
+	await expect(gym).toHaveCount(count);
+	await button("Edit Gym").click();
+	await button("Stop this payment").click();
+	await button("Stop it").click();
+	await expect(gym).toHaveCount(0);
+
+	await button("Add a goal").click();
+	await dialog.getByLabel("Saving for").fill("Trip");
+	await dialog.getByLabel("Target").fill("100");
+	await accessible(page);
+	await dialog.getByRole("button", { name: "Save" }).click();
+	await expect(page.locator(".goal", { hasText: "Trip" })).toContainText("0%");
+	await button("Edit goal Trip").click();
+	await button("Mark as finished").click();
+	await expect(page.locator(".goal", { hasText: "Trip" })).toContainText(
+		"Finished on",
+	);
+
+	// An entry already recorded can start a plan
+	await page.getByRole("link", { name: "History" }).click();
+	await button(/Phone bill/)
+		.first()
+		.click();
+	await button("Make it repeat").click();
+	await expect(dialog.getByLabel("Name")).toHaveValue("Phone bill");
+	await expect(dialog.getByLabel("Next due date")).not.toHaveValue("");
+	expect(problems).toEqual([]);
+});
+
+for (const [width, port] of [
+	[1280, 5322],
+	[390, 5325],
+])
+	test(`every screen is accessible and fits a window ${width} wide`, async ({
+		page,
+	}) => {
+		const problems = await start(page, port);
+
 		await page.setViewportSize({ width, height: 844 });
 		for (const name of [
 			"Home",
 			"History",
 			"Statements",
 			"Budgets",
+			"Plans",
 			"Accounts",
 			"Settings",
 		]) {
@@ -250,13 +331,13 @@ test("every screen is accessible and fits a narrow window", async ({
 				await page.getByRole("button", { name: "Close", exact: true }).click();
 			}
 		}
-	}
-	await page.getByRole("link", { name: "History" }).click();
-	await page.getByLabel("Show").selectOption("year");
-	await expect(page.locator("tbody tr").first()).toBeVisible();
-	await accessible(page);
-	await fits(page, "Year at 390");
-	if (process.env.SHOTS)
-		await page.screenshot({ path: `${process.env.SHOTS}/Year-390.png` });
-	expect(problems).toEqual([]);
-});
+
+		await page.getByRole("link", { name: "History" }).click();
+		await page.getByLabel("Show").selectOption("year");
+		await expect(page.locator("tbody tr").first()).toBeVisible();
+		await accessible(page);
+		await fits(page, `Year at ${width}`);
+		if (process.env.SHOTS)
+			await page.screenshot({ path: `${process.env.SHOTS}/Year-${width}.png` });
+		expect(problems).toEqual([]);
+	});

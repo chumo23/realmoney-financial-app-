@@ -23,7 +23,8 @@ If the records cannot be opened, run `.venv\Scripts\python.exe -m finance --reco
 | `schema.py` | Tables. Entry, journal and posting history cannot be changed or deleted |
 | `ledger.py` | Posting rules, corrections, checks |
 | `reports.py` | Month totals, monthly statement, budgets, history, daily balances for the charts |
-| `store.py` | Encryption, backup, restore, erase |
+| `plans.py` | Planned payments and savings goals. They never change a balance |
+| `store.py` | Encryption, backup, restore, erase, upgrades of older records |
 | `api.py` | Local service: this PC only, session token, no amounts in logs |
 | `demo.py` | Made-up data |
 
@@ -35,3 +36,6 @@ The screens are in `finance_web/src`. `style.css` holds the dark glass design sy
 - Money is whole sen. Accounts are negative when you owe.
 - An edit adds a version and reverses the old postings. A refund counts in its purchase's month.
 - The link to the game is not built. Each entry already keeps what it needs: ID, version, kind, date, amount and refund reference.
+- A planned payment becomes an entry only when the person records it. The entry's ID is worked out from the plan and the due date, so the same payment cannot be recorded twice.
+- Next due dates and goal progress are worked out each time, never stored. Goals that share an account fill from its balance, the earliest date first.
+- To change the tables, raise `SCHEMA_VERSION`, add the new part to `UPGRADES`, and keep older backups restorable. The file from before an upgrade is kept as `ledger-before-upgrade.db`.

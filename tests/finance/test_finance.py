@@ -12,10 +12,11 @@ from fastapi.testclient import TestClient
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from finance import ledger, reports
+from finance import ledger, plans, reports
 from finance.api import create_app
 from finance.demo import fill
 from finance.errors import UserError
+from finance.schema import TABLES, UPGRADES
 from finance.store import MemoryKeyStore, Store, set_aside, sql
 
 TODAY = date(2026, 12, 24)
@@ -338,7 +339,7 @@ def test_generated_entries_always_balance(store, actions):
 def dump(store):
     with store.read() as con:
         return {t: [tuple(r) for r in con.execute(f"SELECT * FROM {t}")]
-                for t in ("account", "category", "budget", "entry_version", "journal", "posting")}
+                for t in TABLES}
 
 
 def test_file_is_encrypted_and_a_wrong_or_missing_key_is_refused(tmp_path):
@@ -402,6 +403,199 @@ def test_tampered_backup_is_refused(store, tmp_path):
     con.close()
     with pytest.raises(UserError, match="damaged"):
         store.restore(copy, PASSPHRASE)
+
+
+def as_version_1(path, key):
+    """Turn a file into what the first version of the app wrote."""
+    con = sql.connect(str(path))
+    con.execute(f"PRAGMA key = {key}")
+    for kind in ("view", "table"):
+        for name in ("plan", "skip", "goal"):
+            con.execute(f"DROP {kind} IF EXISTS {'current_' + name if kind == 'view' else name + '_version'}")
+    con.execute("PRAGMA user_version = 1")
+    con.commit()
+    con.close()
+
+
+def without_plans(records):
+    return {t: rows for t, rows in records.items() if TABLES[t] == 1}
+
+
+def test_records_from_the_first_version_are_upgraded_without_loss(store):
+    fill(store, TODAY)
+    before = dump(store)
+    as_version_1(store.path, f"\"x'{store._keys.get()}'\"")
+    old = store.path.read_bytes()
+    upgraded = Store(store.folder, store._keys)
+    after = dump(upgraded)
+    assert without_plans(after) == without_plans(before)
+    assert after["plan_version"] == after["goal_version"] == []
+    assert upgraded.older.read_bytes() == old
+    fill_plan(upgraded)
+    assert len(dump(Store(store.folder, store._keys))["plan_version"]) == 1
+    upgraded.erase()
+    assert not upgraded.older.exists()
+
+
+def fill_plan(store):
+    with store.write() as con:
+        bank, food = 1, con.execute("SELECT id FROM category WHERE name = 'Food'").fetchone()["id"]
+        plans.save_plan(con, str(uuid.uuid4()), 0, planned(bank, food), TODAY)
+
+
+def test_an_upgrade_that_fails_leaves_the_records_as_they_were(store, monkeypatch):
+    fill(store, TODAY)
+    as_version_1(store.path, f"\"x'{store._keys.get()}'\"")
+    old = store.path.read_bytes()
+    monkeypatch.setitem(UPGRADES, 1, UPGRADES[1] + "CREATE TABLE plan_version (id);")
+    with pytest.raises(sql.DatabaseError):
+        Store(store.folder, store._keys)
+    assert store.path.read_bytes() == old
+    monkeypatch.undo()
+    assert dump(Store(store.folder, store._keys))["entry_version"]
+
+
+def test_backup_from_the_first_version_restores(store, tmp_path):
+    fill(store, TODAY)
+    copy = tmp_path / "copy.db"
+    store.backup(copy, PASSPHRASE)
+    as_version_1(copy, f"'{PASSPHRASE}'")
+    before = dump(store)
+    store.restore(copy, PASSPHRASE)
+    assert without_plans(dump(store)) == without_plans(before)
+    assert dump(store)["plan_version"] == []
+
+
+# Planned payments and goals
+
+def planned(account, category, **more):
+    return {"name": "Rent", "kind": "expense", "amount_sen": 90_000, "account_id": account, "to_account_id": None,
+            "category_id": category, "fee_sen": 0, "unit": "month", "step": 1, "next": "2026-12-20", "last": None,
+            **more}
+
+
+def days(first, unit, step=1, last=None, count=4):
+    plan = {"first": first, "unit": unit, "step": step, "last": last}
+    return [d.isoformat() for d, _ in zip(plans.due_dates(plan), range(count), strict=False)]
+
+
+def test_due_dates_by_hand():
+    assert days("2027-01-31", "month") == ["2027-01-31", "2027-02-28", "2027-03-31", "2027-04-30"]
+    assert days("2026-11-15", "month", 3) == ["2026-11-15", "2027-02-15", "2027-05-15", "2027-08-15"]
+    assert days("2026-12-24", "week", 2, count=3) == ["2026-12-24", "2027-01-07", "2027-01-21"]
+    assert days("2028-02-29", "year") == ["2028-02-29", "2029-02-28", "2030-02-28", "2031-02-28"]
+    assert days("2026-12-24", "once") == ["2026-12-24"]
+    assert days("2026-12-24", "month", last="2027-01-24") == ["2026-12-24", "2027-01-24"]
+
+
+@pytest.fixture
+def due(book):
+    """One monthly bill, due since 20 December."""
+    bank = book.account("A", opening=500_000)
+    key = str(uuid.uuid4())
+    plans.save_plan(book.con, key, 0, planned(bank, book.categories["expense", "Food"]), TODAY)
+
+    def dates():
+        return [d["due"] for d in plans.overview(book.con, TODAY)["due"]]
+
+    return book, bank, key, dates
+
+
+def test_a_plan_changes_no_balance_and_a_recorded_payment_is_no_longer_due(due):
+    book, bank, key, dates = due
+    assert book.balance(bank) == 500_000
+    assert dates() == ["2026-12-20", "2027-01-20", "2027-02-20"]
+    paid = {"kind": "expense", "amount_sen": 91_000, "account_id": bank, "date": "2026-12-21",
+            "category_id": book.categories["expense", "Food"]}
+    entry = plans.record(book.con, key, "2026-12-20", paid, TODAY)
+    assert plans.record(book.con, key, "2026-12-20", paid, TODAY) == entry, "sent twice"
+    assert dates() == ["2027-01-20", "2027-02-20"] and book.balance(bank) == 409_000
+    with pytest.raises(UserError, match="already"):
+        plans.record(book.con, key, "2026-12-20", {**paid, "amount_sen": 1}, TODAY)
+    with pytest.raises(UserError, match="already"):
+        plans.skip(book.con, key, "2026-12-20")
+    ledger.delete(book.con, entry, 1)
+    assert dates()[0] == "2026-12-20", "deleting the entry makes the payment due again"
+    second = plans.record(book.con, key, "2026-12-20", paid, TODAY)
+    assert second != entry and dates()[0] == "2027-01-20" and book.balance(bank) == 409_000
+    assert entry == str(uuid.uuid5(uuid.UUID(key), "2026-12-20")), "another device must arrive at the same ID"
+
+
+def test_skipping_and_bringing_back(due):
+    book, _, key, dates = due
+    plans.skip(book.con, key, "2026-12-20")
+    assert dates()[0] == "2027-01-20"
+    assert plans.overview(book.con, TODAY)["skipped"] == [{"plan_id": key, "due": "2026-12-20"}]
+    plans.unskip(book.con, key, "2026-12-20")
+    assert dates()[0] == "2026-12-20"
+    plans.skip(book.con, key, "2026-12-20")
+    assert dates()[0] == "2027-01-20"
+    with pytest.raises(UserError, match="no longer planned"):
+        plans.skip(book.con, key, "2026-12-21")
+
+
+def test_changing_a_plan(due):
+    book, bank, key, dates = due
+    food = book.categories["expense", "Food"]
+    plans.save_plan(book.con, key, 1, planned(bank, food, next="2026-12-31"), TODAY)
+    plans.skip(book.con, key, "2026-12-31")
+    plans.skip(book.con, key, "2027-01-31")
+    # The next date is now 28 February. Changing only the amount must not move later dates to the 28th.
+    plans.save_plan(book.con, key, 2, planned(bank, food, next="2027-02-28", amount_sen=95_000), TODAY)
+    plan = plans.overview(book.con, TODAY)["plans"][0]
+    assert (plan["first"], plan["next"], plan["amount_sen"]) == ("2026-12-31", "2027-02-28", 95_000)
+    with pytest.raises(UserError, match="another window"):
+        plans.save_plan(book.con, key, 2, planned(bank, food), TODAY)
+    for bad in ({"amount_sen": 0}, {"last": "2026-12-01"}, {"next": "2020-01-01"}, {"next": "soon"},
+                {"category_id": None}, {"kind": "transfer", "to_account_id": bank}):
+        with pytest.raises(UserError):
+            plans.save_plan(book.con, str(uuid.uuid4()), 0, planned(bank, food) | bad, TODAY)
+    plans.remove(book.con, "plan", key, 3)
+    assert dates() == []
+
+
+def test_goals_share_an_account_in_date_order(book):
+    pot = book.account("Pot", "savings", 500_000)
+
+    def goal(name, target, by_date, version=0, key=None, **more):
+        key = key or str(uuid.uuid4())
+        plans.save_goal(book.con, key, version, {"name": name, "target_sen": target, "account_id": pot,
+                                                "by_date": by_date, "finished": False, **more}, TODAY)
+        return key
+
+    goal("Someday", 900_000, None)
+    goal("Later", 400_000, "2027-06-30")
+    soon = goal("Soon", 300_000, "2027-02-01")
+
+    def progress():
+        return [(g["name"], g["saved_sen"], g["monthly_sen"]) for g in plans.goals(book.con, TODAY)]
+
+    assert progress() == [("Soon", 300_000, None), ("Later", 200_000, 33_334), ("Someday", 0, None)]
+    goal("Soon", 300_000, "2027-02-01", 1, soon, finished=True)
+    assert progress() == [("Later", 400_000, None), ("Someday", 100_000, None), ("Soon", 0, None)]
+    card = book.account("Card", "card")
+    with pytest.raises(UserError, match="holds the savings"):
+        goal("Bad", 1, None, account_id=card)
+    with pytest.raises(UserError, match="after today"):
+        goal("Bad", 1, "2026-12-24")
+
+
+def test_a_planned_payment_through_the_service(client, store):
+    fill(store, TODAY)
+    view = client.get("/api/plans").json()
+    first = view["due"][0]
+    plan = next(p for p in view["plans"] if p["plan_id"] == first["plan_id"])
+    entry = {f: plan[f] for f in ("kind", "amount_sen", "account_id", "to_account_id", "category_id", "fee_sen")}
+    body = {**entry, "date": first["due"], "note": plan["name"], "due": first["due"]}
+    rest = f"/api/plans/{plan['plan_id']}"
+    assert [client.post(f"{rest}/entries", json=body).status_code for _ in range(2)] == [200, 200]
+    count = client.get("/api/entries").json()["count"]
+    assert client.post(f"{rest}/entries", json={**body, "amount_sen": 1}).status_code == 409
+    assert client.get("/api/entries").json()["count"] == count, "a refused payment records nothing"
+    assert first not in client.get("/api/plans").json()["due"]
+    assert client.put(f"{rest}/skip", json={"due": first["due"]}).status_code == 409
+    assert client.delete(f"{rest}?version=1").status_code == 200
+    assert client.delete(f"{rest}?version=1").status_code == 404
 
 
 def test_erase_leaves_an_empty_app_and_a_new_key(store):

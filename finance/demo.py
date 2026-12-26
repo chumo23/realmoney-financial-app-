@@ -1,8 +1,9 @@
 """Made-up records for trying and testing the app. Every name and amount here is invented."""
 
+import uuid
 from datetime import date, timedelta
 
-from finance import ledger
+from finance import ledger, plans
 from finance.store import Store
 
 
@@ -57,3 +58,27 @@ def fill(store: Store, today: date | None = None) -> None:
                 add(day(n), "expense", 6_000, card, "Fuel", "Transport")
             add(day(20), "transfer", 20_000, bank, "Card bill", to_account_id=card)
             month = (month.replace(day=28) + timedelta(days=4)).replace(day=1)
+
+        def plan(when: date, kind: str, sen: int, source: int, name: str, group: str = "", unit: str = "month",
+                 **more) -> None:
+            side = "income" if kind == "income" else "expense"
+            plans.save_plan(con, str(uuid.uuid4()), 0, {
+                "name": name, "kind": kind, "amount_sen": sen, "account_id": source, "to_account_id": None,
+                "category_id": category.get((side, group)), "fee_sen": 0, "unit": unit, "step": 1,
+                "next": when.isoformat(), "last": None, **more,
+            }, today)
+
+        # `month` is now the first day of next month.
+        plan(today - timedelta(days=1), "expense", 4_500, bank, "Phone bill", "Utilities")
+        plan(today + timedelta(days=3), "expense", 1_690, card, "Music subscription", "Leisure")
+        plan(month, "income", 380_000, bank, "Monthly pay", "Salary")
+        plan(month, "expense", 95_000, bank, "Room rent", "Housing")
+        plan(month.replace(day=3), "transfer", 35_000, bank, "Study loan instalment", "Loan interest",
+             to_account_id=loan, fee_sen=4_000)
+        plan(month.replace(day=5), "transfer", 30_000, bank, "Put aside", to_account_id=savings)
+        plan(month.replace(day=15), "expense", 42_000, bank, "Car insurance", "Insurance", "year")
+        for name, target, days in (("Emergency fund", 600_000, 240), ("New laptop", 350_000, 420)):
+            plans.save_goal(con, str(uuid.uuid4()), 0, {
+                "name": name, "target_sen": target, "account_id": savings, "finished": False,
+                "by_date": (today + timedelta(days=days)).isoformat(),
+            }, today)

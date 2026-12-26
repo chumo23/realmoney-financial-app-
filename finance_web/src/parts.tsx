@@ -10,6 +10,7 @@ const ICONS = {
 	budgets: "M12 4a8 8 0 1 0 8 8M12 8a4 4 0 1 0 4 4M12 12l7-7",
 	accounts:
 		"M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7l11-3v3M16 13.5h.01",
+	plans: "M5 6h14v14H5zM5 10h14M9 3v4M15 3v4M9 14h.01M13 14h.01",
 	settings: "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4",
 	plus: "M12 5v14M5 12h14",
 	food: "M6 3v6a2 2 0 0 0 4 0V3M8 3v18M17 3c-2 2-3 5-3 9h3v9",
@@ -74,11 +75,13 @@ export function Dialog({
 	onClose,
 	children,
 	wide,
+	medium,
 }: {
 	title: string;
 	onClose: () => void;
 	children: ReactNode;
 	wide?: boolean;
+	medium?: boolean;
 }) {
 	const box = useRef<HTMLDialogElement>(null);
 	const heading = useId();
@@ -91,7 +94,7 @@ export function Dialog({
 	return (
 		<dialog
 			ref={box}
-			className={wide ? "wide" : undefined}
+			className={wide ? "wide" : medium ? "medium" : undefined}
 			aria-labelledby={heading}
 			onCancel={(e: Event) => {
 				e.preventDefault();
@@ -190,34 +193,47 @@ export function AmountInput({
 	);
 }
 
+/** For things that happened, up to today. With `future`, for things still to come. */
 export function DateInput({
 	value,
 	onChange,
 	today,
+	future,
+	required = true,
 }: {
 	value: string;
 	onChange: (text: string) => void;
 	today: string;
+	future?: boolean;
+	required?: boolean;
 }) {
 	return (
 		<span className="date-input">
 			<input
 				type="date"
-				required
-				max={today}
+				required={required}
+				max={future ? undefined : today}
 				value={value}
 				onChange={(e: { target: HTMLInputElement }) => onChange(e.target.value)}
 			/>
-			<button type="button" className="quiet" onClick={() => onChange(today)}>
-				Today
-			</button>
-			<button
-				type="button"
-				className="quiet"
-				onClick={() => onChange(shiftDay(today, -1))}
-			>
-				Yesterday
-			</button>
+			{future ? null : (
+				<>
+					<button
+						type="button"
+						className="quiet"
+						onClick={() => onChange(today)}
+					>
+						Today
+					</button>
+					<button
+						type="button"
+						className="quiet"
+						onClick={() => onChange(shiftDay(today, -1))}
+					>
+						Yesterday
+					</button>
+				</>
+			)}
 		</span>
 	);
 }

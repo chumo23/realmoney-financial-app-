@@ -11,6 +11,7 @@ MAX_SEN = 10**12
 FIELDS = (
     "kind", "date", "amount_sen", "account_id", "to_account_id", "category_id", "fee_sen", "refund_of", "note",
 )
+BLANK = {"to_account_id": None, "category_id": None, "fee_sen": 0, "refund_of": None, "note": ""}
 
 type Target = tuple[str, Any]
 
@@ -90,7 +91,7 @@ def _check_category(con: Any, category_id: int | None, kind: str, keep: int | No
         raise UserError("That category is hidden. Choose another one.")
 
 
-def _validate(con: Any, e: dict[str, Any], old: dict[str, Any] | None, today: date) -> dict[str, Any]:
+def validate(con: Any, e: dict[str, Any], old: dict[str, Any] | None, today: date) -> dict[str, Any]:
     kind, amount = e["kind"], e["amount_sen"]
     signed = kind in ("opening", "adjustment")
     if type(amount) is not int or type(e["fee_sen"]) is not int:
@@ -170,12 +171,11 @@ def _check_start(con: Any, e: dict[str, Any]) -> None:
 
 def add(con: Any, data: dict[str, Any], today: date, entry_id: str | None = None) -> str:
     entry_id = entry_id or str(uuid.uuid4())
-    blank = {"to_account_id": None, "category_id": None, "fee_sen": 0, "refund_of": None, "note": ""}
-    entry = {**blank, **data, "entry_id": entry_id}
+    entry = {**BLANK, **data, "entry_id": entry_id}
     existing = con.execute("SELECT 1 FROM entry_version WHERE entry_id = ?", (entry_id,)).fetchone()
     if existing:  # the same form was sent twice
         return entry_id
-    _record(con, _validate(con, entry, None, today), None)
+    _record(con, validate(con, entry, None, today), None)
     return entry_id
 
 
@@ -199,7 +199,7 @@ def edit(con: Any, entry_id: str, version: int, data: dict[str, Any], today: dat
         raise UserError("An opening balance cannot be turned into another kind of entry.")
     if old["kind"] == "opening" and entry["account_id"] != old["account_id"]:
         raise UserError("An opening balance belongs to its account.")
-    entry = _validate(con, entry, old, today)
+    entry = validate(con, entry, old, today)
     if all(entry[f] == old[f] for f in FIELDS):
         return
     refunds = refunds_of(con, entry_id)

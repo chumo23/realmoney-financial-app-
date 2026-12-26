@@ -84,6 +84,44 @@ export interface Trends {
 	balances: Record<string, number[]>;
 	spent: Record<string, number>;
 }
+export interface Plan {
+	plan_id: string;
+	version: number;
+	name: string;
+	kind: "income" | "expense" | "transfer";
+	amount_sen: number;
+	account_id: number;
+	to_account_id: number | null;
+	category_id: number | null;
+	fee_sen: number;
+	unit: "once" | "week" | "month" | "year";
+	step: number;
+	first: string;
+	last: string | null;
+	/** The earliest due date not dealt with yet. */
+	next: string | null;
+}
+export interface Due {
+	plan_id: string;
+	due: string;
+}
+export interface Goal {
+	goal_id: string;
+	version: number;
+	name: string;
+	target_sen: number;
+	account_id: number;
+	by_date: string | null;
+	finished_on: string | null;
+	saved_sen: number;
+	monthly_sen: number | null;
+}
+export interface PlansData {
+	plans: Plan[];
+	due: Due[];
+	skipped: Due[];
+	goals: Goal[];
+}
 export interface MonthRow {
 	month: string;
 	income_sen: number;

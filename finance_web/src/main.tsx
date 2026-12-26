@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { type Entry, type Setup, useLoad } from "./api";
+import { type Entry, type Plan, type Setup, useLoad } from "./api";
 import { AccountForm, EntryDetails, EntryForm, RefundForm } from "./forms";
 import { Home } from "./home";
 import { monthWords } from "./money";
 import { Icon, type IconName } from "./parts";
+import { PlanForm, Plans } from "./plans";
 import {
 	Accounts,
 	Budgets,
@@ -20,10 +21,15 @@ const PAGES: IconName[] = [
 	"history",
 	"statements",
 	"budgets",
+	"plans",
 	"accounts",
 	"settings",
 ];
-type Open = { what: "add" | "details" | "edit" | "refund"; entry?: Entry };
+type Open = {
+	what: "add" | "details" | "edit" | "refund" | "repeat" | "record";
+	entry?: Entry;
+	planned?: { plan: Plan; due: string };
+};
 
 function App() {
 	const [route, setRoute] = useState(location.hash.slice(1));
@@ -66,6 +72,8 @@ function App() {
 		stamp,
 		onSaved: saved,
 		onOpen: (entry: Entry) => setOpen({ what: "details", entry }),
+		onRecord: (plan: Plan, due: string) =>
+			setOpen({ what: "record", planned: { plan, due } }),
 	};
 	const form = { setup, onClose: close, onSaved: saved };
 	const chosen = id ? Number(id) : null;
@@ -135,6 +143,7 @@ function App() {
 				{page === "history" ? <History {...props} chosen={chosen} /> : null}
 				{page === "statements" ? <Statements {...props} /> : null}
 				{page === "budgets" ? <Budgets {...props} /> : null}
+				{page === "plans" ? <Plans {...props} /> : null}
 				{page === "accounts" ? <Accounts {...props} chosen={chosen} /> : null}
 				{page === "settings" ? <Settings {...props} /> : null}
 			</main>
@@ -150,7 +159,14 @@ function App() {
 					entry={open.entry}
 					onEdit={() => setOpen({ what: "edit", entry: open.entry })}
 					onRefund={() => setOpen({ what: "refund", entry: open.entry })}
+					onRepeat={() => setOpen({ what: "repeat", entry: open.entry })}
 				/>
+			) : null}
+			{open?.what === "repeat" ? (
+				<PlanForm {...form} from={open.entry} />
+			) : null}
+			{open?.what === "record" ? (
+				<EntryForm {...form} planned={open.planned} />
 			) : null}
 			{open?.what === "edit" && open.entry ? (
 				opening ? (

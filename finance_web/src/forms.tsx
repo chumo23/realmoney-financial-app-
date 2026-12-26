@@ -7,6 +7,7 @@ import {
 	type Entry,
 	type Kind,
 	owes,
+	type Plan,
 	type Setup,
 	send,
 	TYPES,
@@ -30,9 +31,9 @@ import { readQuick } from "./quick";
 
 type Change = { target: HTMLInputElement & HTMLSelectElement };
 type Submit = { preventDefault: () => void };
-const BAD_AMOUNT = "Enter an amount such as 12.50.";
+export const BAD_AMOUNT = "Enter an amount such as 12.50.";
 
-interface FormProps {
+export interface FormProps {
 	setup: Setup;
 	onClose: () => void;
 	onSaved: (message: string) => void;
@@ -67,7 +68,7 @@ function AccountSelect({
 	);
 }
 
-function CategorySelect({
+export function CategorySelect({
 	setup,
 	kind,
 	value,
@@ -116,7 +117,7 @@ function Tiles({
 	);
 }
 
-function AccountTiles({
+export function AccountTiles({
 	setup,
 	legend,
 	value,
@@ -152,7 +153,7 @@ function AccountTiles({
 	);
 }
 
-function CategoryTiles({
+export function CategoryTiles({
 	setup,
 	kind,
 	value,
@@ -206,7 +207,8 @@ const effect = (e: Move, account: number) =>
 			: e.amount_sen
 		: 0) + (e.to_account_id === account ? e.amount_sen - e.fee_sen : 0);
 
-const text = (id: number | null | undefined) => (id == null ? "" : String(id));
+export const text = (id: number | null | undefined) =>
+	id == null ? "" : String(id);
 
 /** Shows what saving will change, before it is saved. */
 function Outcome({
@@ -301,6 +303,17 @@ function Outcome({
 	);
 }
 
+/** Where the interest or fee inside a transfer belongs, unless the person chose. */
+export const usualFee = (setup: Setup, target?: Account) =>
+	text(
+		setup.categories.find(
+			(c) =>
+				c.kind === "expense" &&
+				c.name === (target?.type === "loan" ? "Loan interest" : "Fees") &&
+				!c.archived,
+		)?.id,
+	);
+
 type Said = "kind" | "amount" | "from" | "to" | "category" | "date" | "note";
 
 export function EntryForm({
@@ -310,7 +323,13 @@ export function EntryForm({
 	entry,
 	account,
 	typed = "",
-}: FormProps & { entry?: Entry; account?: number; typed?: string }) {
+	planned,
+}: FormProps & {
+	entry?: Entry;
+	account?: number;
+	typed?: string;
+	planned?: { plan: Plan; due: string };
+}) {
 	const [id] = useState(() => entry?.entry_id ?? crypto.randomUUID());
 	const [sentence, setSentence] = useState(typed);
 	const [mine, setMine] = useState<Said[]>([]);
@@ -323,20 +342,23 @@ export function EntryForm({
 			date: words.trim() ? said.date : "",
 		};
 	};
-	const [fields, setFields] = useState<Record<Said, string>>(() =>
-		entry
-			? {
-					kind: entry.kind,
-					amount: plain(entry.amount_sen),
-					from: text(entry.account_id),
-					to: text(entry.to_account_id),
-					category: text(entry.category_id),
-					date: entry.date,
-					note: entry.note,
-				}
-			: read(typed),
-	);
-	const [fee, setFee] = useState(entry?.fee_sen ? plain(entry.fee_sen) : "");
+	const start = entry ?? planned?.plan;
+	const [fields, setFields] = useState<Record<Said, string>>(() => {
+		if (!start) return read(typed);
+		return {
+			kind: start.kind,
+			amount: plain(start.amount_sen),
+			from: text(start.account_id),
+			to: text(start.to_account_id),
+			category: text(start.category_id),
+			// A payment made early is dated today, not on its due date.
+			date:
+				entry?.date ??
+				(planned && planned.due < setup.today ? planned.due : setup.today),
+			note: entry?.note ?? planned?.plan.name ?? "",
+		};
+	});
+	const [fee, setFee] = useState(start?.fee_sen ? plain(start.fee_sen) : "");
 	const { busy, error, setError, run } = useSave();
 	const { amount, from, to, category, date, note } = fields;
 	const kind = fields.kind as Kind;
@@ -360,14 +382,7 @@ export function EntryForm({
 	};
 	const refund = kind === "refund";
 	const target = setup.accounts.find((a) => String(a.id) === to);
-	const feeName = target?.type === "loan" ? "Loan interest" : "Fees";
-	const feeCategory =
-		category ||
-		text(
-			setup.categories.find(
-				(c) => c.kind === "expense" && c.name === feeName && !c.archived,
-			)?.id,
-		);
+	const feeCategory = category || usualFee(setup, target);
 	const hasFee = kind === "transfer" && fee.trim() !== "";
 	const known = Math.max(parseSen(amount) ?? 0, 0);
 
@@ -397,7 +412,13 @@ export function EntryForm({
 				await send("PUT", `entries/${id}`, { ...body, version: entry.version });
 				return onSaved("Saved");
 			}
-			await send("POST", "entries", { ...body, entry_id: id });
+			if (planned) {
+				const { refund_of: _, ...payment } = body;
+				await send("POST", `plans/${planned.plan.plan_id}/entries`, {
+					...payment,
+					due: planned.due,
+				});
+			} else await send("POST", "entries", { ...body, entry_id: id });
 			const name =
 				note || names(setup).category(body.category_id) || "Transfer";
 			onSaved(`${name} saved, ${money(sen)}`);
@@ -406,12 +427,20 @@ export function EntryForm({
 
 	return (
 		<Dialog
-			title={entry ? (refund ? "Edit refund" : "Edit entry") : "Add entry"}
+			title={
+				entry
+					? refund
+						? "Edit refund"
+						: "Edit entry"
+					: planned
+						? `Record ${planned.plan.name}, due ${dateWords(planned.due)}`
+						: "Add entry"
+			}
 			onClose={onClose}
 			wide
 		>
 			<form onSubmit={save} className="entry-form">
-				{entry ? null : (
+				{start ? null : (
 					<div className="sentence">
 						<Field label="Type it the way you would say it">
 							<input
@@ -608,7 +637,13 @@ export function EntryDetails({
 	entry,
 	onEdit,
 	onRefund,
-}: FormProps & { entry: Entry; onEdit: () => void; onRefund: () => void }) {
+	onRepeat,
+}: FormProps & {
+	entry: Entry;
+	onEdit: () => void;
+	onRefund: () => void;
+	onRepeat: () => void;
+}) {
 	const [asking, setAsking] = useState(false);
 	const versions = useLoad<Entry[]>(`entries/${entry.entry_id}/versions`, 0);
 	const { busy, error, run } = useSave();
@@ -698,6 +733,11 @@ export function EntryDetails({
 					{entry.kind === "expense" ? (
 						<button type="button" onClick={onRefund}>
 							Record a refund
+						</button>
+					) : null}
+					{["income", "expense", "transfer"].includes(entry.kind) ? (
+						<button type="button" onClick={onRepeat}>
+							Make it repeat
 						</button>
 					) : null}
 					{entry.kind === "opening" ? null : (

@@ -98,6 +98,9 @@ main {
 	padding: 24px clamp(16px, 2.4vw, 36px) 64px;
 	animation: arrive 450ms ease-out;
 }
+.rows ~ h2 {
+	margin-top: 32px;
+}
 main:not(.home) {
 	max-width: 1180px;
 	width: 100%;
@@ -972,6 +975,102 @@ div.home {
 	background: var(--pink);
 }
 
+/* Planned payments and goals */
+.columns.later {
+	margin-top: 36px;
+}
+.dues li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 13px;
+	padding: 10px 0;
+	border-top: 1px solid var(--hair);
+}
+.dues .what {
+	flex: 1 1 130px;
+}
+.dues .icon {
+	color: var(--quiet);
+}
+.dues .late {
+	color: var(--orange);
+}
+.goal .bar div {
+	background: var(--violet);
+}
+.goal.reached .bar div {
+	background: var(--green);
+}
+.goal-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+}
+.goal-row .goal {
+	flex: 1;
+	min-width: 0;
+}
+.plans-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	gap: 32px 44px;
+	align-items: start;
+	margin-bottom: 36px;
+}
+.heading button.quiet {
+	color: var(--text);
+}
+.strip {
+	list-style: none;
+	display: flex;
+	margin: 0 0 22px;
+	padding: 0;
+	height: 64px;
+	border-bottom: 1px solid var(--edge);
+	margin-bottom: 40px;
+}
+.strip li {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 3px;
+	padding-bottom: 6px;
+}
+.strip li:first-child::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	height: 54px;
+	border-left: 1px dashed var(--quiet);
+}
+.strip i {
+	width: 12px;
+	height: 12px;
+	border-radius: 4px;
+	background: var(--coral);
+}
+.strip .income {
+	background: var(--green);
+}
+.strip .transfer {
+	background: var(--violet-light);
+}
+.strip small {
+	position: absolute;
+	top: 68px;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+.strip li:first-child small {
+	left: 0;
+}
+
 /* Lists */
 .entries li {
 	border-top: 1px solid var(--hair);
@@ -1178,6 +1277,12 @@ dialog {
 }
 dialog.wide {
 	width: min(1080px, calc(100vw - 24px));
+}
+dialog.medium {
+	width: min(720px, calc(100vw - 24px));
+}
+.plan-form {
+	max-width: none;
 }
 dialog::backdrop {
 	background: rgb(6 8 9 / 72%);
@@ -1457,6 +1562,9 @@ dd {
 	}
 }
 @media (max-width: 860px) {
+	.plans-columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
 	.entry-form,
 	.settings-columns {
 		grid-template-columns: minmax(0, 1fr);
@@ -1479,10 +1587,15 @@ dd {
 		border-top: 1px solid var(--hair);
 		background: var(--back-2);
 	}
+	/* No room for a day number beside "Today" */
+	.strip li:nth-child(-n + 5):not(:first-child) small {
+		display: none;
+	}
 	.rail a {
 		flex: 1 1 0;
 		min-width: 0;
 		min-height: 56px;
+		font-size: 11px;
 	}
 	.side,
 	main:not(.home) {

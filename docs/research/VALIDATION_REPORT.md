@@ -524,3 +524,60 @@ Numbers: `research_prototype/results_stage4.json`. **Gate for stage 5: met.** Un
 **Safe settings.** 60 cases, 4 worlds of 30 years each. 60 were fully stable.
 
 Unit tests: 60 of 60 pass.
+
+## Stage 4 repair, spending swings and unpaid mortgages: test plan, fixed 26 December 2026 before the final runs
+Approved by chumo on 26 December 2026.
+
+**Cause of the spending fault.** Interest on home savings was paid out as cash and counted as income. The central bank raises rates in booms, so this added spending in booms. **Repair:** interest now stays in savings and comes out gradually with the other savings.
+
+**Cause of the mortgage fault.** Nothing ever went badly wrong for a borrower. In US data about 94% of defaults on homes worth less than the loan need a life event such as job loss, illness or divorce [GANNOE23]. **Repair (`ADAPTED`):** each year 5% of households have a personal crisis for 6 to 24 months. It takes 80% of their income while it lasts, and 80% of their money and savings at the start. The money goes to other households, who provide help and services. The yearly chance follows US data in which about 10% of households lose at least half their income over two years [DYNELSI12]. The 80% and the 12 missed payments before repossession were chosen on trial worlds so that arrears come near the UK level, so S2 and S3 are not independent evidence. Owners with positive equity try to sell after three missed payments. The bank sells at 27% below the usual price [CAMGIGPAT11].
+
+Trials used seeds 95000 to 96999. Final runs use seeds from 75000, not used before.
+
+| ID | Test | Pass mark |
+|---|---|---|
+| S1 | Household purchases against output, 100 worlds of 85 years | Average below 1, with the whole 95% interval below 1 |
+| S2 | Home loans with a missed payment, 40 worlds | Average 0.3% to 3%. UK: 0.92% at the end of 2025 [UKFIN25]. US, 2009: 2.7% to 5.8% [GERARDI18] |
+| S3 | Homes taken by the bank a year, 40 worlds | Average 0.2 to 4 per 1,000 homes. UK: about 0.55 per 1,000 mortgages, from one quarter times four [UKFIN25] |
+| S4 | No personal crises, 24 pairs | Arrears fall by at least 90%, 95% interval below zero |
+| S5 | Smaller loans, at most 3 years of income, 24 pairs | Arrears fall, 95% interval below zero |
+| S6 | Policy rate jumps to 20%, 4 worlds | Bank losses on homes over ten years are larger than in the same worlds without the shock |
+| R1 to R12 | As in the stage 4 plan above | Unchanged. R10 is expected to fail again |
+
+**Gate for stage 5:** S1 to S5 and the stage 4 gate (R1, R2, R3, R4, R5, R11, R12).
+
+**Known before the final runs.** One of 12 long trial worlds collapsed to 84% unemployment. Prices fell while the interest rate was already zero, home prices dropped and debts grew heavier. Such traps are described in economics, but this one lasted because nothing in the model ends it.
+
+## Stage 4 repair: results, 26 December 2026
+Numbers: `research_prototype/results_stage4_repaired.json`. The first version's numbers stay in `results_stage4.json`. **Gate for stage 5: met.** Uncalibrated and not empirically validated.
+
+| ID | Test | Result (95% interval) | Verdict |
+|---|---|---|---|
+| S1 | Household purchases against output, 100 long worlds | 0.90 (0.88 to 0.92). Before: 1.04 (1.02 to 1.06) | Pass |
+| S2 | Home loans with a missed payment | 0.89 (0.88 to 0.91)%. Before: 0.0008% | Pass |
+| S3 | Homes taken by the bank, per 1,000 a year | 1.61 (1.54 to 1.67). Before: 0.004 | Pass |
+| S4 | No personal crises | Arrears fall by 100% | Pass |
+| S5 | Loans at most 3 years of income | Arrears change by -0.64 (-0.70 to -0.59) points, from 0.75% | Pass |
+| S6 | Policy rate 20% | Bank losses 4.1% of a year's income over ten years, 0.6% without the shock | Pass |
+| R1 | Accounts and separation | No accounting error, 8 of 8 worlds identical | Pass |
+| R2 | 5% more homes | Price -26.5 (-28.0 to -24.9)% | Pass |
+| R3 | Mortgage rate one point higher | Price -3.9 (-5.1 to -2.6)% | Pass |
+| R4 | Loans at most 3 years of income | Price -28.3 (-29.5 to -27.1)% | Pass |
+| R5 | No expected growth | Yearly swing falls from 13.5% to 5.7% | Pass |
+| R6 | Three-year price changes | 0.17 (0.15 to 0.19) | Pass |
+| R7 | Momentum and reversal | 0.21 (0.17 to 0.25); five-year link -0.63 (-0.69 to -0.57) | **Fail** |
+| R8 | Rest of the economy, 40 worlds | Purchases 0.79 (0.75 to 0.82) times output. Unemployment 2.9 (2.8 to 3.0)% | Pass |
+| R9 | Loan limits calm prices | Swing changes by -5.6 (-8.0 to -3.3) points | Pass |
+| R10 | Twice the landlords | Swing changes by 0.3 (-2.4 to 3.0) points | **Fail** |
+| R11 | Extreme shocks | All finite. Half of deposits lost: 20% unemployment ten years later | Pass |
+| R12 | 100 worlds, 85 years | 97 stable. Highest unemployment in the worst worlds: 21%, 21%, 21%, 19%, 19%, 18% | Pass |
+
+**Heavier borrowing is now riskier.** With a deposit of at least 30%, arrears change by -0.63 (-0.68 to -0.57) points and home prices by -40.5 (-42.7 to -38.4)%.
+
+**Bank losses stay small in normal times:** 0.009% of yearly income a year on average in the long worlds. UK arrears count loans at least 2.5% behind, while this test counts any missed payment, so the comparison is loose. The bank takes homes about three times as often as in the UK data.
+
+**Supply is still too strong.** 5% more homes lower prices by about 26%, against about 10% in the UK estimate [GLEESON23].
+
+**Safe settings.** 66 cases, 4 worlds of 30 years each. 66 were fully stable.
+
+Unit tests: 61 of 61 pass.

@@ -11,7 +11,7 @@ Reference version of the eight stock and portfolio models, and stages 1 to 4 of 
     python run_stage1.py                # virtual economy, about 20 minutes on 4 cores; name parts to run fewer
     python run_stage2.py                # with banks and government, about 40 minutes on 4 cores; writes results_stage2_repaired.json
     python run_stage3.py                # with the share market, about 75 minutes on 4 cores; writes results_stage3_repaired.json
-    python run_stage4.py                # with homes and mortgages, about 60 minutes on 4 cores; writes results_stage4.json
+    python run_stage4.py                # with homes and mortgages, about 60 minutes on 4 cores; writes results_stage4_repaired.json
 
 | Module | Models |
 |---|---|
@@ -26,7 +26,7 @@ Reference version of the eight stock and portfolio models, and stages 1 to 4 of 
 | `economy.py` | ECO-01 to ECO-04: households, firms, jobs, goods, exact accounts |
 | `credit.py` | ECO-05 to ECO-09: machines, bank, failures, central bank, taxes and benefits |
 | `equity.py` | MKT-01, MKT-03 to MKT-05: investors, company value, dealer, spending from share wealth |
-| `housing.py` | HOU-05 to HOU-07: buying, selling, renting, mortgages |
+| `housing.py` | HOU-05 to HOU-07: buying, selling, renting, mortgages, personal crises |
 | `ledger.py` | One-way sync rules from the Economic Rulebook |
 
 Equations and sources: `docs/research/MATHEMATICAL_SPECIFICATIONS.md`.

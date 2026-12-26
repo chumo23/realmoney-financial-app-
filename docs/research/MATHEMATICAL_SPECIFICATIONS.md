@@ -1124,8 +1124,12 @@ deposits + home savings + bank equity = business loans + mortgages + public debt
 ```
 payments must be affordable at 3 points above the mortgage rate
 mortgage rate = policy rate + 1.5%;  savings rate = policy rate − 0.5%
-six missed payments: the bank takes and sells the home, bears any loss and returns any surplus
-savings released each month = loan principal repaid + money put aside + cash paid for homes
+personal crisis: 5% of households a year, 6 to 24 months, 80% of income, and 80% of money and savings at the start,
+                 paid to other households
+three missed payments: the owner tries to sell if the price clears the loan
+twelve missed payments: the bank takes the home, sells it at 27% below the usual price, bears any loss and returns any surplus
+interest on savings stays in savings
+savings released each month = loan principal repaid + interest on savings + money put aside + cash paid for homes
 ```
 
 **Variables.** `D` debt; `i` monthly rate; `n` months left.
@@ -1142,7 +1146,7 @@ savings released each month = loan principal repaid + money put aside + cash pai
 
 **Empirical evidence.** None claimed.
 
-**Known limitations.** **By construction, the home market moves spending money between households but adds almost none.** A home price boom therefore cannot cause a wider boom through spending. Few borrowers default, because savings are used first. No Malaysian rules, such as the 70% limit on a third home loan, are included.
+**Known limitations.** **By construction, the home market moves spending money between households but adds almost none.** A home price boom therefore cannot cause a wider boom through spending. Arrears near the UK level come partly from settings chosen for that [GANNOE23, DYNELSI12, CAMGIGPAT11, UKFIN25]. A crisis does not stop anyone working. No Malaysian rules, such as the 70% limit on a third home loan, are included.
 
 **Computational complexity.** O(homes) a month.
 
@@ -1156,7 +1160,7 @@ savings released each month = loan principal repaid + money put aside + cash pai
 each month: rent; interest, then principal, from cash, then savings; interest on savings; savings release; repossessions
 ```
 
-**Tests required.** Accounts checked every month to the smallest unit; R1, R3, R4, R9, R11.
+**Tests required.** Accounts checked every month to the smallest unit; R1, R3, R4, R9, R11, S1 to S6.
 
 ## HOU-07: Renting
 

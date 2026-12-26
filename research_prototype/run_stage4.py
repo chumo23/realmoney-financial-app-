@@ -1,7 +1,7 @@
 """Stage 4 tests. Pass marks are in docs/research/VALIDATION_REPORT.md and were fixed first.
 
 python run_stage4.py [--trial] [part ...]   parts: homes causes extreme long map
-Results are merged into results_stage4.json. --trial uses other seeds and a separate file.
+Results are merged into results_stage4_repaired.json. --trial uses other seeds and a separate file.
 """
 
 import json
@@ -17,8 +17,8 @@ from capitalworld_sim.housing import HousingEconomy, HousingParams
 from run_stage2 import cycle
 
 TRIAL = "--trial" in sys.argv
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trial_stage4.json" if TRIAL else "results_stage4.json")
-BASE = 93000 if TRIAL else 71000
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trial_stage4.json" if TRIAL else "results_stage4_repaired.json")
+BASE = 96000 if TRIAL else 75000
 OPEN, SETTLE = 240, 120              # months before homes open, and before anything is measured
 FAIL = (ArithmeticError, ValueError, OverflowError, np.linalg.LinAlgError, IndexError)
 
@@ -99,7 +99,7 @@ NO_TREND = dict(trend_weight=0.0, trend_base=0.0)
 CAUSES = {"base": {}, "no expectations": NO_TREND, "5% more homes": dict(homes=0.9975), "loans at most 3 years of income": dict(max_lti=3.0),
           "half the landlords": dict(landlords=0.05), "twice the landlords": dict(landlords=0.2),
           "no expectations, 5% more homes": NO_TREND | dict(homes=0.9975), "no expectations, rate +1": NO_TREND | dict(home_margin=0.025),
-          "rate +1": dict(home_margin=0.025)}
+          "rate +1": dict(home_margin=0.025), "no crises": dict(crisis=0.0), "deposit at least 30%": dict(max_ltv=0.7)}
 
 
 def causes(pool):
@@ -111,6 +111,8 @@ def causes(pool):
         out[name] = summary(rows) | {
             "price_change_pct": interval([100 * (a["level"] - b["level"]) for a, b in both]),
             "rent_change_pct": interval([100 * (a["rent_level"] - b["rent_level"]) for a, b in both]),
+            "arrears_change": interval([a["arrears_pct"] - b["arrears_pct"] for a, b in both]),
+            "taken_change": interval([a["taken_per_1000_homes"] - b["taken_per_1000_homes"] for a, b in both]),
             "swing_change": interval([a["yearly_swing"] - b["yearly_swing"] for a, b in both])}
     return out
 
@@ -129,7 +131,7 @@ def accounts(pool):
 
 def extreme(job):
     name, seed = job
-    kw = {"home prices halved, risky loans": dict(max_ltv=0.95, first_debt=0.9)}.get(name, {})
+    kw = dict(max_ltv=0.95, first_debt=0.9) if name.endswith("risky loans") else {}
     try:
         e = HousingEconomy(HousingParams(**kw), seed).run(OPEN + 60)
         if name.startswith("home prices halved"):
@@ -144,6 +146,7 @@ def extreme(job):
             e.landlord[:] = False
         if name == "home prices five times":
             e.levels_now *= 5.0
+        before = float(np.sum(e.series("home_losses")[-60:]))
         e.run(120)
     except FAIL as error:
         return {"error": repr(error)}
@@ -152,11 +155,11 @@ def extreme(job):
     return {"finite": bool(np.isfinite([c(n) for n in names]).all()), "largest_month_pct": 100 * float(np.abs(np.diff(np.log(c("home_price")))).max()),
             "unemployment_peak": float(c("unemployment").max()), "unemployment_last_year": float(c("unemployment")[-12:].mean()),
             "price_after_10_years": float(c("home_price")[-1] / c("home_price")[0]), "taken": float(c("taken_homes").sum()),
-            "losses_pct_income": 100 * float(c("home_losses").sum()), "most_arrears_pct": 100 * float(c("arrears").max())}
+            "losses_pct_income": 100 * float(c("home_losses").sum()), "losses_5_years_before": 100 * before, "most_arrears_pct": 100 * float(c("arrears").max())}
 
 
 def extremes(pool):
-    names = ("home prices halved", "home prices halved, risky loans", "home prices five times", "policy rate 20%", "half of deposits gone", "landlords all sell")
+    names = ("no shock", "no shock, risky loans", "home prices halved", "home prices halved, risky loans", "home prices five times", "policy rate 20%", "half of deposits gone", "landlords all sell")
     got = pool.map(extreme, [(n, s) for n in names for s in range(BASE + 300, BASE + 304)], chunksize=1)
     out = {}
     for i, n in enumerate(names):
@@ -168,7 +171,7 @@ def extremes(pool):
 RANGES = {"homes": (0.86, 1.02), "wish_scale": (3.5, 6.5), "trend_weight": (0.0, 0.9), "trend_years": (2, 6), "hurry_after": (3, 24), "hurry_chance": (0.1, 1.0), "choice": (10.0, 100.0),
           "hold_years": (8.0, 30.0), "cut_chance": (0.035, 0.14), "memory": (0.25, 0.9), "rent_scale": (0.18, 0.33), "rent_cut": (0.02, 0.1),
           "landlords": (0.05, 0.2), "landlord_choice": (25.0, 200.0), "max_ltv": (0.7, 0.95), "max_lti": (3.0, 7.0), "max_payment": (0.3, 0.5),
-          "payment_test": (0.0, 0.05), "home_margin": (0.0, 0.04), "savings_gap": (0.0, 0.015), "home_weight": (0.2, 1.0), "patience": (3, 12),
+          "payment_test": (0.0, 0.05), "home_margin": (0.0, 0.04), "savings_gap": (0.0, 0.015), "home_weight": (0.2, 1.0), "patience": (6, 18), "crisis": (0.02, 0.1), "crisis_cost": (0.5, 0.9), "forced_discount": (0.0, 0.4),
           "leave_years": (25.0, 100.0), "save_share": (0.0, 0.2), "save_target": (0.1, 0.4), "first_debt": (0.2, 0.8), "owners": (0.5, 0.8),
           "keep_months": (1.0, 6.0), "first_price": (3.5, 7.0), "bands": (5, 20)}
 
@@ -181,14 +184,14 @@ def region(pool):
 
 def long(pool):
     rows = cases(pool, {"base": {}}, range(BASE + 1000, BASE + (1008 if TRIAL else 1100)), 1020)["base"]
-    return summary(rows) | {"worst": sorted((r.get("most_unemployment", 1.0) for r in rows), reverse=True)[:6]}
+    return summary(rows) | {"rows": rows, "worst": sorted((r.get("most_unemployment", 1.0) for r in rows), reverse=True)[:6]}
 
 
 PARTS = {"accounts": accounts, "homes": homes, "causes": causes, "extreme": extremes, "map": region, "long": long}
 
 if __name__ == "__main__" and "--try" in sys.argv:       # quick look at chosen settings
     warnings.simplefilter("ignore")
-    variants = eval(sys.argv[2])
+    variants = json.loads(sys.argv[2])
     with Pool(4) as pool:
         got = {k: summary(v) for k, v in cases(pool, {str(v): v for v in variants}, range(94000, 94000 + int(sys.argv[3])), int(sys.argv[4])).items()}
     for i, k in enumerate(got):

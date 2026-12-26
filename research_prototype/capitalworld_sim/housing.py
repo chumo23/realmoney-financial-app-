@@ -71,8 +71,13 @@ class HousingParams(EquityParams):
     savings_gap: float = 0.005        # ADAPTED: savings rate below the policy rate
     home_weight: float = 0.35         # share of the capital needed for a business loan, Basel II weight
     # ADAPTED: missed payments and leaving
-    patience: int = 6                 # missed payments before the bank takes the home
+    patience: int = 12                # missed payments before the bank takes the home
     rent_patience: int = 2
+    try_selling: int = 3              # missed payments before the owner tries to sell, if the price would clear the loan
+    forced_discount: float = 0.27     # price cut on homes the bank sells, Campbell and others (2011)
+    crisis: float = 0.05              # ADAPTED: yearly chance of a personal crisis such as illness or divorce
+    crisis_cost: float = 0.8         # ADAPTED: share of income it takes while it lasts, and of money at hand and savings at the start
+    crisis_months: tuple = (6, 24)
     leave_years: float = 50.0         # average time until a new household takes the place of an old one
     save_share: float = 0.10          # ADAPTED: income that households without their own home set aside for one
     save_target: float = 0.2          # ADAPTED: share of the wanted price they aim to hold
@@ -457,6 +462,27 @@ class HousingEconomy(ShareEconomy):
             self._learn(self.rents_now, self.base_rent, self.quality[k], rent)
         self.rent_level = float((self.rents_now * self.base_rent).sum() / self.base_rent.sum())
 
+    def _crises(self):
+        """Illness, divorce and the like take most of a household's income and money. Those who provide help,
+        care and services are paid, so nothing leaves the economy."""
+        p, rng, books = self.p, self.chance, self.accounts
+        self.trouble = np.maximum(self.trouble - 1, 0)
+        new = (rng.random(p.households) < p.crisis / 12) & (self.trouble == 0)
+        self.trouble[new] = rng.integers(p.crisis_months[0], p.crisis_months[1] + 1, int(new.sum()))
+        hit = self.trouble > 0
+        bill = np.floor(p.crisis_cost * np.where(new, books.households, np.maximum(self.earned, 0) * hit)).astype(np.int64)
+        bill = np.minimum(bill, books.households)
+        saved = np.floor(p.crisis_cost * books.savings * new).astype(np.int64)
+        total, others = int(saved.sum()), books.savings - saved      # paid from savings into the savings of others
+        if total and int(others.sum()):
+            got = np.floor(total * (others / int(others.sum()))).astype(np.int64)
+            got[int(others.argmax())] += total - int(got.sum())
+            books.home("crisis: savings", 0, got - saved)
+        paid = self._to_owners(int(bill.sum())) if bill.any() else np.zeros_like(bill)
+        books.home("crisis: costs", paid - bill)
+        self.crisis_change = np.where(hit, -p.crisis_cost * np.maximum(self.earned, 0), 0.0) + paid * float(
+            (p.crisis_cost * np.maximum(self.earned, 0) * hit).sum() / max(int(bill.sum()), 1))
+
     # --- payments -------------------------------------------------------------------
     def _pay_homes(self):
         p, books = self.p, self.accounts
@@ -506,13 +532,16 @@ class HousingEconomy(ShareEconomy):
         aside = np.floor(np.clip(np.minimum(p.save_share * self.year_income, want - books.savings), 0, books.households)).astype(np.int64) * ~settled
         # ADAPTED: savings mature as home loans are repaid, so the home market moves spending money between
         # households but does not drain it from the economy or pour new money into it.
-        due = self.from_hand + repaid + int(aside.sum())
+        due = self.from_hand + repaid + int(aside.sum()) + int(got.sum())
         out = np.floor(spare * min(due / max(float(spare.sum()), 1.0), 1.0)).astype(np.int64) - aside
-        books.home("savings interest", got, 0, 0, -int(got.sum()))
+        books.home("savings interest", 0, got, 0, -int(got.sum()))
         books.home("savings released", out, -out)
-        change += got - aside
-        self.home_change = change
+        change -= aside
+        self.home_change = change + self.crisis_change
         # The bank takes homes after too many missed payments.
+        for k in np.flatnonzero((self.missed == p.try_selling) & (self.owner >= 0) & (self.ask == 0)):
+            if self.home_price()[k] > books.mortgages[k]:
+                self._list(k)
         for k in np.flatnonzero((self.missed >= p.patience) & (self.owner >= 0)):
             self.former[k] = self.owner[k]
             if self.home[self.owner[k]] == k:
@@ -521,7 +550,7 @@ class HousingEconomy(ShareEconomy):
             if self.tenant[k] >= 0:
                 self.home[self.tenant[k]] = NOBODY
                 self._end_lease(k)
-            self._list(k)
+            self._list(k, -np.log(1 - p.forced_discount))
             self.rent_ask[k] = 0
             self.taken += 1
 
@@ -551,12 +580,15 @@ class HousingEconomy(ShareEconomy):
             self.open_homes()
             self.former = np.full(self.owner.size, 0)
             self.settled = np.zeros(p.households)
+            self.trouble = np.zeros(p.households, int)
         self.taken = self.losses = self.from_hand = 0
+        self.earned = self.last_income.copy()
         growth = self.growth = self.expected_growth()
         self._renew()
         self._sellers(growth)
         self._sell_homes(growth)
         self._let_homes()
+        self._crises()
         self._pay_homes()
         self.accounts.close_month()
         self.last_income = np.maximum(self.last_income + self.home_change, 0)

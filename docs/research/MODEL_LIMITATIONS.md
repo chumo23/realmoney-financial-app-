@@ -53,12 +53,13 @@
 
 ## Found by stage 4, homes and mortgages
 - **A home price boom does not lift the wider economy, by construction.** Money moves between households, but the rules stop the home market from adding much spending overall, and yearly home price changes show no link with output. Do not teach that a housing boom or crash causes a recession here.
-- **Prices react too strongly to supply**, about 4% for each 1% of homes. The UK estimate is about 2%.
-- **Mortgages are safer than in reality.** Borrowers almost never lose their home, because they use savings first. Do not teach that borrowing the maximum is safe.
+- **Prices react too strongly to supply**, about 5% for each 1% of homes. The UK estimate is about 2%.
+- **Unpaid home loans come from a simple rule.** Personal crises strike at random and do not depend on the economy. Their size was chosen so that arrears are near UK levels (0.89% here). Job loss adds little.
 - **More landlords do not make prices swing more**, unlike in the source model.
 - **Nobody builds homes**, and location does not exist. Rents barely respond to supply.
 - **Settings are British or hypothetical.** Malaysian loan rules, stamp duty and property gains tax are missing.
-- **Household purchases swing slightly more than output over 85 years** (1.04 times). They should swing less, and do when the home market is closed (0.91).
+- Household purchases swing 0.90 times as much as output over 85 years, after the repair.
+- **A long slump can feed on itself.** In one practice world prices fell while the interest rate was already zero, home prices dropped, debts grew heavier and unemployment reached 84%. Nothing in the model ends such a slump. None of the 100 final long worlds did this: 3 passed the 20% limit, and the worst reached 21%.
 
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.

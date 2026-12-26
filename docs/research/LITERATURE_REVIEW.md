@@ -90,6 +90,8 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 
 **Property.** A Bank of England model [BAPTISTA16] with 10,000 households produces booms and busts. They almost vanish when buyers stop projecting past price growth. It has no foreclosures. A later version [CARRO22] publishes its settings. US yearly price changes carry over at about 0.7 and partly reverse over five years, and three-year changes vary by about a fifth of the price [GLAGYO06]. A mortgage rate one point lower goes with prices 1.8% to 13% higher, depending on method and period [GLAGOTGYO13]. UK government estimates say 1% more homes lower prices by about 2% [GLEESON23]. No comparable Malaysian estimate was found.
 
+**Why home loans fail.** Life events such as job loss, illness or divorce are needed for about 94% of US defaults on homes worth less than the loan [GANNOE23]. Defaulters have little cash: a median of about $500, against more than $6,000 for all households in the survey [GERARDI18]. Foreclosed homes sell for about 27% less [CAMGIGPAT11].
+
 **Contagion.** Better-connected banks share small losses, but a rare failure can then spread widely [GAIKAP10].
 
 **How to judge such models.** Matching known patterns is a minimum and does not prove the mechanism is right [FAGIOLO19]. The field's leading survey says that estimating large economic agent-based models "is in its infancy" [AXTFAR25].

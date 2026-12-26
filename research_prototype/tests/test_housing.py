@@ -81,3 +81,13 @@ def test_bank_takes_home_after_missed_payments_and_bears_the_loss():
     assert e._transfer(k, buyer, 10**6, False)
     assert e.losses == debt - 10**6 and b.equity == equity - e.losses
     b.close_month()
+
+
+def test_crises_and_savings_interest_move_no_net_money():
+    e = HousingEconomy(HousingParams(homes_open=36, crisis=0.5), 6).run(60)
+    books = e.accounts
+    cash, saved = int(books.households.sum()), int(books.savings.sum())
+    e._crises()
+    assert (e.trouble > 0).any()
+    assert int(books.households.sum()) == cash and int(books.savings.sum()) == saved
+    assert books.households.min() >= 0 and books.savings.min() >= 0

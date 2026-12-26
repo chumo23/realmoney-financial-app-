@@ -3,7 +3,7 @@
 import uuid
 from datetime import date, timedelta
 
-from finance import ledger, plans
+from finance import ledger, plans, records
 from finance.store import Store
 
 
@@ -13,10 +13,7 @@ def fill(store: Store, today: date | None = None) -> None:
     start = (first - timedelta(days=80)).replace(day=1)
     with store.write() as con:
         def account(name: str, kind: str, opening: int) -> int:
-            key = con.execute("INSERT INTO account (name, type) VALUES (?, ?)", (name, kind)).lastrowid
-            ledger.add(con, {"kind": "opening", "date": start.isoformat(), "amount_sen": opening,
-                             "account_id": key}, today)
-            return key
+            return records.add_account(con, name, kind, opening, start.isoformat(), today)
 
         bank = account("Bank A", "bank", 250_000)
         wallet = account("E-wallet", "ewallet", 5_000)
@@ -26,8 +23,7 @@ def fill(store: Store, today: date | None = None) -> None:
         savings = account("Savings", "savings", 300_000)
         category = {(r["kind"], r["name"]): r["id"] for r in con.execute("SELECT * FROM category")}
         for name, limit in (("Food", 60_000), ("Transport", 25_000), ("Utilities", 24_000)):
-            con.execute("INSERT INTO budget VALUES (?, ?, ?)",
-                        (category["expense", name], start.isoformat()[:7], limit))
+            records.set_limit(con, category["expense", name], start.isoformat()[:7], limit)
 
         def add(when: date, kind: str, sen: int, source: int, note: str = "", name: str = "", **more) -> str | None:
             if when > today:

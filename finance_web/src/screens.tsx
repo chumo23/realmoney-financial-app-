@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import {
 	type Account,
 	type BudgetRow,
@@ -31,6 +31,7 @@ import {
 	Problem,
 	shade,
 } from "./parts";
+import { PhoneSettings } from "./phone";
 
 type Change = { target: HTMLInputElement & HTMLSelectElement };
 type Submit = { preventDefault: () => void };
@@ -961,7 +962,8 @@ function Restore({ onSaved }: { onSaved: (m: string) => void }) {
 			<h2>Restore</h2>
 			<p>
 				Replaces everything in the app with a backup. The backup is checked
-				first, and nothing changes if it fails.
+				first, and nothing changes if it fails. A paired phone is removed, so
+				pair it again afterwards.
 			</p>
 			<form onSubmit={save}>
 				<Field label="Backup file">
@@ -1038,15 +1040,33 @@ function Erase({ onSaved }: { onSaved: (m: string) => void }) {
 	);
 }
 
-export function Settings({ setup, onSaved }: ScreenProps) {
+export function Settings({
+	setup,
+	onSaved,
+	own,
+}: ScreenProps & { own?: ReactNode }) {
 	return (
 		<div className="settings-columns">
+			{own}
 			<Categories setup={setup} onSaved={onSaved} />
-			<div>
-				<Backup today={setup.today} onSaved={onSaved} />
-				<Restore onSaved={onSaved} />
-				<Erase onSaved={onSaved} />
-			</div>
+			{own ? null : <OnThisPc today={setup.today} onSaved={onSaved} />}
+		</div>
+	);
+}
+
+function OnThisPc({
+	today,
+	onSaved,
+}: {
+	today: string;
+	onSaved: (m: string) => void;
+}) {
+	return (
+		<div>
+			<PhoneSettings onSaved={onSaved} />
+			<Backup today={today} onSaved={onSaved} />
+			<Restore onSaved={onSaved} />
+			<Erase onSaved={onSaved} />
 		</div>
 	);
 }

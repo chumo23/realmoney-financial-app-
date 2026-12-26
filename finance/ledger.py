@@ -2,9 +2,10 @@
 
 import uuid
 from collections import defaultdict
-from datetime import UTC, date, datetime
+from datetime import date
 from typing import Any
 
+from finance import changes
 from finance.errors import UserError
 
 MAX_SEN = 10**12
@@ -59,14 +60,22 @@ def _post(con: Any, entry: dict[str, Any], role: str, version: int) -> None:
         )
 
 
-def _record(con: Any, entry: dict[str, Any], old: dict[str, Any] | None, deleted: bool = False) -> None:
-    version = old["version"] + 1 if old else 1
+def _record(con: Any, entry: dict[str, Any], deleted: bool = False) -> None:
+    at = changes.now()
+    put(con, entry, deleted, at)
+    changes.write(con, "entry", entry["entry_id"], changes.outward(con, entry), deleted, at)
+
+
+def put(con: Any, entry: dict[str, Any], deleted: bool, at: str) -> None:
+    """Add the next version and its postings. Earlier ones are never changed."""
+    old = current(con, entry["entry_id"])
+    newest = con.execute("SELECT MAX(version) FROM entry_version WHERE entry_id = ?", (entry["entry_id"],))
+    version = (newest.fetchone()[0] or 0) + 1
     con.execute(
         "INSERT INTO entry_version (entry_id, version, deleted, recorded_at, kind, date, amount_sen, "
         "account_id, to_account_id, category_id, fee_sen, refund_of, note) "
         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-        (entry["entry_id"], version, int(deleted), datetime.now(UTC).isoformat(timespec="seconds"),
-         *(entry[f] for f in FIELDS)),
+        (entry["entry_id"], version, int(deleted), at, *(entry[f] for f in FIELDS)),
     )
     if old:
         _post(con, old, "reverse", version)
@@ -175,7 +184,7 @@ def add(con: Any, data: dict[str, Any], today: date, entry_id: str | None = None
     existing = con.execute("SELECT 1 FROM entry_version WHERE entry_id = ?", (entry_id,)).fetchone()
     if existing:  # the same form was sent twice
         return entry_id
-    _record(con, validate(con, entry, None, today), None)
+    _record(con, validate(con, entry, None, today))
     return entry_id
 
 
@@ -210,10 +219,10 @@ def edit(con: Any, entry_id: str, version: int, data: dict[str, Any], today: dat
             raise UserError("The amount cannot be less than what was refunded.")
         if entry["date"] > min(r["date"] for r in refunds):
             raise UserError("The purchase cannot be dated after its refund.")
-    _record(con, entry, old)
+    _record(con, entry)
     if entry["category_id"] != old["category_id"]:
         for refund in refunds:  # a refund always follows its purchase's category
-            _record(con, {**refund, "category_id": entry["category_id"]}, refund)
+            _record(con, {**refund, "category_id": entry["category_id"]})
 
 
 def delete(con: Any, entry_id: str, version: int) -> None:
@@ -222,7 +231,7 @@ def delete(con: Any, entry_id: str, version: int) -> None:
         raise UserError("Change the opening balance instead of deleting it.")
     if refunds_of(con, entry_id):
         raise UserError("Delete the refunds first. They belong to this expense.")
-    _record(con, old, old, deleted=True)
+    _record(con, old, deleted=True)
 
 
 def balances(con: Any) -> dict[int, int]:

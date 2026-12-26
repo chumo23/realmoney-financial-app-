@@ -1,0 +1,11 @@
+{
+	"appId": "local.capitalworld.realmoney",
+	"appName": "Real money",
+	"webDir": "dist",
+	"loggingBehavior": "none",
+	"android": { "backgroundColor": "#101416", "webContentsDebuggingEnabled": false },
+	"plugins": {
+		"SystemBars": { "style": "DARK" },
+		"CapacitorSQLite": { "androidIsEncryption": true, "androidBiometric": { "biometricAuth": false } }
+	}
+}

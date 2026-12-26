@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
-from finance import ledger, plans, reports
+from finance import ledger, merge, plans, records, reports
 from finance.api import create_app
 from finance.demo import fill
 from finance.errors import UserError
@@ -42,9 +42,7 @@ class Book:
         self.categories = {(r["kind"], r["name"]): r["id"] for r in con.execute("SELECT * FROM category")}
 
     def account(self, name, kind="bank", opening=0, start="2026-01-01"):
-        key = self.con.execute("INSERT INTO account (name, type) VALUES (?, ?)", (name, kind)).lastrowid
-        self.add("opening", opening, key, start)
-        return key
+        return records.add_account(self.con, name, kind, opening, start, TODAY)
 
     def add(self, kind, sen, account, when="2026-12-01", category=None, **more):
         side = "income" if kind == "income" else "expense"
@@ -73,7 +71,7 @@ class Book:
 def book(store):
     with store.write() as con:
         yield Book(con)
-        ledger.verify(con)
+        merge.verify(con)
 
 
 # Every row of the plan's recording table.
@@ -405,30 +403,57 @@ def test_tampered_backup_is_refused(store, tmp_path):
         store.restore(copy, PASSPHRASE)
 
 
-def as_version_1(path, key):
-    """Turn a file into what the first version of the app wrote."""
+def as_older(path, key, version):
+    """Turn a file into what an earlier version of the app wrote."""
     con = sql.connect(str(path))
     con.execute(f"PRAGMA key = {key}")
-    for kind in ("view", "table"):
-        for name in ("plan", "skip", "goal"):
-            con.execute(f"DROP {kind} IF EXISTS {'current_' + name if kind == 'view' else name + '_version'}")
-    con.execute("PRAGMA user_version = 1")
+    for table in ("account", "category"):
+        con.execute(f"DROP INDEX IF EXISTS {table}_uid")
+        con.execute(f"ALTER TABLE {table} DROP COLUMN uid")
+    con.execute("DROP TABLE change")
+    con.execute("DROP TABLE IF EXISTS meta")
+    if version == 1:
+        for kind in ("view", "table"):
+            for name in ("plan", "skip", "goal"):
+                con.execute(f"DROP {kind} IF EXISTS {'current_' + name if kind == 'view' else name + '_version'}")
+    con.execute(f"PRAGMA user_version = {version}")
     con.commit()
     con.close()
 
 
-def without_plans(records):
-    return {t: rows for t, rows in records.items() if TABLES[t] == 1}
+def of_version(records, version):
+    return {t: [row[:5] if t == "account" else row[:4] if t == "category" else row for row in rows]
+            for t, rows in records.items() if TABLES[t] <= version}
+
+
+def test_records_from_the_second_version_keep_everything_and_gain_the_list_of_changes(store):
+    fill(store, TODAY)
+    with store.write() as con:
+        book = Book(con)
+        lunch = con.execute("SELECT entry_id FROM current_entry WHERE note = 'Lunch' LIMIT 1").fetchone()[0]
+        book.edit(lunch, amount_sen=99)
+        book.delete(lunch)
+        plan = plans.overview(con, TODAY)["due"][0]
+        plans.skip(con, plan["plan_id"], plan["due"])
+        plans.unskip(con, plan["plan_id"], plan["due"])
+    before = dump(store)
+    as_older(store.path, f"\"x'{store._keys.get()}'\"", 2)
+    upgraded = Store(store.folder, store._keys)
+    assert of_version(dump(upgraded), 2) == of_version(before, 2)
+    with upgraded.read() as con:
+        merge.verify(con)
+        assert [v["deleted"] for v in merge.history(con, lunch)] == [1, 0, 0]
+        assert merge.to_check(con) == []
 
 
 def test_records_from_the_first_version_are_upgraded_without_loss(store):
     fill(store, TODAY)
     before = dump(store)
-    as_version_1(store.path, f"\"x'{store._keys.get()}'\"")
+    as_older(store.path, f"\"x'{store._keys.get()}'\"", 1)
     old = store.path.read_bytes()
     upgraded = Store(store.folder, store._keys)
     after = dump(upgraded)
-    assert without_plans(after) == without_plans(before)
+    assert of_version(after, 1) == of_version(before, 1)
     assert after["plan_version"] == after["goal_version"] == []
     assert upgraded.older.read_bytes() == old
     fill_plan(upgraded)
@@ -443,11 +468,12 @@ def fill_plan(store):
         plans.save_plan(con, str(uuid.uuid4()), 0, planned(bank, food), TODAY)
 
 
-def test_an_upgrade_that_fails_leaves_the_records_as_they_were(store, monkeypatch):
+@pytest.mark.parametrize("version", [1, 2])
+def test_an_upgrade_that_fails_leaves_the_records_as_they_were(store, monkeypatch, version):
     fill(store, TODAY)
-    as_version_1(store.path, f"\"x'{store._keys.get()}'\"")
+    as_older(store.path, f"\"x'{store._keys.get()}'\"", version)
     old = store.path.read_bytes()
-    monkeypatch.setitem(UPGRADES, 1, UPGRADES[1] + "CREATE TABLE plan_version (id);")
+    monkeypatch.setitem(UPGRADES, version, UPGRADES[version] + "CREATE TABLE plan_version (id);")
     with pytest.raises(sql.DatabaseError):
         Store(store.folder, store._keys)
     assert store.path.read_bytes() == old
@@ -459,10 +485,10 @@ def test_backup_from_the_first_version_restores(store, tmp_path):
     fill(store, TODAY)
     copy = tmp_path / "copy.db"
     store.backup(copy, PASSPHRASE)
-    as_version_1(copy, f"'{PASSPHRASE}'")
+    as_older(copy, f"'{PASSPHRASE}'", 1)
     before = dump(store)
     store.restore(copy, PASSPHRASE)
-    assert without_plans(dump(store)) == without_plans(before)
+    assert of_version(dump(store), 1) == of_version(before, 1)
     assert dump(store)["plan_version"] == []
 
 

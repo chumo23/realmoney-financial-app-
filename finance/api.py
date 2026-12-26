@@ -15,9 +15,10 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
-from finance import ledger, plans, reports
+from finance import ledger, merge, plans, records, reports
 from finance.errors import UserError
-from finance.store import Store, sql
+from finance.phone import Phone
+from finance.store import Store
 
 log = logging.getLogger("finance")
 # Windows takes file types from the registry, where another program may have changed them.
@@ -125,6 +126,15 @@ class Goal(Body):
     finished: bool = False
 
 
+class Answer(Body):
+    key: Annotated[str, StringConstraints(max_length=500)]
+    keep: str | None = None
+
+
+class Decision(Body):
+    allow: bool
+
+
 class Passphrase(Body):
     passphrase: Annotated[str, StringConstraints(max_length=1000)]
 
@@ -134,8 +144,10 @@ class Erase(Body):
 
 
 def create_app(
-    store: Store, token: str, port: int, web: Path | None = None, today: Callable[[], date] = date.today
+    store: Store, token: str, port: int, web: Path | None = None, today: Callable[[], date] = date.today,
+    phone: Phone | None = None,
 ) -> FastAPI:
+    link = phone or Phone(store)
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     host = f"127.0.0.1:{port}"
 
@@ -166,13 +178,6 @@ def create_app(
     def invalid(_: Request, __: RequestValidationError) -> JSONResponse:
         return JSONResponse({"error": "Check the form. Something is missing or not valid."}, 422)
 
-    def rename(con: Any, statement: str, values: tuple[Any, ...]) -> None:
-        try:
-            if con.execute(statement, values).rowcount == 0:
-                raise UserError("That item no longer exists.", 404)
-        except sql.IntegrityError:
-            raise UserError("That name is already used.") from None
-
     @app.get("/api/setup")
     def setup() -> dict[str, Any]:
         with store.read() as con:
@@ -191,26 +196,12 @@ def create_app(
     @app.post("/api/accounts")
     def add_account(body: NewAccount) -> dict[str, int]:
         with store.write() as con:
-            try:
-                account = con.execute(
-                    "INSERT INTO account (name, type) VALUES (?, ?)", (body.name, body.type)
-                ).lastrowid
-            except sql.IntegrityError:
-                raise UserError("That name is already used.") from None
-            ledger.add(
-                con,
-                {"kind": "opening", "date": body.date, "amount_sen": body.opening_sen, "account_id": account},
-                today(),
-            )
-        return {"id": account}
+            return {"id": records.add_account(con, body.name, body.type, body.opening_sen, body.date, today())}
 
     @app.put("/api/accounts/{account_id}")
     def change_account(account_id: int, body: AccountChange) -> None:
         with store.write() as con:
-            if body.archived and ledger.balances(con).get(account_id, 0):
-                raise UserError("Bring the balance to zero before closing this account.")
-            rename(con, "UPDATE account SET name = ?, archived = ? WHERE id = ?",
-                   (body.name, body.archived, account_id))
+            records.change(con, "account", account_id, body.name, body.archived)
 
     @app.post("/api/accounts/{account_id}/balance")
     def set_balance(account_id: int, body: Balance) -> None:
@@ -220,13 +211,12 @@ def create_app(
     @app.post("/api/categories")
     def add_category(body: NewCategory) -> None:
         with store.write() as con:
-            rename(con, "INSERT INTO category (name, kind) VALUES (?, ?)", (body.name, body.kind))
+            records.add_category(con, body.name, body.kind)
 
     @app.put("/api/categories/{category_id}")
     def change_category(category_id: int, body: CategoryChange) -> None:
         with store.write() as con:
-            rename(con, "UPDATE category SET name = ?, archived = ? WHERE id = ?",
-                   (body.name, body.archived, category_id))
+            records.change(con, "category", category_id, body.name, body.archived)
 
     @app.get("/api/entries")
     def list_entries(
@@ -258,10 +248,7 @@ def create_app(
     @app.get("/api/entries/{entry_id}/versions")
     def versions(entry_id: str) -> list[dict[str, Any]]:
         with store.read() as con:
-            rows = con.execute(
-                "SELECT * FROM entry_version WHERE entry_id = ? ORDER BY version DESC", (entry_id,)
-            )
-            return [dict(r) for r in rows]
+            return merge.history(con, entry_id)
 
     @app.get("/api/months")
     def months(year: Annotated[int, Field(ge=1950, le=9998)]) -> list[dict[str, Any]]:
@@ -286,13 +273,7 @@ def create_app(
     @app.put("/api/budgets/{category_id}")
     def set_budget(category_id: int, body: Limit) -> None:
         with store.write() as con:
-            found = con.execute("SELECT kind FROM category WHERE id = ?", (category_id,)).fetchone()
-            if found is None or found["kind"] != "expense":
-                raise UserError("Budgets are for expense categories.")
-            con.execute(
-                "INSERT INTO budget VALUES (?, ?, ?) ON CONFLICT DO UPDATE SET limit_sen = excluded.limit_sen",
-                (category_id, body.month, body.limit_sen),
-            )
+            records.set_limit(con, category_id, body.month, body.limit_sen)
 
     @app.get("/api/plans")
     def list_plans() -> dict[str, Any]:
@@ -335,6 +316,36 @@ def create_app(
         with store.write() as con:
             plans.remove(con, "goal", goal_id, version)
 
+    @app.get("/api/checks")
+    def checks() -> list[dict[str, Any]]:
+        with store.read() as con:
+            return merge.to_check(con)
+
+    @app.post("/api/checks")
+    def answer(body: Answer) -> None:
+        with store.write() as con:
+            merge.answer(con, body.key, body.keep)
+
+    @app.get("/api/phone")
+    def phone_status() -> dict[str, Any]:
+        return link.status()
+
+    @app.post("/api/phone/offer")
+    def pair_phone() -> None:
+        link.start_pairing()
+
+    @app.delete("/api/phone/offer")
+    def stop_pairing() -> None:
+        link.cancel()
+
+    @app.post("/api/phone/decide")
+    def decide(body: Decision) -> None:
+        link.decide(body.allow)
+
+    @app.delete("/api/phone")
+    def remove_phone() -> None:
+        link.remove()
+
     @app.post("/api/backup")
     def backup(body: Passphrase) -> Response:
         with tempfile.TemporaryDirectory(dir=store.folder) as folder:
@@ -365,11 +376,15 @@ def create_app(
         with tempfile.TemporaryDirectory(dir=store.folder) as folder:
             source = Path(folder) / "upload.db"
             source.write_bytes(content)
-            store.restore(source, passphrase)
+            with link.lock:  # a sync under way finishes first
+                store.restore(source, passphrase)
+        link.cancel()  # a phone would bring the replaced records straight back, so it has to be paired again
 
     @app.post("/api/erase")
     def erase(_: Erase) -> None:
-        store.erase()
+        with link.lock:
+            store.erase()
+        link.cancel()
 
     if web is not None:
         app.mount("/", StaticFiles(directory=web, html=True))

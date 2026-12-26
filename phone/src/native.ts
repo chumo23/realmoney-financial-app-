@@ -113,6 +113,14 @@ async function open(): Promise<Files> {
 	};
 }
 
+// The phone's Back button: close an open form, else go back a screen, else leave the app.
+App.addListener("backButton", ({ canGoBack }) => {
+	const form = [...document.querySelectorAll("dialog[open]")].pop();
+	if (form) form.dispatchEvent(new Event("cancel", { cancelable: true }));
+	else if (canGoBack) history.back();
+	else App.minimizeApp();
+});
+
 export const native: Native = {
 	locked: async () => (await BiometricAuth.checkBiometry()).deviceIsSecure,
 	unlock: () =>

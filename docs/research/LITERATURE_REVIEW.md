@@ -88,7 +88,7 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 
 **Money moving prices.** One study estimates that a dollar put into the whole market adds about five dollars to its value, and about one for a single share [GABKOI21]. Trading costs rise when dealers lose money or hold large positions [COMFOR10].
 
-**Property.** A Bank of England model [BAPTISTA16] with 10,000 households produces booms and busts. They almost vanish when buyers stop projecting past price growth. It has no foreclosures.
+**Property.** A Bank of England model [BAPTISTA16] with 10,000 households produces booms and busts. They almost vanish when buyers stop projecting past price growth. It has no foreclosures. A later version [CARRO22] publishes its settings. US yearly price changes carry over at about 0.7 and partly reverse over five years, and three-year changes vary by about a fifth of the price [GLAGYO06]. A mortgage rate one point lower goes with prices 1.8% to 13% higher, depending on method and period [GLAGOTGYO13]. UK government estimates say 1% more homes lower prices by about 2% [GLEESON23]. No comparable Malaysian estimate was found.
 
 **Contagion.** Better-connected banks share small losses, but a rare failure can then spread widely [GAIKAP10].
 

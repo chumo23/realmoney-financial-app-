@@ -235,7 +235,7 @@ class CreditEconomy(Economy):
         leverage = np.clip(after / np.maximum(self._worth() + after, 1), 0, 1)
         leverage = np.where(self._worth() <= 0, 1, leverage)
         odds = self.failure_odds(leverage)
-        room = np.floor(p.risk_limit * max(books.equity, 0) / odds - books.loans)
+        room = np.floor(p.risk_limit * max(books.equity - self.home_capital(), 0) / odds - books.loans)
         lent = np.clip(need, 0, np.maximum(room, 0)).astype(np.int64)
         new = loan_rate(self.policy / 12, p.repay, p.loan_markup, 1 / odds)
         self.rates = np.where(lent > 0, (self.rates * books.loans + new * lent) / np.maximum(books.loans + lent, 1), self.rates)
@@ -321,7 +321,7 @@ class CreditEconomy(Economy):
         self.dividend = dividend
         # The bank pays out everything above its capital target, bond interest included.
         # While it turns borrowers away for lack of capital, it keeps its profit instead.
-        extra = books.equity - int(p.bank_capital * int(books.loans.sum())) if self.refused == 0 or not p.credit else 0
+        extra = books.equity - self.home_capital() - int(p.bank_capital * int(books.loans.sum())) if self.refused == 0 or not p.credit else 0
         if extra > 0:
             bank_share = self._to_owners(extra)
             books.post("bank dividend", bank_share, equity=-extra)
@@ -333,6 +333,10 @@ class CreditEconomy(Economy):
         self.reserve = np.where(has_job, np.maximum(self.reserve, gross),
                                 np.round(self.reserve * (1 - p.reservation_cut))).astype(np.int64)
         self._failures()
+
+    def home_capital(self):
+        """Equity the bank holds against home loans. There are none before stage 4."""
+        return 0
 
     def _to_owners(self, pot):
         """Split an amount among households in proportion to deposits."""
@@ -390,7 +394,7 @@ class CreditEconomy(Economy):
                 crew = np.flatnonzero(self.employer == f)
                 self.employer[crew[self.rng.random(crew.size) < p.layoffs]] = -1
             self.rates[f] = self.policy / 12 * p.loan_markup
-        floor = int(p.bank_capital * int(books.loans.sum()) / 4)
+        floor = int((p.bank_capital * int(books.loans.sum()) + self.home_capital()) / 4)
         if books.equity < floor:
             self.bailout = floor - books.equity
             books.post("bank rescue", equity=self.bailout, debt=self.bailout)

@@ -1,0 +1,4609 @@
+{
+ "accounts": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "extreme": {
+  "home prices halved": {
+   "finite": 1.0,
+   "largest_month_pct": 24.489906297720555,
+   "unemployment_peak": 0.09774999999999998,
+   "unemployment_last_year": 0.04552083333333336,
+   "price_after_10_years": 1.7139565792943667,
+   "taken": 0.0,
+   "losses_pct_income": 0.0,
+   "most_arrears_pct": 0.0
+  },
+  "home prices halved, risky loans": {
+   "finite": 1.0,
+   "largest_month_pct": 29.633856514176575,
+   "unemployment_peak": 0.09599999999999997,
+   "unemployment_last_year": 0.025520833333333354,
+   "price_after_10_years": 1.5899900762132844,
+   "taken": 0.0,
+   "losses_pct_income": 0.0,
+   "most_arrears_pct": 0.034818941504178275
+  },
+  "home prices five times": {
+   "finite": 1.0,
+   "largest_month_pct": 65.91943078288966,
+   "unemployment_peak": 0.11699999999999999,
+   "unemployment_last_year": 0.04962500000000001,
+   "price_after_10_years": 0.24441142972134464,
+   "taken": 0.0,
+   "losses_pct_income": 0.0,
+   "most_arrears_pct": 0.0
+  },
+  "policy rate 20%": {
+   "finite": 1.0,
+   "largest_month_pct": 14.0658619574682,
+   "unemployment_peak": 0.15325000000000003,
+   "unemployment_last_year": 0.08522916666666668,
+   "price_after_10_years": 0.9179410794739475,
+   "taken": 30.0,
+   "losses_pct_income": 3.729129851601065,
+   "most_arrears_pct": 4.391491405358027
+  },
+  "half of deposits gone": {
+   "finite": 1.0,
+   "largest_month_pct": 15.719445615329041,
+   "unemployment_peak": 0.6194999999999999,
+   "unemployment_last_year": 0.24341666666666673,
+   "price_after_10_years": 0.7818581171332727,
+   "taken": 55.5,
+   "losses_pct_income": 11.746277417688841,
+   "most_arrears_pct": 4.6796887331605586
+  },
+  "landlords all sell": {
+   "finite": 1.0,
+   "largest_month_pct": 20.16900417553082,
+   "unemployment_peak": 0.09374999999999997,
+   "unemployment_last_year": 0.015583333333333348,
+   "price_after_10_years": 0.9279185641002117,
+   "taken": 0.0,
+   "losses_pct_income": 0.0,
+   "most_arrears_pct": 0.0
+  }
+ },
+ "homes": {
+  "worlds": 40,
+  "stable": 40,
+  "errors": [],
+  "most_unemployment": [
+   0.0964,
+   0.1038,
+   0.1112
+  ],
+  "unemployment": [
+   0.0226,
+   0.0236,
+   0.0246
+  ],
+  "inflation": [
+   0.108,
+   0.1441,
+   0.1802
+  ],
+  "output_swing_pct": [
+   1.5888,
+   1.6572,
+   1.7256
+  ],
+  "investment_ratio": [
+   5.423,
+   5.6396,
+   5.8561
+  ],
+  "consumption_ratio": [
+   0.9074,
+   0.9515,
+   0.9956
+  ],
+  "price_to_income": [
+   6.1401,
+   6.1625,
+   6.1849
+  ],
+  "yearly_swing": [
+   0.1146,
+   0.1235,
+   0.1325
+  ],
+  "momentum": [
+   0.273,
+   0.3089,
+   0.3449
+  ],
+  "three_year_swing": [
+   0.209,
+   0.2298,
+   0.2506
+  ],
+  "five_year_link": [
+   -0.798,
+   -0.7596,
+   -0.7212
+  ],
+  "level": [
+   -20.6205,
+   -20.5999,
+   -20.5793
+  ],
+  "yearly_sales": [
+   0.0667,
+   0.0675,
+   0.0682
+  ],
+  "months_listed": [
+   7.8313,
+   8.072,
+   8.3127
+  ],
+  "own": [
+   0.7991,
+   0.8049,
+   0.8108
+  ],
+  "rent": [
+   0.1314,
+   0.137,
+   0.1425
+  ],
+  "without_home": [
+   0.0578,
+   0.0581,
+   0.0584
+  ],
+  "empty": [
+   0.0082,
+   0.0085,
+   0.0089
+  ],
+  "rent_yield": [
+   0.044,
+   0.0443,
+   0.0445
+  ],
+  "mortgages": [
+   1.4384,
+   1.4511,
+   1.4639
+  ],
+  "savings": [
+   1.3468,
+   1.3596,
+   1.3723
+  ],
+  "arrears_pct": [
+   0.0001,
+   0.0008,
+   0.0015
+  ],
+  "taken_per_1000_homes": [
+   0.0005,
+   0.0039,
+   0.0074
+  ],
+  "losses_pct_income": [
+   -0.0001,
+   0.0004,
+   0.0009
+  ],
+  "ltv": [
+   0.5444,
+   0.5478,
+   0.5511
+  ],
+  "lti": [
+   3.3294,
+   3.3596,
+   3.3897
+  ],
+  "output_link": [
+   -0.0271,
+   0.0173,
+   0.0616
+  ],
+  "rent_level": [
+   -20.7576,
+   -20.7356,
+   -20.7136
+  ],
+  "rows": [
+   {
+    "most_unemployment": 0.08199999999999996,
+    "unemployment": 0.017995833333333346,
+    "inflation": 0.21414744964801677,
+    "stable": true,
+    "output_swing_pct": 1.5459235282230797,
+    "investment_ratio": 5.326335300777258,
+    "consumption_ratio": 1.0416506775372294,
+    "price_to_income": 6.200518961143612,
+    "yearly_swing": 0.06822436428306544,
+    "momentum": 0.2299260228265466,
+    "three_year_swing": 0.11865694527666862,
+    "five_year_link": -0.6210819141686824,
+    "level": -20.587995142190152,
+    "yearly_sales": 0.06697368421052631,
+    "months_listed": 6.850572463058715,
+    "own": 0.8051250000000001,
+    "rent": 0.13687708333333332,
+    "without_home": 0.057997916666666594,
+    "empty": 0.008418859649122808,
+    "rent_yield": 0.043442357353824526,
+    "mortgages": 1.533847268768704,
+    "savings": 1.4449764259359341,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5679859861891645,
+    "lti": 3.5356264716333223,
+    "output_link": -0.10289212624145705,
+    "rent_level": -20.732887231096832
+   },
+   {
+    "most_unemployment": 0.08199999999999996,
+    "unemployment": 0.020927083333333353,
+    "inflation": 0.16203263691285064,
+    "stable": true,
+    "output_swing_pct": 1.3393439564790173,
+    "investment_ratio": 5.456381137646601,
+    "consumption_ratio": 0.8567543711144078,
+    "price_to_income": 6.2483679006312345,
+    "yearly_swing": 0.12886242667257466,
+    "momentum": 0.401504111506592,
+    "three_year_swing": 0.2266595044131642,
+    "five_year_link": -0.8275538919606388,
+    "level": -20.67497627070987,
+    "yearly_sales": 0.0665,
+    "months_listed": 8.009137788007148,
+    "own": 0.8034333333333333,
+    "rent": 0.13840416666666666,
+    "without_home": 0.058162500000000006,
+    "empty": 0.008592105263157896,
+    "rent_yield": 0.04338852592724038,
+    "mortgages": 1.4160375548894686,
+    "savings": 1.332130324111165,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5472591521644512,
+    "lti": 3.4063384018704133,
+    "output_link": 0.11437406451369796,
+    "rent_level": -20.829814848229084
+   },
+   {
+    "most_unemployment": 0.08299999999999996,
+    "unemployment": 0.019739583333333345,
+    "inflation": 0.23685756457604862,
+    "stable": true,
+    "output_swing_pct": 1.7381251861730138,
+    "investment_ratio": 5.551935199320855,
+    "consumption_ratio": 0.8257541090795493,
+    "price_to_income": 6.081946994129976,
+    "yearly_swing": 0.14910427542430857,
+    "momentum": 0.5754476327045693,
+    "three_year_swing": 0.3433113906529916,
+    "five_year_link": -0.9511236208877872,
+    "level": -20.658706411208605,
+    "yearly_sales": 0.064,
+    "months_listed": 8.601388124639444,
+    "own": 0.782725,
+    "rent": 0.15805625,
+    "without_home": 0.05921874999999999,
+    "empty": 0.009703947368421055,
+    "rent_yield": 0.04532518946590477,
+    "mortgages": 1.3871680298665423,
+    "savings": 1.3027447762362634,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5599822933827677,
+    "lti": 3.373564907690388,
+    "output_link": 0.05320530761817276,
+    "rent_level": -20.77892589958986
+   },
+   {
+    "most_unemployment": 0.09799999999999998,
+    "unemployment": 0.024235416666666686,
+    "inflation": 0.16882298509758528,
+    "stable": true,
+    "output_swing_pct": 1.6126632225587023,
+    "investment_ratio": 6.295359495153901,
+    "consumption_ratio": 1.309316169249744,
+    "price_to_income": 6.185628516747234,
+    "yearly_swing": 0.07670288466026255,
+    "momentum": 0.030446721314899873,
+    "three_year_swing": 0.11645614671502237,
+    "five_year_link": -0.6933110545923058,
+    "level": -20.664678981468494,
+    "yearly_sales": 0.0721842105263158,
+    "months_listed": 7.324084087868568,
+    "own": 0.8389687499999999,
+    "rent": 0.10475416666666669,
+    "without_home": 0.05627708333333338,
+    "empty": 0.006607456140350876,
+    "rent_yield": 0.04355442951059745,
+    "mortgages": 1.5073859540427497,
+    "savings": 1.4216224610961137,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5653134615047538,
+    "lti": 3.4784389210341393,
+    "output_link": -0.15384380579491105,
+    "rent_level": -20.806125018853827
+   },
+   {
+    "most_unemployment": 0.11199999999999999,
+    "unemployment": 0.02475416666666668,
+    "inflation": 0.19880120294707426,
+    "stable": true,
+    "output_swing_pct": 1.956020367643406,
+    "investment_ratio": 5.189856901318257,
+    "consumption_ratio": 0.9030279390967302,
+    "price_to_income": 6.129373763774319,
+    "yearly_swing": 0.123032895106892,
+    "momentum": 0.3486691379246034,
+    "three_year_swing": 0.24723933745768822,
+    "five_year_link": -0.706352130209346,
+    "level": -20.678333875393513,
+    "yearly_sales": 0.06744736842105263,
+    "months_listed": 8.703172692922276,
+    "own": 0.7896020833333334,
+    "rent": 0.15160416666666668,
+    "without_home": 0.05879374999999995,
+    "empty": 0.009256578947368423,
+    "rent_yield": 0.04455661305016571,
+    "mortgages": 1.4577606945730066,
+    "savings": 1.3711190258011758,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5403157989392423,
+    "lti": 3.2736497017551525,
+    "output_link": 0.10587270066082903,
+    "rent_level": -20.811008637015775
+   },
+   {
+    "most_unemployment": 0.07999999999999996,
+    "unemployment": 0.021847916666666686,
+    "inflation": 0.012800048273358608,
+    "stable": true,
+    "output_swing_pct": 1.7595980567589022,
+    "investment_ratio": 4.200429452686973,
+    "consumption_ratio": 0.9795697991961626,
+    "price_to_income": 6.095467580900733,
+    "yearly_swing": 0.12203306954999715,
+    "momentum": 0.33686922087740934,
+    "three_year_swing": 0.24000016298644086,
+    "five_year_link": -0.7676939695529633,
+    "level": -20.525578420079658,
+    "yearly_sales": 0.06913157894736842,
+    "months_listed": 8.214395606842029,
+    "own": 0.7966083333333334,
+    "rent": 0.14483749999999998,
+    "without_home": 0.05855416666666666,
+    "empty": 0.00900438596491228,
+    "rent_yield": 0.04508968661419679,
+    "mortgages": 1.4470961047407083,
+    "savings": 1.3490965983756804,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5618699442188504,
+    "lti": 3.439466984596361,
+    "output_link": 0.025319108617019043,
+    "rent_level": -20.643383580647924
+   },
+   {
+    "most_unemployment": 0.10599999999999998,
+    "unemployment": 0.025820833333333352,
+    "inflation": -0.054376165501898624,
+    "stable": true,
+    "output_swing_pct": 1.3874538073109821,
+    "investment_ratio": 6.380707446030649,
+    "consumption_ratio": 1.176435681724423,
+    "price_to_income": 6.166678526322031,
+    "yearly_swing": 0.15961731312925312,
+    "momentum": 0.16088929522178191,
+    "three_year_swing": 0.23812831317954086,
+    "five_year_link": -0.5998224015248089,
+    "level": -20.502044153519005,
+    "yearly_sales": 0.06636842105263158,
+    "months_listed": 8.372446004825218,
+    "own": 0.7781458333333334,
+    "rent": 0.16201458333333332,
+    "without_home": 0.05983958333333325,
+    "empty": 0.01035745614035088,
+    "rent_yield": 0.044377877054117706,
+    "mortgages": 1.4895529717389262,
+    "savings": 1.3849095470492137,
+    "arrears_pct": 0.004579333243477486,
+    "taken_per_1000_homes": 0.02631578947368421,
+    "losses_pct_income": 0.0,
+    "ltv": 0.559554504032826,
+    "lti": 3.4948956628610315,
+    "output_link": 0.08505297105267838,
+    "rent_level": -20.63371268899363
+   },
+   {
+    "most_unemployment": 0.10999999999999999,
+    "unemployment": 0.025635416666666678,
+    "inflation": 0.19699299409450308,
+    "stable": true,
+    "output_swing_pct": 1.8526223576997187,
+    "investment_ratio": 5.859072383443926,
+    "consumption_ratio": 0.9061214554269517,
+    "price_to_income": 6.187752586483566,
+    "yearly_swing": 0.08048283493169452,
+    "momentum": 0.30606227936823527,
+    "three_year_swing": 0.15469185716935538,
+    "five_year_link": -0.5865864560812929,
+    "level": -20.69780809663073,
+    "yearly_sales": 0.06755263157894736,
+    "months_listed": 7.22923913252715,
+    "own": 0.8174166666666666,
+    "rent": 0.12512083333333332,
+    "without_home": 0.05746250000000011,
+    "empty": 0.007855263157894737,
+    "rent_yield": 0.04389716888040651,
+    "mortgages": 1.4397708249076417,
+    "savings": 1.3557247054096677,
+    "arrears_pct": 0.0009710000032198965,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5448046165473936,
+    "lti": 3.3721020510320443,
+    "output_link": 0.20354701069189457,
+    "rent_level": -20.835832396351815
+   },
+   {
+    "most_unemployment": 0.09099999999999997,
+    "unemployment": 0.02262083333333335,
+    "inflation": 0.16018652550330992,
+    "stable": true,
+    "output_swing_pct": 1.3998640650538965,
+    "investment_ratio": 5.330554815311067,
+    "consumption_ratio": 1.0996455798557534,
+    "price_to_income": 6.149877102180314,
+    "yearly_swing": 0.1414052306773627,
+    "momentum": 0.4324728113562679,
+    "three_year_swing": 0.28583264175627593,
+    "five_year_link": -0.876352691554599,
+    "level": -20.660648193798064,
+    "yearly_sales": 0.06828947368421052,
+    "months_listed": 8.238217950360388,
+    "own": 0.80824375,
+    "rent": 0.13406041666666668,
+    "without_home": 0.05769583333333328,
+    "empty": 0.008100877192982458,
+    "rent_yield": 0.04421671618523776,
+    "mortgages": 1.4084298042409062,
+    "savings": 1.3190750202983101,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5268311967614918,
+    "lti": 3.1709165857203554,
+    "output_link": -0.08774049126027796,
+    "rent_level": -20.80097392778742
+   },
+   {
+    "most_unemployment": 0.07799999999999996,
+    "unemployment": 0.023102083333333353,
+    "inflation": 0.06128455867071748,
+    "stable": true,
+    "output_swing_pct": 1.3162650188523621,
+    "investment_ratio": 4.91110293611151,
+    "consumption_ratio": 0.9402509464615667,
+    "price_to_income": 6.254071366246359,
+    "yearly_swing": 0.144994575480261,
+    "momentum": 0.21815195829271755,
+    "three_year_swing": 0.23033934463736253,
+    "five_year_link": -0.7908452728653053,
+    "level": -20.473871502649256,
+    "yearly_sales": 0.06657894736842106,
+    "months_listed": 7.679654400446148,
+    "own": 0.7918541666666667,
+    "rent": 0.14906875,
+    "without_home": 0.05907708333333325,
+    "empty": 0.009554824561403512,
+    "rent_yield": 0.04336048428081428,
+    "mortgages": 1.4780981940694866,
+    "savings": 1.3835216903272454,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5407705404023985,
+    "lti": 3.354058333425451,
+    "output_link": 0.0958318922850383,
+    "rent_level": -20.627833569755317
+   },
+   {
+    "most_unemployment": 0.09799999999999998,
+    "unemployment": 0.02297916666666668,
+    "inflation": 0.004030639439417655,
+    "stable": true,
+    "output_swing_pct": 1.759638337452618,
+    "investment_ratio": 4.715844497906365,
+    "consumption_ratio": 0.9892193855349704,
+    "price_to_income": 6.180471483888136,
+    "yearly_swing": 0.12088181880462771,
+    "momentum": 0.3440562220761198,
+    "three_year_swing": 0.23452248626054956,
+    "five_year_link": -0.7495157288607003,
+    "level": -20.488353899778982,
+    "yearly_sales": 0.06605263157894736,
+    "months_listed": 8.439503474201135,
+    "own": 0.7817020833333334,
+    "rent": 0.1588375,
+    "without_home": 0.059460416666666654,
+    "empty": 0.009958333333333336,
+    "rent_yield": 0.04424825110240517,
+    "mortgages": 1.465507432312846,
+    "savings": 1.3645352745148709,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.537424094809728,
+    "lti": 3.3754216723035166,
+    "output_link": 0.352648695770133,
+    "rent_level": -20.624557275221584
+   },
+   {
+    "most_unemployment": 0.09799999999999998,
+    "unemployment": 0.02169791666666668,
+    "inflation": 0.12620217087095797,
+    "stable": true,
+    "output_swing_pct": 1.6023691992167604,
+    "investment_ratio": 4.698185475114928,
+    "consumption_ratio": 1.0533455214694256,
+    "price_to_income": 6.1184929519647575,
+    "yearly_swing": 0.14398421834768682,
+    "momentum": 0.38274704577114216,
+    "three_year_swing": 0.28762586834098863,
+    "five_year_link": -0.8349761617918237,
+    "level": -20.673325546436804,
+    "yearly_sales": 0.0679736842105263,
+    "months_listed": 9.036586330096316,
+    "own": 0.7925083333333334,
+    "rent": 0.14913125,
+    "without_home": 0.05836041666666664,
+    "empty": 0.008800438596491227,
+    "rent_yield": 0.04512804460396138,
+    "mortgages": 1.4616873481852939,
+    "savings": 1.3688538366049845,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5311945848634322,
+    "lti": 3.212674152483305,
+    "output_link": -0.06751478569265425,
+    "rent_level": -20.796694950170128
+   },
+   {
+    "most_unemployment": 0.07699999999999996,
+    "unemployment": 0.02215208333333335,
+    "inflation": 0.16509031718223635,
+    "stable": true,
+    "output_swing_pct": 1.3765164122603257,
+    "investment_ratio": 6.445955888503454,
+    "consumption_ratio": 1.1601437290081362,
+    "price_to_income": 6.215267561650719,
+    "yearly_swing": 0.14213901578014557,
+    "momentum": 0.3103176200239474,
+    "three_year_swing": 0.26806101907135,
+    "five_year_link": -0.6289089436313482,
+    "level": -20.58969903319254,
+    "yearly_sales": 0.068,
+    "months_listed": 8.95323770301942,
+    "own": 0.7889812500000001,
+    "rent": 0.15212916666666665,
+    "without_home": 0.05888958333333327,
+    "empty": 0.00935745614035088,
+    "rent_yield": 0.043899887547825006,
+    "mortgages": 1.4548038476155412,
+    "savings": 1.3655897488897466,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5464985316707325,
+    "lti": 3.347514741416924,
+    "output_link": 0.2890681529727129,
+    "rent_level": -20.73778734077158
+   },
+   {
+    "most_unemployment": 0.10399999999999998,
+    "unemployment": 0.023289583333333346,
+    "inflation": 0.17597365363606376,
+    "stable": true,
+    "output_swing_pct": 1.4345839262755284,
+    "investment_ratio": 5.332902247068767,
+    "consumption_ratio": 0.9838794659748129,
+    "price_to_income": 6.156649021005616,
+    "yearly_swing": 0.13104185828379109,
+    "momentum": 0.23824533809396894,
+    "three_year_swing": 0.1874054729605222,
+    "five_year_link": -0.7426846569090458,
+    "level": -20.644365756061937,
+    "yearly_sales": 0.07052631578947369,
+    "months_listed": 7.5045395560726185,
+    "own": 0.81530625,
+    "rent": 0.12715208333333333,
+    "without_home": 0.05754166666666666,
+    "empty": 0.00793859649122807,
+    "rent_yield": 0.04378594215164544,
+    "mortgages": 1.4942464414324068,
+    "savings": 1.4072317061071353,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5587170900289805,
+    "lti": 3.443668227357475,
+    "output_link": 0.02951924779543822,
+    "rent_level": -20.784904291881812
+   },
+   {
+    "most_unemployment": 0.15000000000000002,
+    "unemployment": 0.024439583333333344,
+    "inflation": 0.30723764321076663,
+    "stable": true,
+    "output_swing_pct": 1.8078519437655607,
+    "investment_ratio": 5.173017154576313,
+    "consumption_ratio": 0.9065043582481571,
+    "price_to_income": 6.148916164825883,
+    "yearly_swing": 0.19569320658834735,
+    "momentum": 0.45156540324306477,
+    "three_year_swing": 0.4013517453109413,
+    "five_year_link": -0.786927276117684,
+    "level": -20.6121235424065,
+    "yearly_sales": 0.06505263157894738,
+    "months_listed": 9.855786311449224,
+    "own": 0.8247583333333334,
+    "rent": 0.11814583333333334,
+    "without_home": 0.05709583333333329,
+    "empty": 0.007469298245614034,
+    "rent_yield": 0.046270587516851966,
+    "mortgages": 1.3587947109774163,
+    "savings": 1.2706002710587516,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5319250923129069,
+    "lti": 3.17395165562422,
+    "output_link": -0.2515456216620415,
+    "rent_level": -20.724672375939576
+   },
+   {
+    "most_unemployment": 0.11599999999999999,
+    "unemployment": 0.029920833333333344,
+    "inflation": 0.14285558893417225,
+    "stable": true,
+    "output_swing_pct": 1.8471395487913485,
+    "investment_ratio": 5.9876613828082785,
+    "consumption_ratio": 0.8896792728962659,
+    "price_to_income": 6.211603390772679,
+    "yearly_swing": 0.08154653806858327,
+    "momentum": 0.10359778029771173,
+    "three_year_swing": 0.1327084698867421,
+    "five_year_link": -0.7227760605135358,
+    "level": -20.62372400752778,
+    "yearly_sales": 0.06944736842105262,
+    "months_listed": 7.288277504904525,
+    "own": 0.8068624999999999,
+    "rent": 0.13505416666666664,
+    "without_home": 0.05808333333333343,
+    "empty": 0.008508771929824565,
+    "rent_yield": 0.043525290209882286,
+    "mortgages": 1.5064527010473583,
+    "savings": 1.4206210521219427,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5480732998238094,
+    "lti": 3.4317934930291885,
+    "output_link": 0.21022186980047386,
+    "rent_level": -20.76827550322746
+   },
+   {
+    "most_unemployment": 0.06999999999999995,
+    "unemployment": 0.01894166666666668,
+    "inflation": 0.233251359687889,
+    "stable": true,
+    "output_swing_pct": 1.617280052560149,
+    "investment_ratio": 6.750900282239614,
+    "consumption_ratio": 0.9261954252155614,
+    "price_to_income": 6.15546866829506,
+    "yearly_swing": 0.10184547926628876,
+    "momentum": 0.2110816503627574,
+    "three_year_swing": 0.1457923229589852,
+    "five_year_link": -0.5616490430654986,
+    "level": -20.65348100676304,
+    "yearly_sales": 0.07005263157894737,
+    "months_listed": 6.735164706758472,
+    "own": 0.82989375,
+    "rent": 0.1134,
+    "without_home": 0.056706250000000014,
+    "empty": 0.007059210526315792,
+    "rent_yield": 0.04358577287923561,
+    "mortgages": 1.4512942393258172,
+    "savings": 1.363424210123936,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5511907510523552,
+    "lti": 3.4045167007284447,
+    "output_link": -0.10478837102229505,
+    "rent_level": -20.795879280799507
+   },
+   {
+    "most_unemployment": 0.07299999999999995,
+    "unemployment": 0.021418750000000018,
+    "inflation": 0.0037231139340426975,
+    "stable": true,
+    "output_swing_pct": 1.5308276824976055,
+    "investment_ratio": 6.375815442410649,
+    "consumption_ratio": 1.0620936256507256,
+    "price_to_income": 6.12326434664419,
+    "yearly_swing": 0.10650680102185242,
+    "momentum": 0.35143124347156085,
+    "three_year_swing": 0.2108324211319161,
+    "five_year_link": -0.71339143562684,
+    "level": -20.51001965331849,
+    "yearly_sales": 0.06860526315789475,
+    "months_listed": 8.37074425661573,
+    "own": 0.8343604166666666,
+    "rent": 0.10859375,
+    "without_home": 0.05704583333333339,
+    "empty": 0.007416666666666667,
+    "rent_yield": 0.04531660693635254,
+    "mortgages": 1.413878418235618,
+    "savings": 1.308947876807866,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5494444070699341,
+    "lti": 3.3643975747007757,
+    "output_link": -0.02538454802674508,
+    "rent_level": -20.618419093736456
+   },
+   {
+    "most_unemployment": 0.06799999999999995,
+    "unemployment": 0.02042708333333335,
+    "inflation": 0.34441568736375644,
+    "stable": true,
+    "output_swing_pct": 1.4314051755070092,
+    "investment_ratio": 6.586882925133215,
+    "consumption_ratio": 1.2263657071899305,
+    "price_to_income": 6.216586640319653,
+    "yearly_swing": 0.07992645669951233,
+    "momentum": 0.2191608972464461,
+    "three_year_swing": 0.11881665471194901,
+    "five_year_link": -0.43016745812067814,
+    "level": -20.645269604003868,
+    "yearly_sales": 0.06755263157894736,
+    "months_listed": 6.968455781790535,
+    "own": 0.8101645833333334,
+    "rent": 0.13211458333333334,
+    "without_home": 0.05772083333333325,
+    "empty": 0.00812719298245614,
+    "rent_yield": 0.04291593666759158,
+    "mortgages": 1.50131549461994,
+    "savings": 1.4137614165381254,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5616656219419836,
+    "lti": 3.456699780460421,
+    "output_link": 0.21105108807883532,
+    "rent_level": -20.801829956669394
+   },
+   {
+    "most_unemployment": 0.08599999999999997,
+    "unemployment": 0.01981250000000001,
+    "inflation": 0.2118849065882807,
+    "stable": true,
+    "output_swing_pct": 1.2263293561069282,
+    "investment_ratio": 6.078511577581978,
+    "consumption_ratio": 0.9042263770057666,
+    "price_to_income": 6.228418327439469,
+    "yearly_swing": 0.1113177427463722,
+    "momentum": 0.2987630415469542,
+    "three_year_swing": 0.20844458090528434,
+    "five_year_link": -0.7667801404043227,
+    "level": -20.65153589784809,
+    "yearly_sales": 0.06739473684210526,
+    "months_listed": 7.754498417014551,
+    "own": 0.8273354166666667,
+    "rent": 0.11571458333333333,
+    "without_home": 0.056950000000000014,
+    "empty": 0.007315789473684208,
+    "rent_yield": 0.04317299782985931,
+    "mortgages": 1.4316066324011638,
+    "savings": 1.3465948425807772,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5317367067996052,
+    "lti": 3.251195728834748,
+    "output_link": 0.08874946358269926,
+    "rent_level": -20.809142739808998
+   },
+   {
+    "most_unemployment": 0.09699999999999998,
+    "unemployment": 0.022439583333333343,
+    "inflation": 0.19045364971461465,
+    "stable": true,
+    "output_swing_pct": 1.632982349577071,
+    "investment_ratio": 4.906221063078596,
+    "consumption_ratio": 0.8594244382103823,
+    "price_to_income": 6.137626878361684,
+    "yearly_swing": 0.0725518306950887,
+    "momentum": 0.05891729763604591,
+    "three_year_swing": 0.10617310745699876,
+    "five_year_link": -0.4187952865726902,
+    "level": -20.65886613372192,
+    "yearly_sales": 0.06905263157894737,
+    "months_listed": 6.916974504240899,
+    "own": 0.8167354166666667,
+    "rent": 0.1255791666666667,
+    "without_home": 0.0576854166666666,
+    "empty": 0.008089912280701756,
+    "rent_yield": 0.04394671002170379,
+    "mortgages": 1.4686594671662845,
+    "savings": 1.3834218956919573,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.564500588850595,
+    "lti": 3.490377554291881,
+    "output_link": -0.08039134114238823,
+    "rent_level": -20.79186894111596
+   },
+   {
+    "most_unemployment": 0.10499999999999998,
+    "unemployment": 0.021868750000000013,
+    "inflation": 0.03623760806533833,
+    "stable": true,
+    "output_swing_pct": 1.6169261106725772,
+    "investment_ratio": 6.2668715391720005,
+    "consumption_ratio": 0.818378224721642,
+    "price_to_income": 6.277443620390948,
+    "yearly_swing": 0.1433183407482097,
+    "momentum": 0.3304664239966046,
+    "three_year_swing": 0.26475587926402483,
+    "five_year_link": -0.8095206030113108,
+    "level": -20.542129765752808,
+    "yearly_sales": 0.06726315789473684,
+    "months_listed": 8.274730287308477,
+    "own": 0.8081062499999999,
+    "rent": 0.13377708333333335,
+    "without_home": 0.05811666666666673,
+    "empty": 0.008543859649122805,
+    "rent_yield": 0.043518339374844284,
+    "mortgages": 1.4666803414139298,
+    "savings": 1.3701640616125952,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5368121939505274,
+    "lti": 3.317795200042594,
+    "output_link": 0.11749821516127179,
+    "rent_level": -20.69458814259984
+   },
+   {
+    "most_unemployment": 0.10799999999999998,
+    "unemployment": 0.024941666666666678,
+    "inflation": 0.1513827846020197,
+    "stable": true,
+    "output_swing_pct": 1.62427175870628,
+    "investment_ratio": 5.524480579126833,
+    "consumption_ratio": 0.9956089069023439,
+    "price_to_income": 6.193689409171234,
+    "yearly_swing": 0.13993699823342742,
+    "momentum": 0.26608473508593466,
+    "three_year_swing": 0.2369163913960762,
+    "five_year_link": -0.8507979291344514,
+    "level": -20.530445116441236,
+    "yearly_sales": 0.06621052631578947,
+    "months_listed": 7.684155093340288,
+    "own": 0.77676875,
+    "rent": 0.16389166666666666,
+    "without_home": 0.059339583333333334,
+    "empty": 0.009831140350877196,
+    "rent_yield": 0.04347500819450584,
+    "mortgages": 1.4581246399419174,
+    "savings": 1.3666769598110662,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5404827047024836,
+    "lti": 3.3570566906452246,
+    "output_link": -0.08288758971069873,
+    "rent_level": -20.683485758271956
+   },
+   {
+    "most_unemployment": 0.09099999999999997,
+    "unemployment": 0.021091666666666682,
+    "inflation": -0.05467971138261132,
+    "stable": true,
+    "output_swing_pct": 1.4616725704733131,
+    "investment_ratio": 5.797482036782414,
+    "consumption_ratio": 1.0774151093542157,
+    "price_to_income": 6.0829561447951885,
+    "yearly_swing": 0.0965097158369239,
+    "momentum": 0.3784555408563803,
+    "three_year_swing": 0.1994785068896192,
+    "five_year_link": -0.919282056646456,
+    "level": -20.51900624947228,
+    "yearly_sales": 0.0655,
+    "months_listed": 7.921595624470816,
+    "own": 0.7872416666666666,
+    "rent": 0.15326041666666665,
+    "without_home": 0.059497916666666734,
+    "empty": 0.009997807017543858,
+    "rent_yield": 0.04512474091668633,
+    "mortgages": 1.5094584032420244,
+    "savings": 1.4039250866717186,
+    "arrears_pct": 0.009391614431910363,
+    "taken_per_1000_homes": 0.05263157894736842,
+    "losses_pct_income": 0.0028486107071180287,
+    "ltv": 0.5555236453313882,
+    "lti": 3.507627237285442,
+    "output_link": 0.05489689431410123,
+    "rent_level": -20.63119575929398
+   },
+   {
+    "most_unemployment": 0.11699999999999999,
+    "unemployment": 0.025008333333333348,
+    "inflation": 0.15738128804326446,
+    "stable": true,
+    "output_swing_pct": 1.5443685600164514,
+    "investment_ratio": 6.058192120474268,
+    "consumption_ratio": 1.0486150426055443,
+    "price_to_income": 6.023340924412869,
+    "yearly_swing": 0.14397634432225673,
+    "momentum": 0.32842046177143797,
+    "three_year_swing": 0.27466212795814254,
+    "five_year_link": -0.8693637511162206,
+    "level": -20.61818209880509,
+    "yearly_sales": 0.06378947368421052,
+    "months_listed": 7.993232884352026,
+    "own": 0.7693625,
+    "rent": 0.17065624999999998,
+    "without_home": 0.05998125000000007,
+    "empty": 0.010506578947368424,
+    "rent_yield": 0.045275142823538145,
+    "mortgages": 1.4506861342740796,
+    "savings": 1.3606870440398955,
+    "arrears_pct": 0.009803471998193355,
+    "taken_per_1000_homes": 0.02631578947368421,
+    "losses_pct_income": 0.0018971466349353486,
+    "ltv": 0.5610187671388528,
+    "lti": 3.410323257039929,
+    "output_link": 0.055903795323780925,
+    "rent_level": -20.737310690214827
+   },
+   {
+    "most_unemployment": 0.09899999999999998,
+    "unemployment": 0.02770416666666668,
+    "inflation": -0.06114257006682726,
+    "stable": true,
+    "output_swing_pct": 1.956962792550831,
+    "investment_ratio": 5.22582494443337,
+    "consumption_ratio": 0.8559497187806152,
+    "price_to_income": 6.1670504764117915,
+    "yearly_swing": 0.14960234397151903,
+    "momentum": 0.49347339672583423,
+    "three_year_swing": 0.33177023414546514,
+    "five_year_link": -0.9312403969805003,
+    "level": -20.51905841346611,
+    "yearly_sales": 0.06231578947368421,
+    "months_listed": 9.895878220472268,
+    "own": 0.7787979166666666,
+    "rent": 0.16146875,
+    "without_home": 0.05973333333333336,
+    "empty": 0.01024561403508772,
+    "rent_yield": 0.04549257153479662,
+    "mortgages": 1.4053075838905078,
+    "savings": 1.3021137000122516,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5490319713872805,
+    "lti": 3.333394578046086,
+    "output_link": 0.007424344354717237,
+    "rent_level": -20.640436934103533
+   },
+   {
+    "most_unemployment": 0.15000000000000002,
+    "unemployment": 0.022722916666666683,
+    "inflation": 0.22711371999521285,
+    "stable": true,
+    "output_swing_pct": 2.1323513874821365,
+    "investment_ratio": 6.2559513183882975,
+    "consumption_ratio": 1.059039315337569,
+    "price_to_income": 6.151057934022045,
+    "yearly_swing": 0.11696178982871258,
+    "momentum": 0.3004971631122604,
+    "three_year_swing": 0.22651917189334128,
+    "five_year_link": -0.8656430522684345,
+    "level": -20.67734066210181,
+    "yearly_sales": 0.0713684210526316,
+    "months_listed": 8.185300041950068,
+    "own": 0.8334708333333333,
+    "rent": 0.11016666666666666,
+    "without_home": 0.056362500000000065,
+    "empty": 0.0066973684210526315,
+    "rent_yield": 0.04427742418268987,
+    "mortgages": 1.466917397497474,
+    "savings": 1.3800532287992089,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5392622311453201,
+    "lti": 3.2439152748743028,
+    "output_link": 0.05430852398936257,
+    "rent_level": -20.813224437224672
+   },
+   {
+    "most_unemployment": 0.12,
+    "unemployment": 0.026162500000000016,
+    "inflation": 0.21061435902535622,
+    "stable": true,
+    "output_swing_pct": 1.9719811457505891,
+    "investment_ratio": 5.5694203891006975,
+    "consumption_ratio": 0.7272704649473263,
+    "price_to_income": 6.200981379419037,
+    "yearly_swing": 0.11219308468664786,
+    "momentum": 0.38529885953702364,
+    "three_year_swing": 0.21272260367210966,
+    "five_year_link": -0.7450404744071402,
+    "level": -20.636307911643964,
+    "yearly_sales": 0.06739473684210526,
+    "months_listed": 7.778106082689459,
+    "own": 0.8174458333333334,
+    "rent": 0.12518541666666666,
+    "without_home": 0.05736874999999991,
+    "empty": 0.00775657894736842,
+    "rent_yield": 0.0434266321556434,
+    "mortgages": 1.4183996749853796,
+    "savings": 1.3338917923430078,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5395403393145368,
+    "lti": 3.3377039824542147,
+    "output_link": -0.19407719962715195,
+    "rent_level": -20.789540441797783
+   },
+   {
+    "most_unemployment": 0.15300000000000002,
+    "unemployment": 0.029283333333333342,
+    "inflation": 0.0695773335935603,
+    "stable": true,
+    "output_swing_pct": 1.8722338082285888,
+    "investment_ratio": 6.810234028725132,
+    "consumption_ratio": 0.6969227250073607,
+    "price_to_income": 6.183486474032452,
+    "yearly_swing": 0.1663034771204449,
+    "momentum": 0.17806682779430477,
+    "three_year_swing": 0.2863044887494104,
+    "five_year_link": -0.8763668688115309,
+    "level": -20.531494246482037,
+    "yearly_sales": 0.06626315789473684,
+    "months_listed": 8.829524491075256,
+    "own": 0.8027104166666666,
+    "rent": 0.13920625,
+    "without_home": 0.05808333333333335,
+    "empty": 0.008508771929824561,
+    "rent_yield": 0.045161236441256226,
+    "mortgages": 1.4496183335080408,
+    "savings": 1.3552315851524195,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5326181015691782,
+    "lti": 3.3052362898085756,
+    "output_link": -0.14217115342534914,
+    "rent_level": -20.65536127780901
+   },
+   {
+    "most_unemployment": 0.11499999999999999,
+    "unemployment": 0.023647916666666678,
+    "inflation": -0.10327274727361839,
+    "stable": true,
+    "output_swing_pct": 1.6229902987083984,
+    "investment_ratio": 5.712162867869674,
+    "consumption_ratio": 0.768524586546342,
+    "price_to_income": 6.284416994358365,
+    "yearly_swing": 0.1372071450672621,
+    "momentum": 0.38365543411977576,
+    "three_year_swing": 0.26881414000249926,
+    "five_year_link": -0.8205293370389942,
+    "level": -20.49449984331364,
+    "yearly_sales": 0.06592105263157895,
+    "months_listed": 8.679706177178828,
+    "own": 0.7887020833333334,
+    "rent": 0.15258125,
+    "without_home": 0.05871666666666664,
+    "empty": 0.009175438596491229,
+    "rent_yield": 0.04389860351256172,
+    "mortgages": 1.5024473636879137,
+    "savings": 1.398362806724686,
+    "arrears_pct": 0.0018596707637948066,
+    "taken_per_1000_homes": 0.02631578947368421,
+    "losses_pct_income": 0.0011675259625767583,
+    "ltv": 0.5439355667429536,
+    "lti": 3.4011898420201283,
+    "output_link": -0.004993862648468473,
+    "rent_level": -20.645056977603552
+   },
+   {
+    "most_unemployment": 0.09699999999999998,
+    "unemployment": 0.02534583333333335,
+    "inflation": 0.2040641691649875,
+    "stable": true,
+    "output_swing_pct": 1.410775591458392,
+    "investment_ratio": 6.441360312211017,
+    "consumption_ratio": 1.1053034397090362,
+    "price_to_income": 6.1977706733723785,
+    "yearly_swing": 0.09949940870054493,
+    "momentum": 0.26076784968667455,
+    "three_year_swing": 0.17097785111160302,
+    "five_year_link": -0.7612773044379563,
+    "level": -20.63034687965867,
+    "yearly_sales": 0.0703684210526316,
+    "months_listed": 7.581408889825218,
+    "own": 0.8347166666666667,
+    "rent": 0.10895625,
+    "without_home": 0.05632708333333333,
+    "empty": 0.006660087719298246,
+    "rent_yield": 0.04316556508658428,
+    "mortgages": 1.4230253015914476,
+    "savings": 1.3327393303508814,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5468109802220019,
+    "lti": 3.335072685201123,
+    "output_link": 0.10448220933792925,
+    "rent_level": -20.782909605835368
+   },
+   {
+    "most_unemployment": 0.10099999999999998,
+    "unemployment": 0.01901250000000001,
+    "inflation": 0.1827021705008999,
+    "stable": true,
+    "output_swing_pct": 1.7867553949751265,
+    "investment_ratio": 6.169546886553474,
+    "consumption_ratio": 0.7887036622196296,
+    "price_to_income": 6.064071491586501,
+    "yearly_swing": 0.11573534741581344,
+    "momentum": 0.3414488583923452,
+    "three_year_swing": 0.2242928463980532,
+    "five_year_link": -0.831173195867163,
+    "level": -20.544059703375865,
+    "yearly_sales": 0.06623684210526316,
+    "months_listed": 7.585293191131507,
+    "own": 0.7980499999999999,
+    "rent": 0.1438583333333333,
+    "without_home": 0.058091666666666764,
+    "empty": 0.008517543859649123,
+    "rent_yield": 0.04461867131857726,
+    "mortgages": 1.40979647929599,
+    "savings": 1.3143715823038098,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5469214134623767,
+    "lti": 3.361169597880042,
+    "output_link": -0.27785428393653444,
+    "rent_level": -20.667726322138865
+   },
+   {
+    "most_unemployment": 0.16100000000000003,
+    "unemployment": 0.026235416666666678,
+    "inflation": 0.28036894919531463,
+    "stable": true,
+    "output_swing_pct": 1.9445272658791104,
+    "investment_ratio": 5.763622580601591,
+    "consumption_ratio": 0.7214959155964015,
+    "price_to_income": 6.106331986643047,
+    "yearly_swing": 0.135111567728986,
+    "momentum": 0.30044005140834873,
+    "three_year_swing": 0.2587326064769047,
+    "five_year_link": -0.7899549096551189,
+    "level": -20.606939045739615,
+    "yearly_sales": 0.06528947368421054,
+    "months_listed": 8.699883536908965,
+    "own": 0.8233583333333333,
+    "rent": 0.11965,
+    "without_home": 0.05699166666666669,
+    "empty": 0.007359649122807016,
+    "rent_yield": 0.04468777057445439,
+    "mortgages": 1.3767572535138213,
+    "savings": 1.2886494452766768,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5397675828786204,
+    "lti": 3.1844152519593223,
+    "output_link": 0.15750790666565148,
+    "rent_level": -20.735876858099406
+   },
+   {
+    "most_unemployment": 0.10699999999999998,
+    "unemployment": 0.02628958333333335,
+    "inflation": 0.003282081305923826,
+    "stable": true,
+    "output_swing_pct": 1.7763101447085952,
+    "investment_ratio": 6.68971270524839,
+    "consumption_ratio": 0.9545335659966084,
+    "price_to_income": 6.320049602425997,
+    "yearly_swing": 0.166761508842279,
+    "momentum": 0.40190449158200553,
+    "three_year_swing": 0.34021482741228004,
+    "five_year_link": -0.8898380448483386,
+    "level": -20.57922651808401,
+    "yearly_sales": 0.062447368421052626,
+    "months_listed": 9.698329511226294,
+    "own": 0.77555625,
+    "rent": 0.16457916666666664,
+    "without_home": 0.059864583333333415,
+    "empty": 0.010383771929824563,
+    "rent_yield": 0.04460066152034897,
+    "mortgages": 1.438847811161333,
+    "savings": 1.346939957088154,
+    "arrears_pct": 0.005396735885771126,
+    "taken_per_1000_homes": 0.02631578947368421,
+    "losses_pct_income": 0.010317768534864328,
+    "ltv": 0.5552395252032694,
+    "lti": 3.449404423525116,
+    "output_link": -0.0818690208316039,
+    "rent_level": -20.72712207334212
+   },
+   {
+    "most_unemployment": 0.14500000000000002,
+    "unemployment": 0.028302083333333342,
+    "inflation": 0.25476781579013924,
+    "stable": true,
+    "output_swing_pct": 1.8827805493652163,
+    "investment_ratio": 4.709204075501995,
+    "consumption_ratio": 1.0803051372082104,
+    "price_to_income": 5.9646377739752,
+    "yearly_swing": 0.12834516347440703,
+    "momentum": 0.4437414786282647,
+    "three_year_swing": 0.23502203130793198,
+    "five_year_link": -0.6912155753510706,
+    "level": -20.67003937212773,
+    "yearly_sales": 0.07210526315789474,
+    "months_listed": 7.453710870634144,
+    "own": 0.8242083333333332,
+    "rent": 0.11886875000000001,
+    "without_home": 0.05692291666666678,
+    "empty": 0.007287280701754387,
+    "rent_yield": 0.04635194273919156,
+    "mortgages": 1.408136714554803,
+    "savings": 1.3213175629220886,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5375075348641811,
+    "lti": 3.1964014474683617,
+    "output_link": -0.12320805447709694,
+    "rent_level": -20.760240957560534
+   },
+   {
+    "most_unemployment": 0.12,
+    "unemployment": 0.025016666666666673,
+    "inflation": 0.3271371467461006,
+    "stable": true,
+    "output_swing_pct": 1.9150695592847378,
+    "investment_ratio": 5.587482653132712,
+    "consumption_ratio": 0.9402861861188212,
+    "price_to_income": 6.214936623624705,
+    "yearly_swing": 0.08808747313261826,
+    "momentum": 0.18209028372629793,
+    "three_year_swing": 0.14964545609506594,
+    "five_year_link": -0.802190002996215,
+    "level": -20.628498886181266,
+    "yearly_sales": 0.06563157894736843,
+    "months_listed": 7.469388351741075,
+    "own": 0.8082562499999999,
+    "rent": 0.13384166666666666,
+    "without_home": 0.05790208333333344,
+    "empty": 0.008317982456140351,
+    "rent_yield": 0.04314777982652901,
+    "mortgages": 1.5100959671079452,
+    "savings": 1.423498673967299,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5622570692103087,
+    "lti": 3.4841500389622624,
+    "output_link": 0.12642764282513475,
+    "rent_level": -20.781779201903706
+   },
+   {
+    "most_unemployment": 0.08399999999999996,
+    "unemployment": 0.019937500000000014,
+    "inflation": 0.22282479188847795,
+    "stable": true,
+    "output_swing_pct": 1.59764822664917,
+    "investment_ratio": 4.877397437647982,
+    "consumption_ratio": 0.9323051892131626,
+    "price_to_income": 6.103531787217389,
+    "yearly_swing": 0.12478089256027848,
+    "momentum": 0.36973496972128383,
+    "three_year_swing": 0.2538460131909438,
+    "five_year_link": -0.6897814640133292,
+    "level": -20.618254799713448,
+    "yearly_sales": 0.06863157894736842,
+    "months_listed": 8.131094829029065,
+    "own": 0.7997583333333333,
+    "rent": 0.14197708333333334,
+    "without_home": 0.058264583333333314,
+    "empty": 0.008699561403508771,
+    "rent_yield": 0.04422485415069508,
+    "mortgages": 1.4518895994561578,
+    "savings": 1.3614147526002673,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5495196055151779,
+    "lti": 3.3249389891377543,
+    "output_link": 0.029201279107827396,
+    "rent_level": -20.755661496060572
+   },
+   {
+    "most_unemployment": 0.09699999999999998,
+    "unemployment": 0.02281875000000001,
+    "inflation": 0.22447041497580186,
+    "stable": true,
+    "output_swing_pct": 1.6450276214607065,
+    "investment_ratio": 4.97579729014132,
+    "consumption_ratio": 0.8365728828530321,
+    "price_to_income": 6.132284020155216,
+    "yearly_swing": 0.11929961628229405,
+    "momentum": 0.22082609972524275,
+    "three_year_swing": 0.21700604076174146,
+    "five_year_link": -0.7311930142089753,
+    "level": -20.667678974194768,
+    "yearly_sales": 0.06873684210526315,
+    "months_listed": 7.47332621574069,
+    "own": 0.8058,
+    "rent": 0.13616041666666667,
+    "without_home": 0.05803958333333337,
+    "empty": 0.008462719298245613,
+    "rent_yield": 0.04367560484152744,
+    "mortgages": 1.4904347200756254,
+    "savings": 1.4012977630347767,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.557306083499939,
+    "lti": 3.4179100575934003,
+    "output_link": 0.08033351301209964,
+    "rent_level": -20.812129958239026
+   },
+   {
+    "most_unemployment": 0.135,
+    "unemployment": 0.03153541666666668,
+    "inflation": -0.06108961431179891,
+    "stable": true,
+    "output_swing_pct": 1.9175434130340667,
+    "investment_ratio": 4.141917198302292,
+    "consumption_ratio": 0.7531444794301188,
+    "price_to_income": 6.047469198801961,
+    "yearly_swing": 0.12464160299461381,
+    "momentum": 0.29900562369104283,
+    "three_year_swing": 0.24583417852399642,
+    "five_year_link": -0.8205611987238648,
+    "level": -20.504002514088892,
+    "yearly_sales": 0.06984210526315789,
+    "months_listed": 8.130689457812219,
+    "own": 0.8238,
+    "rent": 0.11897291666666666,
+    "without_home": 0.05722708333333336,
+    "empty": 0.007607456140350877,
+    "rent_yield": 0.04570712681159156,
+    "mortgages": 1.3981280444707105,
+    "savings": 1.2934354127821988,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5465401735314651,
+    "lti": 3.2882799514192715,
+    "output_link": -0.21225212577672822,
+    "rent_level": -20.60726042026682
+   },
+   {
+    "most_unemployment": 0.08799999999999997,
+    "unemployment": 0.02246458333333335,
+    "inflation": 0.22810169250585816,
+    "stable": true,
+    "output_swing_pct": 1.4330869720192354,
+    "investment_ratio": 5.451709894594418,
+    "consumption_ratio": 0.8982343077817354,
+    "price_to_income": 6.191370040151537,
+    "yearly_swing": 0.15147028308060542,
+    "momentum": 0.4826892097358433,
+    "three_year_swing": 0.2926684772397548,
+    "five_year_link": -0.9117380969736625,
+    "level": -20.60398325709622,
+    "yearly_sales": 0.06836842105263156,
+    "months_listed": 8.367178426402935,
+    "own": 0.8007500000000001,
+    "rent": 0.14103125,
+    "without_home": 0.05821874999999993,
+    "empty": 0.008651315789473684,
+    "rent_yield": 0.04408383586389634,
+    "mortgages": 1.436974890245771,
+    "savings": 1.3488747972594293,
+    "arrears_pct": 0.0,
+    "taken_per_1000_homes": 0.0,
+    "losses_pct_income": 0.0,
+    "ltv": 0.5434976301172563,
+    "lti": 3.2750256005820377,
+    "output_link": 0.032228641173244706,
+    "rent_level": -20.74706980346745
+   }
+  ]
+ },
+ "causes": {
+  "base": {
+   "worlds": 24,
+   "stable": 24,
+   "errors": [],
+   "most_unemployment": [
+    0.0815,
+    0.0923,
+    0.1032
+   ],
+   "unemployment": [
+    0.0251,
+    0.0271,
+    0.0291
+   ],
+   "inflation": [
+    0.0308,
+    0.1054,
+    0.18
+   ],
+   "output_swing_pct": [
+    1.5457,
+    1.6956,
+    1.8455
+   ],
+   "investment_ratio": [
+    5.3657,
+    5.7884,
+    6.211
+   ],
+   "consumption_ratio": [
+    0.784,
+    0.865,
+    0.9461
+   ],
+   "price_to_income": [
+    6.0823,
+    6.1456,
+    6.2088
+   ],
+   "yearly_swing": [
+    0.1349,
+    0.1566,
+    0.1783
+   ],
+   "momentum": [
+    0.2496,
+    0.3242,
+    0.3988
+   ],
+   "three_year_swing": [
+    0.2508,
+    0.3014,
+    0.352
+   ],
+   "five_year_link": [
+    -0.8697,
+    -0.7599,
+    -0.6501
+   ],
+   "level": [
+    -20.6254,
+    -20.6037,
+    -20.582
+   ],
+   "yearly_sales": [
+    0.0656,
+    0.067,
+    0.0684
+   ],
+   "months_listed": [
+    8.2816,
+    9.0474,
+    9.8131
+   ],
+   "own": [
+    0.7828,
+    0.7913,
+    0.7997
+   ],
+   "rent": [
+    0.142,
+    0.15,
+    0.158
+   ],
+   "without_home": [
+    0.0583,
+    0.0587,
+    0.0592
+   ],
+   "empty": [
+    0.0087,
+    0.0092,
+    0.0097
+   ],
+   "rent_yield": [
+    0.0442,
+    0.045,
+    0.0458
+   ],
+   "mortgages": [
+    1.4168,
+    1.4462,
+    1.4756
+   ],
+   "savings": [
+    1.3249,
+    1.3545,
+    1.3841
+   ],
+   "arrears_pct": [
+    -0.0003,
+    0.0003,
+    0.001
+   ],
+   "taken_per_1000_homes": [
+    -0.0021,
+    0.0022,
+    0.0065
+   ],
+   "losses_pct_income": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ltv": [
+    0.5375,
+    0.5441,
+    0.5506
+   ],
+   "lti": [
+    3.2155,
+    3.2878,
+    3.3602
+   ],
+   "output_link": [
+    -0.1064,
+    -0.022,
+    0.0625
+   ],
+   "rent_level": [
+    -20.7593,
+    -20.7348,
+    -20.7102
+   ],
+   "price_change_pct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rent_change_pct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "swing_change": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "no expectations": {
+   "worlds": 24,
+   "stable": 24,
+   "errors": [],
+   "most_unemployment": [
+    0.0857,
+    0.096,
+    0.1063
+   ],
+   "unemployment": [
+    0.0267,
+    0.0294,
+    0.032
+   ],
+   "inflation": [
+    -0.0012,
+    0.0829,
+    0.1671
+   ],
+   "output_swing_pct": [
+    1.4736,
+    1.6165,
+    1.7593
+   ],
+   "investment_ratio": [
+    4.999,
+    5.4269,
+    5.8547
+   ],
+   "consumption_ratio": [
+    0.7305,
+    0.8027,
+    0.8748
+   ],
+   "price_to_income": [
+    6.1999,
+    6.2662,
+    6.3325
+   ],
+   "yearly_swing": [
+    0.0619,
+    0.0678,
+    0.0736
+   ],
+   "momentum": [
+    -0.0741,
+    -0.0036,
+    0.067
+   ],
+   "three_year_swing": [
+    0.0866,
+    0.0958,
+    0.105
+   ],
+   "five_year_link": [
+    -0.5331,
+    -0.4096,
+    -0.2862
+   ],
+   "level": [
+    -20.5882,
+    -20.5655,
+    -20.5427
+   ],
+   "yearly_sales": [
+    0.0691,
+    0.0702,
+    0.0713
+   ],
+   "months_listed": [
+    6.9738,
+    7.1355,
+    7.2973
+   ],
+   "own": [
+    0.8105,
+    0.8178,
+    0.8252
+   ],
+   "rent": [
+    0.1177,
+    0.1246,
+    0.1316
+   ],
+   "without_home": [
+    0.0571,
+    0.0575,
+    0.058
+   ],
+   "empty": [
+    0.0075,
+    0.0079,
+    0.0084
+   ],
+   "rent_yield": [
+    0.0423,
+    0.043,
+    0.0436
+   ],
+   "mortgages": [
+    1.6019,
+    1.6241,
+    1.6463
+   ],
+   "savings": [
+    1.5105,
+    1.5316,
+    1.5526
+   ],
+   "arrears_pct": [
+    -0.0,
+    0.0,
+    0.0001
+   ],
+   "taken_per_1000_homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "losses_pct_income": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ltv": [
+    0.5636,
+    0.5683,
+    0.5731
+   ],
+   "lti": [
+    3.555,
+    3.5877,
+    3.6204
+   ],
+   "output_link": [
+    -0.0331,
+    0.0736,
+    0.1803
+   ],
+   "rent_level": [
+    -20.7474,
+    -20.7209,
+    -20.6944
+   ],
+   "price_change_pct": [
+    2.4503,
+    3.8243,
+    5.1983
+   ],
+   "rent_change_pct": [
+    0.9064,
+    1.3886,
+    1.8709
+   ],
+   "swing_change": [
+    -0.1095,
+    -0.0888,
+    -0.0681
+   ]
+  },
+  "5% more homes": {
+   "worlds": 24,
+   "stable": 24,
+   "errors": [],
+   "most_unemployment": [
+    0.093,
+    0.1039,
+    0.1149
+   ],
+   "unemployment": [
+    0.0274,
+    0.029,
+    0.0307
+   ],
+   "inflation": [
+    0.0363,
+    0.1061,
+    0.1759
+   ],
+   "output_swing_pct": [
+    1.5594,
+    1.6924,
+    1.8254
+   ],
+   "investment_ratio": [
+    5.4271,
+    5.7495,
+    6.072
+   ],
+   "consumption_ratio": [
+    0.7578,
+    0.8469,
+    0.9361
+   ],
+   "price_to_income": [
+    4.953,
+    5.0153,
+    5.0776
+   ],
+   "yearly_swing": [
+    0.2164,
+    0.2309,
+    0.2454
+   ],
+   "momentum": [
+    0.4059,
+    0.4552,
+    0.5045
+   ],
+   "three_year_swing": [
+    0.4128,
+    0.4471,
+    0.4814
+   ],
+   "five_year_link": [
+    -0.938,
+    -0.8957,
+    -0.8535
+   ],
+   "level": [
+    -20.8542,
+    -20.8239,
+    -20.7936
+   ],
+   "yearly_sales": [
+    0.0595,
+    0.0605,
+    0.0615
+   ],
+   "months_listed": [
+    11.056,
+    11.761,
+    12.4659
+   ],
+   "own": [
+    0.6653,
+    0.6755,
+    0.6856
+   ],
+   "rent": [
+    0.2957,
+    0.3053,
+    0.315
+   ],
+   "without_home": [
+    0.0186,
+    0.0192,
+    0.0198
+   ],
+   "empty": [
+    0.0166,
+    0.0172,
+    0.0178
+   ],
+   "rent_yield": [
+    0.055,
+    0.056,
+    0.057
+   ],
+   "mortgages": [
+    1.3675,
+    1.3883,
+    1.409
+   ],
+   "savings": [
+    1.2729,
+    1.2934,
+    1.3139
+   ],
+   "arrears_pct": [
+    -0.0023,
+    0.0026,
+    0.0074
+   ],
+   "taken_per_1000_homes": [
+    -0.004,
+    0.0042,
+    0.0124
+   ],
+   "losses_pct_income": [
+    -0.0019,
+    0.002,
+    0.0058
+   ],
+   "ltv": [
+    0.6167,
+    0.6207,
+    0.6248
+   ],
+   "lti": [
+    3.237,
+    3.3021,
+    3.3672
+   ],
+   "output_link": [
+    -0.1638,
+    -0.0784,
+    0.0069
+   ],
+   "rent_level": [
+    -20.7822,
+    -20.7578,
+    -20.7334
+   ],
+   "price_change_pct": [
+    -23.7396,
+    -22.0213,
+    -20.3031
+   ],
+   "rent_change_pct": [
+    -2.679,
+    -2.3015,
+    -1.924
+   ],
+   "swing_change": [
+    0.053,
+    0.0743,
+    0.0956
+   ]
+  },
+  "loans at most 3 years of income": {
+   "worlds": 24,
+   "stable": 24,
+   "errors": [],
+   "most_unemployment": [
+    0.0823,
+    0.0928,
+    0.1033
+   ],
+   "unemployment": [
+    0.0213,
+    0.0233,
+    0.0253
+   ],
+   "inflation": [
+    0.1982,
+    0.2824,
+    0.3666
+   ],
+   "output_swing_pct": [
+    1.4946,
+    1.6137,
+    1.7329
+   ],
+   "investment_ratio": [
+    4.9844,
+    5.4673,
+    5.9502
+   ],
+   "consumption_ratio": [
+    0.8793,
+    0.9575,
+    1.0358
+   ],
+   "price_to_income": [
+    4.6222,
+    4.6745,
+    4.7269
+   ],
+   "yearly_swing": [
+    0.0831,
+    0.0937,
+    0.1043
+   ],
+   "momentum": [
+    0.0013,
+    0.0851,
+    0.1688
+   ],
+   "three_year_swing": [
+    0.115,
+    0.144,
+    0.173
+   ],
+   "five_year_link": [
+    -0.5623,
+    -0.4216,
+    -0.2809
+   ],
+   "level": [
+    -20.8851,
+    -20.861,
+    -20.8369
+   ],
+   "yearly_sales": [
+    0.0661,
+    0.067,
+    0.0678
+   ],
+   "months_listed": [
+    7.6626,
+    8.1548,
+    8.6469
+   ],
+   "own": [
+    0.77,
+    0.7813,
+    0.7925
+   ],
+   "rent": [
+    0.1491,
+    0.1597,
+    0.1704
+   ],
+   "without_home": [
+    0.0584,
+    0.059,
+    0.0596
+   ],
+   "empty": [
+    0.0089,
+    0.0095,
+    0.0101
+   ],
+   "rent_yield": [
+    0.0551,
+    0.0556,
+    0.0561
+   ],
+   "mortgages": [
+    1.0761,
+    1.0853,
+    1.0944
+   ],
+   "savings": [
+    0.9887,
+    0.9969,
+    1.005
+   ],
+   "arrears_pct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken_per_1000_homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "losses_pct_income": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ltv": [
+    0.4955,
+    0.502,
+    0.5085
+   ],
+   "lti": [
+    2.2095,
+    2.2275,
+    2.2455
+   ],
+   "output_link": [
+    -0.0699,
+    0.0401,
+    0.15
+   ],
+   "rent_level": [
+    -20.785,
+    -20.7606,
+    -20.7361
+   ],
+   "price_change_pct": [
+    -27.4116,
+    -25.7307,
+    -24.0499
+   ],
+   "rent_change_pct": [
+    -2.947,
+    -2.5772,
+    -2.2074
+   ],
+   "swing_change": [
+    -0.0818,
+    -0.0629,
+    -0.0441
+   ]
+  },
+  "half the landlords": {
+   "worlds": 24,
+   "stable": 24,
+   "errors": [],
+   "most_unemployment": [
+    0.0835,
+    0.0912,
+    0.0989
+   ],
+   "unemployment": [
+    0.0231,
+    0.0256,
+    0.0282
+   ],
+   "inflation": [
+    0.0943,
+    0.1688,
+    0.2432
+   ],
+   "output_swing_pct": [
+    1.4397,
+    1.5405,
+    1.6414
+   ],
+   "investment_ratio": [
+    5.2637,
+    5.7482,
+    6.2327
+   ],
+   "consumption_ratio": [
+    0.7799,
+    0.8351,
+    0.8903
+   ],
+   "price_to_income": [
+    6.0665,
+    6.1215,
+    6.1765
+   ],
+   "yearly_swing": [
+    0.1075,
+    0.1292,
+    0.151
+   ],
+   "momentum": [
+    0.213,
+    0.2896,
+    0.3662
+   ],
+   "three_year_swing": [
+    0.1838,
+    0.2358,
+    0.2877
+   ],
+   "five_year_link": [
+    -0.7296,
+    -0.5888,
+    -0.448
+   ],
+   "level": [
+    -20.6251,
+    -20.5998,
+    -20.5744
+   ],
+   "yearly_sales": [
+    0.0673,
+    0.0688,
+    0.0703
+   ],
+   "months_listed": [
+    7.4311,
+    8.1852,
+    8.9393
+   ],
+   "own": [
+    0.7996,
+    0.8116,
+    0.8235
+   ],
+   "rent": [
+    0.1194,
+    0.1307,
+    0.142
+   ],
+   "without_home": [
+    0.0571,
+    0.0578,
+    0.0584
+   ],
+   "empty": [
+    0.0075,
+    0.0082,
+    0.0088
+   ],
+   "rent_yield": [
+    0.0439,
+    0.0447,
+    0.0455
+   ],
+   "mortgages": [
+    1.4235,
+    1.459,
+    1.4944
+   ],
+   "savings": [
+    1.3318,
+    1.3674,
+    1.4029
+   ],
+   "arrears_pct": [
+    -0.0001,
+    0.0001,
+    0.0002
+   ],
+   "taken_per_1000_homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "losses_pct_income": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ltv": [
+    0.5402,
+    0.547,
+    0.5539
+   ],
+   "lti": [
+    3.257,
+    3.328,
+    3.3989
+   ],
+   "output_link": [
+    -0.0303,
+    0.0538,
+    0.1379
+   ],
+   "rent_level": [
+    -20.7527,
+    -20.7285,
+    -20.7044
+   ],
+   "price_change_pct": [
+    -0.7215,
+    0.3953,
+    1.5121
+   ],
+   "rent_change_pct": [
+    0.1337,
+    0.6254,
+    1.1171
+   ],
+   "swing_change": [
+    -0.05,
+    -0.0274,
+    -0.0048
+   ]
+  },
+  "twice the landlords": {
+   "worlds": 24,
+   "stable": 24,
+   "errors": [],
+   "most_unemployment": [
+    0.0827,
+    0.09,
+    0.0974
+   ],
+   "unemployment": [
+    0.0248,
+    0.0266,
+    0.0283
+   ],
+   "inflation": [
+    0.0481,
+    0.1197,
+    0.1912
+   ],
+   "output_swing_pct": [
+    1.4841,
+    1.5848,
+    1.6856
+   ],
+   "investment_ratio": [
+    4.8439,
+    5.2209,
+    5.598
+   ],
+   "consumption_ratio": [
+    0.8186,
+    0.8814,
+    0.9441
+   ],
+   "price_to_income": [
+    6.1576,
+    6.215,
+    6.2725
+   ],
+   "yearly_swing": [
+    0.115,
+    0.1328,
+    0.1506
+   ],
+   "momentum": [
+    0.3502,
+    0.4092,
+    0.4682
+   ],
+   "three_year_swing": [
+    0.2314,
+    0.2724,
+    0.3135
+   ],
+   "five_year_link": [
+    -0.9061,
+    -0.8305,
+    -0.755
+   ],
+   "level": [
+    -20.6099,
+    -20.588,
+    -20.566
+   ],
+   "yearly_sales": [
+    0.0632,
+    0.0643,
+    0.0655
+   ],
+   "months_listed": [
+    8.0955,
+    8.7752,
+    9.4549
+   ],
+   "own": [
+    0.7413,
+    0.7498,
+    0.7583
+   ],
+   "rent": [
+    0.1815,
+    0.1895,
+    0.1975
+   ],
+   "without_home": [
+    0.0602,
+    0.0607,
+    0.0612
+   ],
+   "empty": [
+    0.0108,
+    0.0113,
+    0.0118
+   ],
+   "rent_yield": [
+    0.043,
+    0.0437,
+    0.0443
+   ],
+   "mortgages": [
+    1.4932,
+    1.5227,
+    1.5523
+   ],
+   "savings": [
+    1.4014,
+    1.4306,
+    1.4599
+   ],
+   "arrears_pct": [
+    -0.0001,
+    0.0001,
+    0.0003
+   ],
+   "taken_per_1000_homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "losses_pct_income": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ltv": [
+    0.5451,
+    0.5524,
+    0.5597
+   ],
+   "lti": [
+    3.3403,
+    3.4086,
+    3.4769
+   ],
+   "output_link": [
+    -0.0031,
+    0.0669,
+    0.1369
+   ],
+   "rent_level": [
+    -20.7679,
+    -20.7424,
+    -20.717
+   ],
+   "price_change_pct": [
+    0.019,
+    1.5739,
+    3.1288
+   ],
+   "rent_change_pct": [
+    -1.1452,
+    -0.7635,
+    -0.3819
+   ],
+   "swing_change": [
+    -0.0471,
+    -0.0238,
+    -0.0005
+   ]
+  },
+  "no expectations, 5% more homes": {
+   "worlds": 24,
+   "stable": 24,
+   "errors": [],
+   "most_unemployment": [
+    0.0818,
+    0.0892,
+    0.0965
+   ],
+   "unemployment": [
+    0.0241,
+    0.0259,
+    0.0277
+   ],
+   "inflation": [
+    0.0575,
+    0.1378,
+    0.2182
+   ],
+   "output_swing_pct": [
+    1.5069,
+    1.649,
+    1.7911
+   ],
+   "investment_ratio": [
+    4.8865,
+    5.3496,
+    5.8126
+   ],
+   "consumption_ratio": [
+    0.788,
+    0.8495,
+    0.9111
+   ],
+   "price_to_income": [
+    4.7792,
+    4.8395,
+    4.8998
+   ],
+   "yearly_swing": [
+    0.068,
+    0.0746,
+    0.0812
+   ],
+   "momentum": [
+    0.095,
+    0.154,
+    0.2129
+   ],
+   "three_year_swing": [
+    0.1137,
+    0.1256,
+    0.1375
+   ],
+   "five_year_link": [
+    -0.6091,
+    -0.4815,
+    -0.354
+   ],
+   "level": [
+    -20.8548,
+    -20.8252,
+    -20.7956
+   ],
+   "yearly_sales": [
+    0.0633,
+    0.0643,
+    0.0652
+   ],
+   "months_listed": [
+    7.5556,
+    7.7826,
+    8.0096
+   ],
+   "own": [
+    0.7533,
+    0.7643,
+    0.7754
+   ],
+   "rent": [
+    0.2106,
+    0.221,
+    0.2314
+   ],
+   "without_home": [
+    0.0139,
+    0.0146,
+    0.0153
+   ],
+   "empty": [
+    0.0119,
+    0.0126,
+    0.0133
+   ],
+   "rent_yield": [
+    0.0534,
+    0.0542,
+    0.055
+   ],
+   "mortgages": [
+    1.4646,
+    1.488,
+    1.5114
+   ],
+   "savings": [
+    1.3704,
+    1.392,
+    1.4136
+   ],
+   "arrears_pct": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken_per_1000_homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "losses_pct_income": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ltv": [
+    0.6158,
+    0.621,
+    0.6262
+   ],
+   "lti": [
+    3.1097,
+    3.1714,
+    3.233
+   ],
+   "output_link": [
+    -0.1531,
+    -0.061,
+    0.031
+   ],
+   "rent_level": [
+    -20.7751,
+    -20.7491,
+    -20.7232
+   ],
+   "price_change_pct": [
+    -27.3666,
+    -25.974,
+    -24.5815
+   ],
+   "rent_change_pct": [
+    -3.2454,
+    -2.8248,
+    -2.4042
+   ],
+   "swing_change": [
+    -0.002,
+    0.0068,
+    0.0157
+   ]
+  },
+  "no expectations, rate +1": {
+   "worlds": 24,
+   "stable": 24,
+   "errors": [],
+   "most_unemployment": [
+    0.0897,
+    0.0987,
+    0.1077
+   ],
+   "unemployment": [
+    0.0268,
+    0.0289,
+    0.031
+   ],
+   "inflation": [
+    0.015,
+    0.0888,
+    0.1627
+   ],
+   "output_swing_pct": [
+    1.4616,
+    1.5924,
+    1.7232
+   ],
+   "investment_ratio": [
+    5.2167,
+    5.737,
+    6.2573
+   ],
+   "consumption_ratio": [
+    0.8152,
+    0.8911,
+    0.967
+   ],
+   "price_to_income": [
+    5.9374,
+    5.9878,
+    6.0382
+   ],
+   "yearly_swing": [
+    0.0687,
+    0.0735,
+    0.0782
+   ],
+   "momentum": [
+    -0.0573,
+    -0.0128,
+    0.0318
+   ],
+   "three_year_swing": [
+    0.0918,
+    0.0992,
+    0.1065
+   ],
+   "five_year_link": [
+    -0.4492,
+    -0.3148,
+    -0.1803
+   ],
+   "level": [
+    -20.6311,
+    -20.611,
+    -20.5909
+   ],
+   "yearly_sales": [
+    0.0696,
+    0.0705,
+    0.0714
+   ],
+   "months_listed": [
+    6.9453,
+    7.0596,
+    7.174
+   ],
+   "own": [
+    0.8218,
+    0.8293,
+    0.8368
+   ],
+   "rent": [
+    0.1068,
+    0.1139,
+    0.121
+   ],
+   "without_home": [
+    0.0564,
+    0.0569,
+    0.0573
+   ],
+   "empty": [
+    0.0068,
+    0.0072,
+    0.0077
+   ],
+   "rent_yield": [
+    0.0443,
+    0.0448,
+    0.0453
+   ],
+   "mortgages": [
+    1.5189,
+    1.5426,
+    1.5664
+   ],
+   "savings": [
+    1.4298,
+    1.4519,
+    1.4739
+   ],
+   "arrears_pct": [
+    0.0004,
+    0.0019,
+    0.0033
+   ],
+   "taken_per_1000_homes": [
+    0.0008,
+    0.0088,
+    0.0168
+   ],
+   "losses_pct_income": [
+    -0.0001,
+    0.0001,
+    0.0003
+   ],
+   "ltv": [
+    0.5607,
+    0.5667,
+    0.5726
+   ],
+   "lti": [
+    3.3373,
+    3.3731,
+    3.4089
+   ],
+   "output_link": [
+    -0.0763,
+    0.0176,
+    0.1115
+   ],
+   "rent_level": [
+    -20.7508,
+    -20.724,
+    -20.6971
+   ],
+   "price_change_pct": [
+    -5.4793,
+    -4.5528,
+    -3.6262
+   ],
+   "rent_change_pct": [
+    -0.6005,
+    -0.3089,
+    -0.0172
+   ],
+   "swing_change": [
+    -0.0009,
+    0.0057,
+    0.0123
+   ]
+  },
+  "rate +1": {
+   "worlds": 24,
+   "stable": 24,
+   "errors": [],
+   "most_unemployment": [
+    0.0837,
+    0.0931,
+    0.1024
+   ],
+   "unemployment": [
+    0.0235,
+    0.0258,
+    0.0281
+   ],
+   "inflation": [
+    0.0337,
+    0.1185,
+    0.2032
+   ],
+   "output_swing_pct": [
+    1.4058,
+    1.5004,
+    1.595
+   ],
+   "investment_ratio": [
+    5.1727,
+    5.7617,
+    6.3507
+   ],
+   "consumption_ratio": [
+    0.8159,
+    0.9003,
+    0.9847
+   ],
+   "price_to_income": [
+    5.8819,
+    5.9329,
+    5.9839
+   ],
+   "yearly_swing": [
+    0.1167,
+    0.1394,
+    0.1621
+   ],
+   "momentum": [
+    0.1957,
+    0.2764,
+    0.3571
+   ],
+   "three_year_swing": [
+    0.2046,
+    0.2596,
+    0.3146
+   ],
+   "five_year_link": [
+    -0.8395,
+    -0.7598,
+    -0.6801
+   ],
+   "level": [
+    -20.6567,
+    -20.6336,
+    -20.6106
+   ],
+   "yearly_sales": [
+    0.0661,
+    0.0677,
+    0.0693
+   ],
+   "months_listed": [
+    7.6425,
+    8.4083,
+    9.174
+   ],
+   "own": [
+    0.7962,
+    0.805,
+    0.8139
+   ],
+   "rent": [
+    0.1285,
+    0.1369,
+    0.1453
+   ],
+   "without_home": [
+    0.0576,
+    0.0581,
+    0.0586
+   ],
+   "empty": [
+    0.008,
+    0.0085,
+    0.009
+   ],
+   "rent_yield": [
+    0.0454,
+    0.0462,
+    0.047
+   ],
+   "mortgages": [
+    1.39,
+    1.4217,
+    1.4534
+   ],
+   "savings": [
+    1.2995,
+    1.3315,
+    1.3634
+   ],
+   "arrears_pct": [
+    0.0,
+    0.0003,
+    0.0006
+   ],
+   "taken_per_1000_homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "losses_pct_income": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ltv": [
+    0.5294,
+    0.5377,
+    0.5459
+   ],
+   "lti": [
+    3.0514,
+    3.1283,
+    3.2051
+   ],
+   "output_link": [
+    -0.0433,
+    0.0444,
+    0.1321
+   ],
+   "rent_level": [
+    -20.757,
+    -20.7325,
+    -20.708
+   ],
+   "price_change_pct": [
+    -4.7393,
+    -2.9921,
+    -1.245
+   ],
+   "rent_change_pct": [
+    -0.1237,
+    0.2298,
+    0.5833
+   ],
+   "swing_change": [
+    -0.0392,
+    -0.0173,
+    0.0047
+   ]
+  }
+ },
+ "long": {
+  "worlds": 100,
+  "stable": 100,
+  "errors": [],
+  "most_unemployment": [
+   0.1057,
+   0.1097,
+   0.1136
+  ],
+  "unemployment": [
+   0.02,
+   0.0204,
+   0.0208
+  ],
+  "inflation": [
+   0.1171,
+   0.127,
+   0.1369
+  ],
+  "output_swing_pct": [
+   1.5691,
+   1.5961,
+   1.623
+  ],
+  "investment_ratio": [
+   5.9713,
+   6.0721,
+   6.1729
+  ],
+  "consumption_ratio": [
+   1.0217,
+   1.0409,
+   1.06
+  ],
+  "price_to_income": [
+   6.1729,
+   6.1835,
+   6.1941
+  ],
+  "yearly_swing": [
+   0.0961,
+   0.0995,
+   0.1028
+  ],
+  "momentum": [
+   0.2133,
+   0.2339,
+   0.2545
+  ],
+  "three_year_swing": [
+   0.1669,
+   0.175,
+   0.1831
+  ],
+  "five_year_link": [
+   -0.7083,
+   -0.6867,
+   -0.6652
+  ],
+  "level": [
+   -20.6057,
+   -20.5941,
+   -20.5825
+  ],
+  "yearly_sales": [
+   0.0686,
+   0.0689,
+   0.0691
+  ],
+  "months_listed": [
+   7.3848,
+   7.4564,
+   7.5279
+  ],
+  "own": [
+   0.8184,
+   0.8217,
+   0.825
+  ],
+  "rent": [
+   0.1179,
+   0.121,
+   0.1241
+  ],
+  "without_home": [
+   0.0571,
+   0.0572,
+   0.0574
+  ],
+  "empty": [
+   0.0074,
+   0.0076,
+   0.0078
+  ],
+  "rent_yield": [
+   0.0439,
+   0.044,
+   0.0441
+  ],
+  "mortgages": [
+   1.4311,
+   1.438,
+   1.445
+  ],
+  "savings": [
+   1.3387,
+   1.3455,
+   1.3524
+  ],
+  "arrears_pct": [
+   0.0003,
+   0.0008,
+   0.0013
+  ],
+  "taken_per_1000_homes": [
+   0.0008,
+   0.003,
+   0.0052
+  ],
+  "losses_pct_income": [
+   0.0,
+   0.0001,
+   0.0002
+  ],
+  "ltv": [
+   0.547,
+   0.5485,
+   0.55
+  ],
+  "lti": [
+   3.3769,
+   3.3895,
+   3.4021
+  ],
+  "output_link": [
+   -0.0021,
+   0.0185,
+   0.0392
+  ],
+  "rent_level": [
+   -20.7428,
+   -20.731,
+   -20.7192
+  ],
+  "worst": [
+   0.16500000000000004,
+   0.15500000000000003,
+   0.15300000000000002,
+   0.15000000000000002,
+   0.14800000000000002,
+   0.14500000000000002
+  ]
+ },
+ "map": {
+  "homes=0.86": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    7.0111,
+    7.1126,
+    7.2142
+   ],
+   "yearly_swing": [
+    0.0603,
+    0.0816,
+    0.103
+   ],
+   "unemployment": [
+    0.0166,
+    0.0228,
+    0.029
+   ],
+   "most_unemployment": [
+    0.0668,
+    0.098,
+    0.1292
+   ]
+  },
+  "homes=1.02": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    4.0993,
+    4.4477,
+    4.7961
+   ],
+   "yearly_swing": [
+    0.1723,
+    0.1871,
+    0.2018
+   ],
+   "unemployment": [
+    0.0247,
+    0.0274,
+    0.0302
+   ],
+   "most_unemployment": [
+    0.0773,
+    0.0952,
+    0.1132
+   ]
+  },
+  "wish_scale=3.5": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.4165,
+    5.4586,
+    5.5008
+   ],
+   "yearly_swing": [
+    0.0561,
+    0.0685,
+    0.0808
+   ],
+   "unemployment": [
+    0.0225,
+    0.0245,
+    0.0264
+   ],
+   "most_unemployment": [
+    0.083,
+    0.0992,
+    0.1155
+   ]
+  },
+  "wish_scale=6.5": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.124,
+    6.1699,
+    6.2158
+   ],
+   "yearly_swing": [
+    0.2126,
+    0.2636,
+    0.3146
+   ],
+   "unemployment": [
+    0.0217,
+    0.0241,
+    0.0265
+   ],
+   "most_unemployment": [
+    0.0901,
+    0.1,
+    0.1099
+   ]
+  },
+  "trend_weight=0.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.0721,
+    6.1671,
+    6.2621
+   ],
+   "yearly_swing": [
+    0.059,
+    0.0746,
+    0.0901
+   ],
+   "unemployment": [
+    0.0203,
+    0.0238,
+    0.0272
+   ],
+   "most_unemployment": [
+    0.0895,
+    0.1045,
+    0.1195
+   ]
+  },
+  "trend_weight=0.9": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    4.3159,
+    4.7091,
+    5.1023
+   ],
+   "yearly_swing": [
+    0.2764,
+    0.3124,
+    0.3484
+   ],
+   "unemployment": [
+    0.0278,
+    0.0289,
+    0.03
+   ],
+   "most_unemployment": [
+    0.0921,
+    0.108,
+    0.1239
+   ]
+  },
+  "trend_years=2": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.5953,
+    5.7014,
+    5.8074
+   ],
+   "yearly_swing": [
+    0.2867,
+    0.3141,
+    0.3415
+   ],
+   "unemployment": [
+    0.0248,
+    0.0264,
+    0.0281
+   ],
+   "most_unemployment": [
+    0.0999,
+    0.1197,
+    0.1396
+   ]
+  },
+  "trend_years=6": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.087,
+    6.2151,
+    6.3433
+   ],
+   "yearly_swing": [
+    0.0689,
+    0.0749,
+    0.081
+   ],
+   "unemployment": [
+    0.0225,
+    0.0246,
+    0.0267
+   ],
+   "most_unemployment": [
+    0.0886,
+    0.1017,
+    0.1149
+   ]
+  },
+  "hurry_after=3": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.945,
+    6.0678,
+    6.1906
+   ],
+   "yearly_swing": [
+    0.0707,
+    0.1169,
+    0.1631
+   ],
+   "unemployment": [
+    0.0214,
+    0.0251,
+    0.0287
+   ],
+   "most_unemployment": [
+    0.0685,
+    0.093,
+    0.1175
+   ]
+  },
+  "hurry_after=24": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.0729,
+    6.2104,
+    6.3479
+   ],
+   "yearly_swing": [
+    0.0779,
+    0.1615,
+    0.2451
+   ],
+   "unemployment": [
+    0.0227,
+    0.0241,
+    0.0256
+   ],
+   "most_unemployment": [
+    0.0781,
+    0.115,
+    0.1519
+   ]
+  },
+  "hurry_chance=0.1": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.1463,
+    6.2936,
+    6.4409
+   ],
+   "yearly_swing": [
+    0.0762,
+    0.0962,
+    0.1163
+   ],
+   "unemployment": [
+    0.0197,
+    0.0254,
+    0.0311
+   ],
+   "most_unemployment": [
+    0.078,
+    0.101,
+    0.124
+   ]
+  },
+  "hurry_chance=1.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.1513,
+    6.245,
+    6.3388
+   ],
+   "yearly_swing": [
+    0.083,
+    0.1067,
+    0.1304
+   ],
+   "unemployment": [
+    0.0211,
+    0.0232,
+    0.0253
+   ],
+   "most_unemployment": [
+    0.0712,
+    0.0852,
+    0.0993
+   ]
+  },
+  "choice=10.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.1218,
+    6.1796,
+    6.2375
+   ],
+   "yearly_swing": [
+    0.0594,
+    0.071,
+    0.0826
+   ],
+   "unemployment": [
+    0.0173,
+    0.0219,
+    0.0266
+   ],
+   "most_unemployment": [
+    0.0817,
+    0.0997,
+    0.1178
+   ]
+  },
+  "choice=100.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.6215,
+    5.7792,
+    5.937
+   ],
+   "yearly_swing": [
+    0.1739,
+    0.2192,
+    0.2646
+   ],
+   "unemployment": [
+    0.0236,
+    0.026,
+    0.0284
+   ],
+   "most_unemployment": [
+    0.0936,
+    0.1122,
+    0.1309
+   ]
+  },
+  "hold_years=8.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9892,
+    6.0729,
+    6.1567
+   ],
+   "yearly_swing": [
+    0.0561,
+    0.1019,
+    0.1477
+   ],
+   "unemployment": [
+    0.0218,
+    0.0251,
+    0.0283
+   ],
+   "most_unemployment": [
+    0.1051,
+    0.1142,
+    0.1234
+   ]
+  },
+  "hold_years=30.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.0186,
+    6.0911,
+    6.1635
+   ],
+   "yearly_swing": [
+    0.0545,
+    0.1024,
+    0.1502
+   ],
+   "unemployment": [
+    0.0228,
+    0.0262,
+    0.0295
+   ],
+   "most_unemployment": [
+    0.0779,
+    0.0977,
+    0.1176
+   ]
+  },
+  "cut_chance=0.035": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9704,
+    6.075,
+    6.1797
+   ],
+   "yearly_swing": [
+    0.063,
+    0.1032,
+    0.1434
+   ],
+   "unemployment": [
+    0.0218,
+    0.0266,
+    0.0313
+   ],
+   "most_unemployment": [
+    0.0953,
+    0.1105,
+    0.1257
+   ]
+  },
+  "cut_chance=0.14": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9971,
+    6.1304,
+    6.2637
+   ],
+   "yearly_swing": [
+    0.0692,
+    0.1087,
+    0.1483
+   ],
+   "unemployment": [
+    0.0248,
+    0.026,
+    0.0272
+   ],
+   "most_unemployment": [
+    0.0884,
+    0.1102,
+    0.1321
+   ]
+  },
+  "memory=0.25": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.0185,
+    6.1247,
+    6.2308
+   ],
+   "yearly_swing": [
+    0.1251,
+    0.1622,
+    0.1993
+   ],
+   "unemployment": [
+    0.0219,
+    0.025,
+    0.028
+   ],
+   "most_unemployment": [
+    0.0888,
+    0.098,
+    0.1072
+   ]
+  },
+  "memory=0.9": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9833,
+    6.0953,
+    6.2073
+   ],
+   "yearly_swing": [
+    0.0197,
+    0.0276,
+    0.0356
+   ],
+   "unemployment": [
+    0.0218,
+    0.0251,
+    0.0284
+   ],
+   "most_unemployment": [
+    0.0857,
+    0.1,
+    0.1143
+   ]
+  },
+  "rent_scale=0.18": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    4.9321,
+    5.0263,
+    5.1206
+   ],
+   "yearly_swing": [
+    0.269,
+    0.3053,
+    0.3416
+   ],
+   "unemployment": [
+    0.0219,
+    0.0247,
+    0.0275
+   ],
+   "most_unemployment": [
+    0.1034,
+    0.1147,
+    0.1261
+   ]
+  },
+  "rent_scale=0.33": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.1264,
+    6.2407,
+    6.355
+   ],
+   "yearly_swing": [
+    0.0599,
+    0.0721,
+    0.0844
+   ],
+   "unemployment": [
+    0.0239,
+    0.0259,
+    0.0279
+   ],
+   "most_unemployment": [
+    0.0912,
+    0.1092,
+    0.1273
+   ]
+  },
+  "rent_cut=0.02": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.1382,
+    6.2413,
+    6.3444
+   ],
+   "yearly_swing": [
+    0.0678,
+    0.1016,
+    0.1354
+   ],
+   "unemployment": [
+    0.0208,
+    0.0227,
+    0.0246
+   ],
+   "most_unemployment": [
+    0.0739,
+    0.0865,
+    0.0991
+   ]
+  },
+  "rent_cut=0.1": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.8781,
+    6.0356,
+    6.1932
+   ],
+   "yearly_swing": [
+    0.1018,
+    0.1349,
+    0.168
+   ],
+   "unemployment": [
+    0.025,
+    0.0266,
+    0.0282
+   ],
+   "most_unemployment": [
+    0.0882,
+    0.1085,
+    0.1288
+   ]
+  },
+  "landlords=0.05": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9493,
+    6.0481,
+    6.1469
+   ],
+   "yearly_swing": [
+    0.0945,
+    0.1355,
+    0.1765
+   ],
+   "unemployment": [
+    0.0185,
+    0.024,
+    0.0295
+   ],
+   "most_unemployment": [
+    0.056,
+    0.092,
+    0.128
+   ]
+  },
+  "landlords=0.2": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.0347,
+    6.1677,
+    6.3006
+   ],
+   "yearly_swing": [
+    0.0951,
+    0.1089,
+    0.1227
+   ],
+   "unemployment": [
+    0.0219,
+    0.0245,
+    0.0271
+   ],
+   "most_unemployment": [
+    0.0862,
+    0.1,
+    0.1138
+   ]
+  },
+  "landlord_choice=25.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.2157,
+    6.2487,
+    6.2817
+   ],
+   "yearly_swing": [
+    0.0819,
+    0.1109,
+    0.1398
+   ],
+   "unemployment": [
+    0.0216,
+    0.0224,
+    0.0232
+   ],
+   "most_unemployment": [
+    0.0766,
+    0.0937,
+    0.1109
+   ]
+  },
+  "landlord_choice=200.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9574,
+    6.0469,
+    6.1364
+   ],
+   "yearly_swing": [
+    0.0711,
+    0.1104,
+    0.1496
+   ],
+   "unemployment": [
+    0.021,
+    0.0241,
+    0.0272
+   ],
+   "most_unemployment": [
+    0.0821,
+    0.0977,
+    0.1134
+   ]
+  },
+  "max_ltv=0.7": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    4.1059,
+    4.1895,
+    4.2732
+   ],
+   "yearly_swing": [
+    0.0394,
+    0.083,
+    0.1266
+   ],
+   "unemployment": [
+    0.0181,
+    0.0214,
+    0.0247
+   ],
+   "most_unemployment": [
+    0.0751,
+    0.0912,
+    0.1074
+   ]
+  },
+  "max_ltv=0.95": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.3584,
+    6.413,
+    6.4676
+   ],
+   "yearly_swing": [
+    0.0748,
+    0.0903,
+    0.1057
+   ],
+   "unemployment": [
+    0.0203,
+    0.025,
+    0.0297
+   ],
+   "most_unemployment": [
+    0.0839,
+    0.1007,
+    0.1176
+   ]
+  },
+  "max_lti=3.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    4.5034,
+    4.5551,
+    4.6069
+   ],
+   "yearly_swing": [
+    0.0601,
+    0.0703,
+    0.0805
+   ],
+   "unemployment": [
+    0.0206,
+    0.0224,
+    0.0242
+   ],
+   "most_unemployment": [
+    0.0729,
+    0.0897,
+    0.1066
+   ]
+  },
+  "max_lti=7.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.055,
+    6.1198,
+    6.1846
+   ],
+   "yearly_swing": [
+    0.091,
+    0.1075,
+    0.124
+   ],
+   "unemployment": [
+    0.0207,
+    0.0236,
+    0.0264
+   ],
+   "most_unemployment": [
+    0.0896,
+    0.1067,
+    0.1239
+   ]
+  },
+  "max_payment=0.3": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.2235,
+    5.3184,
+    5.4134
+   ],
+   "yearly_swing": [
+    0.0701,
+    0.0919,
+    0.1137
+   ],
+   "unemployment": [
+    0.0189,
+    0.0206,
+    0.0223
+   ],
+   "most_unemployment": [
+    0.0687,
+    0.0817,
+    0.0948
+   ]
+  },
+  "max_payment=0.5": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.1458,
+    6.2069,
+    6.2681
+   ],
+   "yearly_swing": [
+    0.1165,
+    0.1346,
+    0.1526
+   ],
+   "unemployment": [
+    0.0212,
+    0.0242,
+    0.0272
+   ],
+   "most_unemployment": [
+    0.0862,
+    0.1217,
+    0.1573
+   ]
+  },
+  "payment_test=0.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.1359,
+    6.1702,
+    6.2046
+   ],
+   "yearly_swing": [
+    0.1179,
+    0.1513,
+    0.1848
+   ],
+   "unemployment": [
+    0.0194,
+    0.0226,
+    0.0258
+   ],
+   "most_unemployment": [
+    0.0824,
+    0.0937,
+    0.1051
+   ]
+  },
+  "payment_test=0.05": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.7519,
+    5.784,
+    5.8161
+   ],
+   "yearly_swing": [
+    0.0805,
+    0.0952,
+    0.1099
+   ],
+   "unemployment": [
+    0.0177,
+    0.0218,
+    0.0258
+   ],
+   "most_unemployment": [
+    0.0625,
+    0.0877,
+    0.113
+   ]
+  },
+  "home_margin=0.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.3381,
+    6.435,
+    6.5318
+   ],
+   "yearly_swing": [
+    0.1095,
+    0.1455,
+    0.1814
+   ],
+   "unemployment": [
+    0.0218,
+    0.0255,
+    0.0291
+   ],
+   "most_unemployment": [
+    0.0852,
+    0.103,
+    0.1208
+   ]
+  },
+  "home_margin=0.04": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.571,
+    5.6361,
+    5.7012
+   ],
+   "yearly_swing": [
+    0.0958,
+    0.1069,
+    0.118
+   ],
+   "unemployment": [
+    0.0185,
+    0.0241,
+    0.0296
+   ],
+   "most_unemployment": [
+    0.0907,
+    0.1157,
+    0.1408
+   ]
+  },
+  "savings_gap=0.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.2069,
+    6.2663,
+    6.3256
+   ],
+   "yearly_swing": [
+    0.0846,
+    0.1317,
+    0.1789
+   ],
+   "unemployment": [
+    0.0196,
+    0.0232,
+    0.0267
+   ],
+   "most_unemployment": [
+    0.0802,
+    0.096,
+    0.1118
+   ]
+  },
+  "savings_gap=0.015": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.0344,
+    6.1075,
+    6.1806
+   ],
+   "yearly_swing": [
+    0.0713,
+    0.1093,
+    0.1473
+   ],
+   "unemployment": [
+    0.019,
+    0.0231,
+    0.0272
+   ],
+   "most_unemployment": [
+    0.0674,
+    0.0948,
+    0.1221
+   ]
+  },
+  "home_weight=0.2": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.113,
+    6.1371,
+    6.1611
+   ],
+   "yearly_swing": [
+    0.1229,
+    0.1383,
+    0.1537
+   ],
+   "unemployment": [
+    0.0239,
+    0.0261,
+    0.0283
+   ],
+   "most_unemployment": [
+    0.0974,
+    0.1095,
+    0.1216
+   ]
+  },
+  "home_weight=1.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.8434,
+    6.0262,
+    6.209
+   ],
+   "yearly_swing": [
+    0.0701,
+    0.1188,
+    0.1676
+   ],
+   "unemployment": [
+    0.0213,
+    0.0245,
+    0.0277
+   ],
+   "most_unemployment": [
+    0.0769,
+    0.102,
+    0.1271
+   ]
+  },
+  "patience=3": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9556,
+    6.0819,
+    6.2081
+   ],
+   "yearly_swing": [
+    0.076,
+    0.122,
+    0.1679
+   ],
+   "unemployment": [
+    0.0189,
+    0.0212,
+    0.0236
+   ],
+   "most_unemployment": [
+    0.0671,
+    0.0885,
+    0.1099
+   ]
+  },
+  "patience=12": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9556,
+    6.0819,
+    6.2081
+   ],
+   "yearly_swing": [
+    0.076,
+    0.122,
+    0.1679
+   ],
+   "unemployment": [
+    0.0189,
+    0.0212,
+    0.0236
+   ],
+   "most_unemployment": [
+    0.0671,
+    0.0885,
+    0.1099
+   ]
+  },
+  "leave_years=25.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.4543,
+    5.4838,
+    5.5133
+   ],
+   "yearly_swing": [
+    0.1396,
+    0.1613,
+    0.1829
+   ],
+   "unemployment": [
+    0.0254,
+    0.0273,
+    0.0292
+   ],
+   "most_unemployment": [
+    0.0922,
+    0.1022,
+    0.1123
+   ]
+  },
+  "leave_years=100.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.4778,
+    6.6963,
+    6.9148
+   ],
+   "yearly_swing": [
+    0.0485,
+    0.1009,
+    0.1533
+   ],
+   "unemployment": [
+    0.0179,
+    0.0214,
+    0.025
+   ],
+   "most_unemployment": [
+    0.0716,
+    0.0987,
+    0.1259
+   ]
+  },
+  "save_share=0.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    4.7237,
+    4.9633,
+    5.2028
+   ],
+   "yearly_swing": [
+    0.127,
+    0.1767,
+    0.2264
+   ],
+   "unemployment": [
+    0.0185,
+    0.0211,
+    0.0237
+   ],
+   "most_unemployment": [
+    0.0889,
+    0.0942,
+    0.0996
+   ]
+  },
+  "save_share=0.2": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.2825,
+    6.3318,
+    6.3811
+   ],
+   "yearly_swing": [
+    0.0852,
+    0.122,
+    0.1587
+   ],
+   "unemployment": [
+    0.0191,
+    0.0232,
+    0.0272
+   ],
+   "most_unemployment": [
+    0.0736,
+    0.098,
+    0.1224
+   ]
+  },
+  "save_target=0.1": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.985,
+    6.0782,
+    6.1714
+   ],
+   "yearly_swing": [
+    0.0923,
+    0.1234,
+    0.1545
+   ],
+   "unemployment": [
+    0.022,
+    0.0285,
+    0.035
+   ],
+   "most_unemployment": [
+    0.0927,
+    0.1077,
+    0.1228
+   ]
+  },
+  "save_target=0.4": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.044,
+    6.1965,
+    6.349
+   ],
+   "yearly_swing": [
+    0.0832,
+    0.1065,
+    0.1298
+   ],
+   "unemployment": [
+    0.0201,
+    0.0223,
+    0.0245
+   ],
+   "most_unemployment": [
+    0.0553,
+    0.0805,
+    0.1057
+   ]
+  },
+  "first_debt=0.2": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.892,
+    6.0324,
+    6.1729
+   ],
+   "yearly_swing": [
+    0.0826,
+    0.132,
+    0.1813
+   ],
+   "unemployment": [
+    0.0253,
+    0.0296,
+    0.0339
+   ],
+   "most_unemployment": [
+    0.1021,
+    0.1212,
+    0.1404
+   ]
+  },
+  "first_debt=0.8": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.0802,
+    6.1529,
+    6.2257
+   ],
+   "yearly_swing": [
+    0.0894,
+    0.1196,
+    0.1498
+   ],
+   "unemployment": [
+    0.0201,
+    0.0214,
+    0.0228
+   ],
+   "most_unemployment": [
+    0.0903,
+    0.0962,
+    0.1022
+   ]
+  },
+  "owners=0.5": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9965,
+    6.1167,
+    6.2369
+   ],
+   "yearly_swing": [
+    0.1015,
+    0.1325,
+    0.1635
+   ],
+   "unemployment": [
+    0.0227,
+    0.0269,
+    0.0311
+   ],
+   "most_unemployment": [
+    0.0877,
+    0.1035,
+    0.1193
+   ]
+  },
+  "owners=0.8": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.1697,
+    6.2008,
+    6.2318
+   ],
+   "yearly_swing": [
+    0.0644,
+    0.0956,
+    0.1268
+   ],
+   "unemployment": [
+    0.0216,
+    0.0238,
+    0.0259
+   ],
+   "most_unemployment": [
+    0.0813,
+    0.0955,
+    0.1097
+   ]
+  },
+  "keep_months=1.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.345,
+    6.4017,
+    6.4583
+   ],
+   "yearly_swing": [
+    0.0892,
+    0.1196,
+    0.1501
+   ],
+   "unemployment": [
+    0.0232,
+    0.025,
+    0.0267
+   ],
+   "most_unemployment": [
+    0.0906,
+    0.1057,
+    0.1209
+   ]
+  },
+  "keep_months=6.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.2275,
+    5.3719,
+    5.5164
+   ],
+   "yearly_swing": [
+    0.1085,
+    0.1502,
+    0.1918
+   ],
+   "unemployment": [
+    0.0198,
+    0.021,
+    0.0221
+   ],
+   "most_unemployment": [
+    0.0795,
+    0.0867,
+    0.094
+   ]
+  },
+  "first_price=3.5": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9247,
+    6.0726,
+    6.2205
+   ],
+   "yearly_swing": [
+    0.0993,
+    0.1239,
+    0.1485
+   ],
+   "unemployment": [
+    0.0196,
+    0.0261,
+    0.0326
+   ],
+   "most_unemployment": [
+    0.0721,
+    0.0965,
+    0.1209
+   ]
+  },
+  "first_price=7.0": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.0641,
+    6.1909,
+    6.3178
+   ],
+   "yearly_swing": [
+    0.0716,
+    0.0898,
+    0.108
+   ],
+   "unemployment": [
+    0.0248,
+    0.0267,
+    0.0286
+   ],
+   "most_unemployment": [
+    0.0904,
+    0.1265,
+    0.1626
+   ]
+  },
+  "bands=5": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    5.9935,
+    6.0419,
+    6.0902
+   ],
+   "yearly_swing": [
+    0.1483,
+    0.1847,
+    0.2211
+   ],
+   "unemployment": [
+    0.0207,
+    0.0248,
+    0.0289
+   ],
+   "most_unemployment": [
+    0.0815,
+    0.0922,
+    0.103
+   ]
+  },
+  "bands=20": {
+   "worlds": 4,
+   "stable": 4,
+   "errors": [],
+   "price_to_income": [
+    6.0461,
+    6.1279,
+    6.2096
+   ],
+   "yearly_swing": [
+    0.0647,
+    0.0845,
+    0.1042
+   ],
+   "unemployment": [
+    0.026,
+    0.0285,
+    0.031
+   ],
+   "most_unemployment": [
+    0.0807,
+    0.0885,
+    0.0963
+   ]
+  }
+ },
+ "after_check_long_spending": {
+  "open": {
+   "consumption_ratio": [
+    0.9926,
+    1.0446,
+    1.0966
+   ],
+   "unemployment": [
+    0.0192,
+    0.0205,
+    0.0218
+   ],
+   "output_swing_pct": [
+    1.5492,
+    1.5967,
+    1.6442
+   ],
+   "investment_ratio": [
+    5.8418,
+    6.1107,
+    6.3795
+   ]
+  },
+  "closed": {
+   "consumption_ratio": [
+    0.8611,
+    0.913,
+    0.9649
+   ],
+   "unemployment": [
+    0.0138,
+    0.0259,
+    0.038
+   ],
+   "output_swing_pct": [
+    1.6119,
+    1.8282,
+    2.0445
+   ],
+   "investment_ratio": [
+    5.3144,
+    5.6996,
+    6.0848
+   ]
+  },
+  "difference": [
+   0.0542,
+   0.1316,
+   0.209
+  ]
+ }
+}

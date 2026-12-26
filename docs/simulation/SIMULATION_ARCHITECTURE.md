@@ -1,6 +1,6 @@
 # Simulation architecture
 
-**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1. Stage 2 was approved later the same day, and stage 3 on 25 December 2026.** Stage 4 and later each need approval. Replaces v0.2, which was approved the same day for a narrower goal.
+**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1. Stage 2 was approved later the same day, stage 3 on 25 December 2026 and stage 4 on 26 December 2026.** Stage 5 and later each need approval. Replaces v0.2, which was approved the same day for a narrower goal.
 
 ## Objective
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
@@ -111,7 +111,7 @@ Real income and expenses arrive through an **outside account**, shown as its own
 | BeforeIT.jl (Julia) | Detailed national economy | Its documentation says AGPL-3.0 and its repository holds an Apache-2.0 file. Unresolved | Reference only |
 | Mesa 3.5.5 (Python) | General agent framework, no economics | Apache-2.0, not installed | Not needed. Arrays are simpler for these rules |
 | Eurace@Unibi | Broad economy with a share index | Licence not confirmed | Reference only |
-| Bank of England style housing models | Close match for property | Licence not checked | Reference for stage 4 |
+| Bank of England style housing models | Close match for property | MIT licence | Rules and published settings used in stage 4, no code copied |
 
 **Recommendation:** write a compact engine with the approved numerical packages, following published rules, and check it against published results. No new package is required.
 

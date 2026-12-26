@@ -474,3 +474,53 @@ Largest daily rise in any safe-settings case: 10%.
 **Safe settings.** 36 cases, 4 worlds of 40 years each. 36 were fully stable.
 
 Unit tests: 52 of 52 pass.
+
+## Stage 4, homes, rent and mortgages: test plan, fixed 26 December 2026 before the final runs
+Trials used seeds from 93000. Final runs use seeds from 71000, not used before. The home market opens after 20 years and nothing is measured for the next 10. "Change" means pairs of worlds with the same seed. Trials already showed roughly what to expect, so a pass shows the results hold on new worlds. It is not independent evidence.
+
+| ID | Test | Pass mark |
+|---|---|---|
+| R1 | Accounts and separation, 8 worlds | No accounting error in any run. With homes closed, every stage 3 series is identical |
+| R2 | 5% more homes, 24 pairs | Average price falls, 95% interval below zero |
+| R3 | Mortgage rate one point higher, expectations off, 24 pairs | Average price falls, 95% interval below zero, and the average fall is 1.8% to 13%, the span of estimates in [GLAGOTGYO13] |
+| R4 | Loans limited to 3 years of income, 24 pairs | Average price falls, 95% interval below zero |
+| R5 | Buyers and landlords expect no growth, 24 pairs | Yearly price swings shrink by at least a third, 95% interval below zero |
+| R6 | Size of three-year price changes, 40 worlds | Average standard deviation 0.10 to 0.30. United States: about 0.20 [GLAGYO06] |
+| R7 | Momentum and reversal, 40 worlds | Year-to-year link 0.2 to 0.7, and the five-year link below zero, both on average with intervals inside |
+| R8 | The rest of the economy, 40 worlds | Household purchases swing less than output on average, 95% interval below 1. Average unemployment below 5% |
+| R9 | Loan limits also calm prices (R4 worlds) | Yearly swings shrink, 95% interval below zero. BAPTISTA16 finds this. Trials were unclear |
+| R10 | More landlords make prices swing more (landlords doubled) | Yearly swings grow, 95% interval above zero. BAPTISTA16 finds this. Trials did not, so a miss is likely |
+| R11 | Six extreme shocks, 4 worlds each | No error, every series finite |
+| R12 | 100 worlds, 85 years after the first 10 | At least 95 with unemployment never above 20% and inflation between −2% and 6% |
+
+**Gate for stage 5:** R1, R2, R3, R4, R5, R11 and R12. Safe settings (30 settings, low and high) are reported without a mark.
+
+## Stage 4, homes, rent and mortgages: results, 26 December 2026
+Numbers: `research_prototype/results_stage4.json`. **Gate for stage 5: met.** Uncalibrated and not empirically validated.
+
+| ID | Test | Result (95% interval) | Verdict |
+|---|---|---|---|
+| R1 | Accounts and separation | No accounting error, 8 of 8 worlds identical | Pass |
+| R2 | 5% more homes | Price -22.0 (-23.7 to -20.3)% | Pass |
+| R3 | Mortgage rate one point higher | Price -4.6 (-5.5 to -3.6)%. With expectations on: -3.0 (-4.7 to -1.2)% | Pass |
+| R4 | Loans at most 3 years of income | Price -25.7 (-27.4 to -24.0)% | Pass |
+| R5 | No expected growth | Yearly swing falls from 15.7% to 6.8% | Pass |
+| R6 | Three-year price changes | 0.23 (0.21 to 0.25) | Pass |
+| R7 | Momentum and reversal | 0.31 (0.27 to 0.34); five-year link -0.76 (-0.80 to -0.72) | Pass |
+| R8 | Rest of the economy | Purchases 0.95 (0.91 to 1.00) times output, close to the limit. Unemployment 2.4 (2.3 to 2.5)% | Pass |
+| R9 | Loan limits calm prices | Swing changes by -6.3 (-8.2 to -4.4) points | Pass |
+| R10 | Twice the landlords | Swing changes by -2.4 (-4.7 to -0.1) points, the wrong direction. Halving them also lowers it | **Fail** |
+| R11 | Extreme shocks | All finite. Largest monthly price move 66% (log). Half of deposits lost: 24% unemployment ten years later | Pass |
+| R12 | 100 worlds, 85 years | 100 stable. Highest unemployment in the worst worlds: 17%, 16%, 15%, 15% | Pass |
+
+**The housing market in the 40 normal worlds.** Prices average 6.2 years of average income. 80% of households own their home, 14% rent and 6% have no home of their own. Rent yields 4.4% a year. Homes for sale have been listed for 8 months on average. The bank takes 0.004 homes per 1,000 a year.
+
+**Supply is too strong.** 5% more homes lower prices by about 22%. The UK government estimate is about 2% for each 1%, so about 10% [GLEESON23]. More homes also made prices swing more here (+7 points a year). The cause was not studied.
+
+**Household spending swings too much over long periods.** R8 passes on its 40 worlds of 40 years, but in the 100 worlds of 85 years purchases swing 1.04 (1.02 to 1.06) times as much as output. The mark did not cover those worlds. A check added afterwards, on 16 new pairs of 85 years, gives 1.04 (0.99 to 1.10) with homes and 0.91 (0.86 to 0.96) without, a difference of 0.13 (0.05 to 0.21). So homes cause it. Read R8 as not settled.
+
+**Trial history.** About a dozen versions were tried on trial worlds before the plan was fixed. The published settings alone caused collapse or left homes unsold for years. The savings release rule, the price cut rule and the four-year look-back were chosen on those worlds, partly to bring price swings near the US size, so R6 and R12 are weak evidence.
+
+**Safe settings.** 60 cases, 4 worlds of 30 years each. 60 were fully stable.
+
+Unit tests: 60 of 60 pass.

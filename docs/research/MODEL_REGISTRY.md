@@ -2,7 +2,7 @@
 
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
 
-Statuses are defined in `RESEARCH_POLICY.md`. The new roles and the architecture were **approved on 24 December 2026. Stages 1 and 2 were approved and are built. Stage 3 was approved on 25 December 2026 and is built. Stage 4 and later are not approved**. Models of later stages stay PROPOSED until their stage is approved. Nothing is calibrated or empirically validated.
+Statuses are defined in `RESEARCH_POLICY.md`. The new roles and the architecture were **approved on 24 December 2026. Stages 1 and 2 were approved and are built. Stage 3 was approved on 25 December 2026 and is built. Stage 4 was approved on 26 December 2026 and is built. Stage 5 and later are not approved**. Models of later stages stay PROPOSED until their stage is approved. Nothing is calibrated or empirically validated.
 
 ## The eight existing models under the new objective
 Six stay as they are or grow in importance. Two change role. None is discarded.
@@ -39,7 +39,9 @@ FIN-01 and FIN-02 stay `APPROVED` for the prototype until this change of role is
 | MKT-04 | Dealer and share accounts | One dealer with limited cash and shares [GABKOI21, COMFOR10] | Market clearing [BROHOM98] | 3 | BUILT, gate met |
 | MKT-05 | Spending from share prices | 3.2 cents a year per unit of the lasting gap between price and value, building up slowly [CHORNEN21, LETLUD04, CAROTS11] | All share wealth, which counted profits twice; no link | 3 | BUILT, gate met |
 | MKT-02 | Borrowing by investors | Loan limits and forced sales [THURNER12] | None | 5 | CANDIDATE |
-| HOU-05 | Homes, rent, mortgages | Bids and offers with loan limits [BAPTISTA16] | HOU-01 price equation | 4 | PROPOSED |
+| HOU-05 | Buying and selling homes | Bids and offers [BAPTISTA16, CARRO22] | HOU-01 price equation | 4 | Built, uncalibrated |
+| HOU-06 | Mortgages and home savings | Loan limits [CARRO22], exact accounts, repossession | Separate housing wealth effect | 4 | Built, uncalibrated |
+| HOU-07 | Renting | Rent bids and leases [BAPTISTA16, CARRO22] | Fixed rent yield | 4 | Built, uncalibrated |
 | ECO-10 | Innovation and growth | Research, imitation and competition [DOSI10] | Solow trend | 5 | CANDIDATE |
 | ECO-11 | Bank contagion | Losses pass between banks [GAIKAP10] | One bank | 5 | CANDIDATE |
 

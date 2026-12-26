@@ -51,6 +51,15 @@
 - **Households do not choose shares.** They own the market together in proportion to deposits. Companies cannot raise money by selling shares.
 - **Several values are our choices**, tuned on trial worlds: the size of shocks to single shares, the dealer's size and how weakness of the dealer affects prices.
 
+## Found by stage 4, homes and mortgages
+- **A home price boom does not lift the wider economy, by construction.** Money moves between households, but the rules stop the home market from adding much spending overall, and yearly home price changes show no link with output. Do not teach that a housing boom or crash causes a recession here.
+- **Prices react too strongly to supply**, about 4% for each 1% of homes. The UK estimate is about 2%.
+- **Mortgages are safer than in reality.** Borrowers almost never lose their home, because they use savings first. Do not teach that borrowing the maximum is safe.
+- **More landlords do not make prices swing more**, unlike in the source model.
+- **Nobody builds homes**, and location does not exist. Rents barely respond to supply.
+- **Settings are British or hypothetical.** Malaysian loan rules, stamp duty and property gains tax are missing.
+- **Household purchases swing slightly more than output over 85 years** (1.04 times). They should swing less, and do when the home market is closed (0.91).
+
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.
 - 81 of 99 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.

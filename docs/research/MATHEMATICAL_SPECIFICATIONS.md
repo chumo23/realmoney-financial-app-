@@ -1042,3 +1042,165 @@ measure the gap between price and value; let the lasting part build up slowly; a
 ```
 
 **Tests required.** Unit: a price fall lowers planned spending; no gap, no extra spending. Integration: H1, H2, M11, M13.
+
+# Virtual economy, stage 4
+
+Added 26 December 2026. Built in `research_prototype/capitalworld_sim/housing.py`. **Uncalibrated and not empirically validated.** Published values describe the United Kingdom, not Malaysia. They come from the settings file the authors of [CARRO22] publish with their code. No code was copied.
+
+## HOU-05: Buying and selling homes
+
+**Simulation purpose.** Let home prices come from households that buy, sell and wait.
+
+**Original research.** Baptista and others (2016) [BAPTISTA16]; Carro and others (2022) [CARRO22].
+
+**DOI or source.** [10.2139/ssrn.2850414](https://doi.org/10.2139/ssrn.2850414), read through a page reader. [10.1093/icc/dtac030](https://doi.org/10.1093/icc/dtac030), working paper version read in part, with the authors' [settings file](https://github.com/INET-Complexity/housing-model).
+
+**Equations.** `PUBLISHED`:
+```
+wanted price     p = α·Y·(y/Y)^β·e^ε,   capped by the loan limits of HOU-06
+expected growth  g = γ·(yearly growth over the past years) + c
+buy, not rent    P = σ(θ·[rent·(1 + λ) − (yearly mortgage payments − p·g)])
+owner lists home P = 1/(12·17) a month
+asking price     usual price of the band × (1 + about 4%)
+landlord buys    P(year) = σ(100·[leverage·(w·g + (1 − w)·rent yield) − loan cost])
+several buyers   the price rises in steps of 7.5%, and a random buyer who can still pay wins
+```
+`ADAPTED`:
+```
+landlord's return is compared with the return expected on shares: subtract policy rate + 4.32%
+a home unsold for 6 months has a 40% monthly chance of a price cut, instead of 7%
+opening spread of home values = √((β·spread of log incomes)² + σ_ε²)
+```
+
+**Variables.** `y` yearly income; `Y` average income; `w` landlord's weight on growth; `σ()` logistic function.
+
+**Parameters and units.** PUBLISHED: β 0.789; σ_ε 0.41; γ 0.44; c −0.007; λ 0.4; holding period 17 years; bid step 1.0746; cut size e^N(1.453, 0.707)%; landlord weights 0.1, 0.5, 0.9. ADAPTED: α 4.9 years; θ 30 per average income; growth looks back 4 years (source 2); 0.95 homes per household (source 0.86); 10 bands (source 48); landlords 10% of households; 70% owners at the start. `UNCALIBRATED`.
+
+**Estimation.** α and θ were converted from pounds to average incomes. The cut rule and the look-back were chosen on trial worlds: the published values left homes unsold for years or gave booms far larger than in US data.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Opens after 240 months at 4.9 years of average income. The first 10 years are not measured.
+
+**Assumptions.** A fixed number of homes. Homes differ only in quality band. Nobody builds, and nobody moves for work.
+
+**Empirical evidence.** The source finds that booms and busts nearly vanish when expected growth is zero. This version is tested for the same.
+
+**Known limitations.** No construction, no location, no agents' fees or stamp duty. Prices react more strongly to supply than the UK estimate of about 2% for each 1% of homes [GLEESON23].
+
+**Computational complexity.** O(buyers × homes) a month.
+
+**Alternatives considered.** Price equation HOU-01, kept as a benchmark; user cost; hedonic pricing.
+
+**Reason for selection.** Prices, waiting times and booms come from decisions a player can understand.
+
+**Modifications for the game.** Money amounts scale with this economy's incomes.
+
+**Pseudocode.** ```
+each month: some owners and landlords list; unsold homes may get cheaper; buyers bid; best homes first; price of each band updates
+```
+
+**Tests required.** `tests/test_housing.py`; R2 to R7, R9 and R10.
+
+## HOU-06: Mortgages and home savings
+
+**Simulation purpose.** Lend for homes with exact accounts, and let borrowers default.
+
+**Original research.** Baptista and others (2016) [BAPTISTA16]; Carro and others (2022) [CARRO22]. Payment test: Bank of England rule of 2014. Losses and repossession: `ADAPTED`, the source has none.
+
+**DOI or source.** [10.2139/ssrn.2850414](https://doi.org/10.2139/ssrn.2850414), read through a page reader. [10.1093/icc/dtac030](https://doi.org/10.1093/icc/dtac030), working paper version read in part, with the authors' [settings file](https://github.com/INET-Complexity/housing-model). [Bank of England, withdrawal of the affordability test](https://www.bankofengland.co.uk/paper/2022/withdrawal-of-the-fpcs-affordability-test-recommendation).
+
+**Equations.** `PUBLISHED`:
+```
+monthly payment  D·i/(1 − (1 + i)^−n)
+owner's loan     ≤ 90% of the price, ≤ 5.6 years of income, payments ≤ 40% of income
+landlord's loan  ≤ 75% of the price, rent ≥ 1.2 × interest at 5% or more
+```
+`ACCOUNTING`:
+```
+deposits + home savings + bank equity = business loans + mortgages + public debt + issued money
+```
+`ADAPTED`:
+```
+payments must be affordable at 3 points above the mortgage rate
+mortgage rate = policy rate + 1.5%;  savings rate = policy rate − 0.5%
+six missed payments: the bank takes and sells the home, bears any loss and returns any surplus
+savings released each month = loan principal repaid + money put aside + cash paid for homes
+```
+
+**Variables.** `D` debt; `i` monthly rate; `n` months left.
+
+**Parameters and units.** Term 300 months. Bank keeps 35% of the business-loan capital share against mortgages. Households without their own home put aside 10% of income until they hold 20% of the wanted price. All ADAPTED values are hypothetical.
+
+**Estimation.** The release rule replaced a fixed release rate. In trials a slow rate caused mass unemployment and a fast one an overheated economy.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** First mortgages are 60% of the price at random ages, matched by home savings and bank equity.
+
+**Assumptions.** One bank. Variable rates for all. One loan per home.
+
+**Empirical evidence.** None claimed.
+
+**Known limitations.** **By construction, the home market moves spending money between households but adds almost none.** A home price boom therefore cannot cause a wider boom through spending. Few borrowers default, because savings are used first. No Malaysian rules, such as the 70% limit on a third home loan, are included.
+
+**Computational complexity.** O(homes) a month.
+
+**Alternatives considered.** Separate housing wealth effect on spending, left out to avoid double counting until it has its own evidence and test.
+
+**Reason for selection.** It keeps every ringgit traceable and the wider economy stable.
+
+**Modifications for the game.** See ADAPTED above.
+
+**Pseudocode.** ```
+each month: rent; interest, then principal, from cash, then savings; interest on savings; savings release; repossessions
+```
+
+**Tests required.** Accounts checked every month to the smallest unit; R1, R3, R4, R9, R11.
+
+## HOU-07: Renting
+
+**Simulation purpose.** Match households without their own home to empty homes.
+
+**Original research.** Baptista and others (2016) [BAPTISTA16]; Carro and others (2022) [CARRO22].
+
+**DOI or source.** [10.2139/ssrn.2850414](https://doi.org/10.2139/ssrn.2850414), read through a page reader. [10.1093/icc/dtac030](https://doi.org/10.1093/icc/dtac030), working paper version read in part, with the authors' [settings file](https://github.com/INET-Complexity/housing-model).
+
+**Equations.** `PUBLISHED`:
+```
+wanted rent  μ·Y·(y/Y)^0.346
+new rent     usual rent of the band × (1 + about 2%);  an empty home's rent falls 5% a month
+lease        12 to 24 months
+```
+`ADAPTED`: rent is at most half of income; homes for sale can be let meanwhile; two unpaid months end a lease; households leave after 50 years on average, and another household inherits.
+
+**Variables.** As above.
+
+**Parameters and units.** μ 0.245 of average income, converted from pounds. Opening rent yield 5%.
+
+**Estimation.** Converted, not estimated.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Homes not lived in by owners belong to landlords.
+
+**Assumptions.** Tenants take the best home they can afford.
+
+**Empirical evidence.** None claimed.
+
+**Known limitations.** About 6% of households have no home of their own, because there are 95 homes for every 100 households. The model treats them as living with others. Rents hardly react to supply.
+
+**Computational complexity.** O(tenants × homes) a month.
+
+**Alternatives considered.** Fixed rent yield.
+
+**Reason for selection.** Same source as HOU-05.
+
+**Modifications for the game.** See ADAPTED.
+
+**Pseudocode.** ```
+end leases; cut rents of empty homes; tenants bid; best homes first
+```
+
+**Tests required.** `tests/test_housing.py`; R11.
+

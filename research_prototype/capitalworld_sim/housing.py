@@ -14,6 +14,7 @@ from .credit import BankAccounts
 from .equity import EquityParams, ShareEconomy
 
 NOBODY = -1
+PLAYER = -2             # stage 6
 
 
 @dataclass(frozen=True)
@@ -101,16 +102,17 @@ class HomeAccounts(BankAccounts):
             self.home_opening = self.savings.copy(), self.mortgages.copy()
             self.home_flow = [np.zeros_like(self.savings), np.zeros_like(self.mortgages)]
 
-    def home(self, name, cash=0, savings=0, mortgages=0, equity=0):
+    def home(self, name, cash=0, savings=0, mortgages=0, equity=0, issued=0):
         """Record a payment. Money owed to households plus bank equity must change by as much as mortgages."""
         c, s, m = (np.broadcast_to(np.asarray(v, np.int64), x.shape) for v, x in
                    ((cash, self.households), (savings, self.savings), (mortgages, self.mortgages)))
-        if int(c.sum()) + int(s.sum()) + int(equity) != int(m.sum()):
+        if int(c.sum()) + int(s.sum()) + int(equity) != int(m.sum()) + int(issued):
             raise ValueError(f"{name} does not balance")
         self.households += c
         self.savings += s
         self.mortgages += m
         self.equity += int(equity)
+        self.issued += int(issued)               # money from or to the player, stage 6
         self.home_flow = [self.home_flow[0] + s, self.home_flow[1] + m]
         self.other[1] += int(equity)
         old = self.flows.get(name, (0, 0))
@@ -239,11 +241,15 @@ class HousingEconomy(ShareEconomy):
         p, w, y = self.p, self._means(h), 12 * self.year_income[h]
         if invest:
             top = w / (1 - p.landlord_ltv)
-            cover = self._cover()
+            cover = self._cover() * self.home_credit(h)
             return min(top, w / (1 - cover))
         owed = sum(payment(int(self.accounts.mortgages[k]), self.mortgage_rate, self.months_left[k]) for k in np.flatnonzero(self.owner == h))
-        loan = min(p.max_lti * y, largest_loan(max(p.max_payment * y / 12 - owed, 0), self.mortgage_rate + p.payment_test, p.term))
+        loan = self.home_credit(h) * min(p.max_lti * y, largest_loan(max(p.max_payment * y / 12 - owed, 0), self.mortgage_rate + p.payment_test, p.term))
         return min(w + loan, w / max(1 - p.max_ltv, 0.01))
+
+    def home_credit(self, h):
+        """1 when the household's bank is making home loans, 0 when it is not. Stage 5 uses it."""
+        return 1
 
     def _cover(self):
         """Largest landlord loan, as a share of the price, that the rent supports."""
@@ -285,7 +291,7 @@ class HousingEconomy(ShareEconomy):
         self.listed[on] += 1
         cut = on[(rng.random(on.size) < np.where(self.listed[on] > p.hurry_after, max(p.hurry_chance, p.cut_chance), p.cut_chance)) & (self.listed[on] > 1)]
         self.ask[cut] = np.maximum(self.ask[cut] * (1 - np.minimum(np.exp(rng.normal(p.cut_mean, p.cut_spread, cut.size)) / 100, 0.9)), 1)
-        under = on[(self.ask[on] < books.mortgages[on]) & (self.owner[on] >= 0) & (self.missed[on] < p.patience)]
+        under = on[(self.ask[on] < books.mortgages[on]) & (self.owner[on] != NOBODY) & (self.missed[on] < p.patience)]
         self.ask[under] = 0
 
     def _yield(self):
@@ -371,7 +377,7 @@ class HousingEconomy(ShareEconomy):
         seller, debt = self.owner[k], int(books.mortgages[k])
         saved, cash = int(books.savings[h]), self._means(h)
         loan = max(price - cash, 0)
-        most = int(price * (self._cover() if invest else p.max_ltv))
+        most = int(price * self.home_credit(h) * (self._cover() if invest else p.max_ltv))
         if invest and saved < price:                                  # landlords use the largest loan
             loan = max(loan, min(most, price))
         loan = min(loan, most)
@@ -385,17 +391,21 @@ class HousingEconomy(ShareEconomy):
         c[h] -= from_cash
         m[k] = loan - debt
         gap = price - debt
-        lost = 0
-        if seller >= 0 and gap >= 0:
-            s[seller] += gap
-        elif gap >= 0:                                                # the bank sells a home it took: surplus to the old owner
-            s[self.former[k]] += gap
+        lost = outside = 0
+        to = self.former[k] if seller == NOBODY else seller           # the bank sells a home it took: surplus to the old owner
+        if gap >= 0 and to == PLAYER:
+            outside = gap
+        elif gap >= 0:
+            s[to] += gap
         else:
             lost = -gap
-        books.home("home sale", c, s, m, -lost)
+        books.home_sold = k
+        books.home("home sale", c, s, m, -lost, -outside)
+        if to == PLAYER:
+            self._player_sold(k, price, debt, outside)
         self.from_hand += from_cash
         self.losses += lost
-        if seller >= 0 and self.home[seller] == k:
+        if seller >= 0 and self.home[seller] == k and self.tenant[k] != seller:
             self.home[seller] = NOBODY
         if not invest and self.tenant[k] >= 0:
             self.home[self.tenant[k]] = NOBODY
@@ -412,6 +422,9 @@ class HousingEconomy(ShareEconomy):
         if loan:
             self.loan_facts.append((loan / price, loan / max(12 * self.year_income[h], 1), invest))
         return True
+
+    def _player_sold(self, k, price, debt, received):
+        """Stage 6."""
 
     def _learn(self, levels, base, band, price):
         levels[band] = self.p.memory * levels[band] + (1 - self.p.memory) * price / base[band]
@@ -445,7 +458,7 @@ class HousingEconomy(ShareEconomy):
             self._end_lease(k)
         lived_in = np.zeros(self.owner.size, bool)
         lived_in[self.home[self.home >= 0]] = True
-        vacant = (self.owner >= 0) & ~lived_in                    # ADAPTED: homes for sale can be let meanwhile
+        vacant = (self.owner != NOBODY) & ~lived_in                    # ADAPTED: homes for sale can be let meanwhile
         self.rent_ask[~vacant] = 0
         new = np.flatnonzero(vacant & (self.rent_ask == 0))
         cut = np.flatnonzero(vacant & (self.rent_ask > 0))
@@ -493,8 +506,10 @@ class HousingEconomy(ShareEconomy):
         paid = np.minimum(self.rent[let], books.households[self.tenant[let]])
         move = np.zeros(H, np.int64)
         np.add.at(move, self.tenant[let], -paid)
-        np.add.at(move, self.owner[let], paid)
-        books.home("rent", move)
+        inside = self.owner[let] >= 0
+        np.add.at(move, self.owner[let][inside], paid[inside])
+        self.player_rent = int(paid[~inside].sum())
+        books.home("rent", move, issued=-self.player_rent)
         change = move.astype(float)
         self.lease_left[let] -= 1
         for k in let[self.missed_rent[let] >= p.rent_patience]:
@@ -506,6 +521,7 @@ class HousingEconomy(ShareEconomy):
         interest = np.ceil(debt * self.mortgage_rate / 12).astype(np.int64)
         due = np.minimum(np.ceil(payment(debt.astype(float), self.mortgage_rate, self.months_left[owed])).astype(np.int64), debt + interest)
         c, s, m, earned = np.zeros(H, np.int64), np.zeros(H, np.int64), np.zeros_like(books.mortgages), 0
+        paid_in = np.zeros_like(books.mortgages)
         for k, full, i in zip(owed, due, interest):
             h = self.owner[k]
             a = min(int(full), int(books.households[h] + c[h]))
@@ -516,7 +532,9 @@ class HousingEconomy(ShareEconomy):
             gain = min(a + b, int(i))
             earned += gain
             m[k] -= a + b - gain
+            paid_in[k] = gain
             self.missed[k] = 0 if a + b >= full else self.missed[k] + 1
+        books.interest_by_home = paid_in
         books.home("mortgage payments", c, s, m, earned)
         repaid = -int(m.sum())
         self.months_left[owed] = np.maximum(self.months_left[owed] - 1, 1)
@@ -563,7 +581,8 @@ class HousingEconomy(ShareEconomy):
             s = np.zeros_like(books.savings)
             s[heir], s[h] = books.savings[h], -books.savings[h]
             books.home("inheritance", 0, s)
-            if self.home[h] >= 0 and self.owner[self.home[h]] != h:
+            # Someone can come to own the home they rent, so look at the lease and not at the owner.
+            if self.home[h] >= 0 and self.tenant[self.home[h]] == h:
                 self._end_lease(self.home[h])
             self.home[h] = NOBODY
             mine = self.owner == h

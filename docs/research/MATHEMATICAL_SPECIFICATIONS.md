@@ -1208,3 +1208,265 @@ end leases; cut rents of empty homes; tenants bid; best homes first
 
 **Tests required.** `tests/test_housing.py`; R11.
 
+# Virtual economy, stage 5
+
+Added 26 December 2026. Built in `research_prototype/capitalworld_sim/banking.py` and `innovation.py`. **Uncalibrated and not empirically validated.**
+
+## ECO-11: Several banks and contagion
+
+**Simulation purpose.** Let banks fail and pass their losses to each other, so that crises can start, spread and be stopped.
+
+**Original research.** Gai and Kapadia (2010) [GAIKAP10] for the network and the failure rule. Dosi and others (2015) [DOSI15] for clients, credit limits and rescues. James (1991) [JAMES91] for the cost of closing a bank.
+
+**DOI or source.** [10.1098/rspa.2009.0410](https://doi.org/10.1098/rspa.2009.0410), working paper version read through a page reader. [10.1016/j.jedc.2014.11.014](https://doi.org/10.1016/j.jedc.2014.11.014), working paper version read in part. [10.1111/j.1540-6261.1991.tb04616.x](https://doi.org/10.1111/j.1540-6261.1991.tb04616.x), abstract only.
+
+**Equations.** `PUBLISHED`:
+```
+bank i fails when   assets − deposits − loans from banks < 0                      [GAIKAP10], [DOSI15]
+credit supply       TC = NW / (τ·(1 + β·bad debt share))                          [DOSI15], only its idea is used
+rescued bank        must meet its capital requirement again                       [DOSI15]
+closing a bank      costs 10% of its assets                                       [JAMES91]
+```
+`ACCOUNTING`, for each bank i:
+```
+business loans + home loans + public debt held + net loans to banks = deposits + savings + capital
+the net loans to banks add up to zero over all banks
+```
+`ADAPTED`:
+```
+two-way loans  w_ij = w_ji = min(share_i, share_j) for linked banks, share_i = 0.25·outside assets_i / links_i
+one-way loans  banks with spare deposits fund those that lack them, in proportion
+loss passed on  min(shortfall, loans received from banks), shared in proportion to what each lent; the state pays the rest
+state steps in  once banks with 35% of all bank assets have failed within a year, the state pays all further shortfalls
+credit factor  health = min(1, capital / (half the capital target)) multiplies each client's loan limit
+rescued bank   no loans for machines or homes for 3 months; payroll loans go on
+state's stake  a rescued bank pays its rescue back before it pays its owners
+taxes          do not rise while unemployment is above 10%
+```
+
+**Variables.** `NW` a bank's capital; `τ` capital requirement; `w_ij` loans from bank i to bank j.
+
+**Parameters and units.** PUBLISHED: 20% of all bank assets are loans between banks; closing cost 10%. ADAPTED or hypothetical: 8 banks; Pareto shape 2 for the number of clients; 3 links on average; capital target 0.6 times the stage 4 rule, about 5% of all assets (GAIKAP10 uses 4%); 5% monthly chance that a refused firm changes bank; 3 months; 35% of bank assets; 10% unemployment. `UNCALIBRATED`.
+
+**Estimation.** The capital level was chosen on trial worlds between 4% and 8%. At 4%, about one long world in five collapsed.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** One bank until month 240. Capital is then split by loans, and targets move to the new level over 60 months.
+
+**Assumptions.** Deposits are safe, so there are no bank runs. Clients keep their bank unless it refuses them. Banks set the same loan rates. The links are fixed.
+
+**Empirical evidence.** Contagion is unlikely but can be wide when it happens [UPPER11]. Between 1970 and 2017 there were 151 systemic crises [LAEVAL20]. After 1971 the yearly chance was 4% in 14 rich countries, and output fell 7.9% against trend [SCHTAY12]. In financial recessions output troughs about 3% below its peak, against 1.5% in normal ones [JORSCHTAY13].
+
+**Known limitations.** No fire sales of assets, no runs, no lending to share investors (MKT-02), no foreign banks. The test shock is far larger than what normally makes a bank fail here.
+
+**Computational complexity.** O(banks²) a month.
+
+**Alternatives considered.** One bank with a rescue floor, as in stage 4. A network with full loss of every loan, as in GAIKAP10, which would create or destroy value in exact accounts.
+
+**Reason for selection.** Its rules are simple enough to show a player who owes what to whom.
+
+**Modifications for the game.** 8 banks instead of 1,000. Loans between banks change every month with the banks' own balance sheets.
+
+**Pseudocode.** ```
+each month: banks pay each other interest; while any bank has negative capital: close it, charge the cost,
+pass the shortfall to its lenders; then the state covers the rest, refills capital and becomes an owner
+```
+
+**Tests required.** `tests/test_banking.py`; T1, T4 to T9, T13, T14.
+
+## ECO-10: Innovation and growth
+
+**Simulation purpose.** Let long-run growth come from firms that pay for research.
+
+**Original research.** Dosi, Fagiolo and Roventini (2010) [DOSI10].
+
+**DOI or source.** [10.1016/j.jedc.2010.06.018](https://doi.org/10.1016/j.jedc.2010.06.018), working paper version read through a page reader.
+
+**Equations.** `PUBLISHED`:
+```
+research budget     4% of last sales, half for new ideas, half for copying
+chance of success   1 − exp(−ζ·research staff)
+new idea            A' = A(1 + x), B' = B(1 + z),  x and z from Beta(3, 3) on [−15%, +15%]
+copying             more likely from rivals with similar machines
+kept or not         the machine with the lowest price + b·unit labour cost
+wages               grow with average productivity
+```
+`ADAPTED`:
+```
+machine score       9 months × price + 9 months × wage / output per worker
+shop's technology   average of A over the machines it owns, weighted by amount
+work place          machines per worker grow with A, so output per machine stays the same
+makers' pay         a maker with unfilled orders and pay below average raises pay, as after an unfilled vacancy
+```
+
+**Variables.** `A` output per worker of those who use the machine; `B` output per worker in making it; `ζ` success rate.
+
+**Parameters and units.** PUBLISHED: 4%, one half, Beta(3, 3), ±15%, b = 3 quarters. `UNCALIBRATED`: ζ = 0.1 a month per researcher.
+
+**Estimation.** **ζ was chosen so that growth lands near 2% a year.** The level of growth is therefore an input, not a finding. The source uses another scale for ζ.
+
+**Required data.** None.
+
+**Initial and boundary conditions.** Research starts in month 240 with equal machines.
+
+**Assumptions.** Researchers are paid from the makers' cash, and the pay is shared by all households. Only machine makers do research. Copying is free of patents.
+
+**Empirical evidence.** The source finds steady growth and realistic cycles. Labour productivity grew about 1.6% a year in the United States and the euro area from 1890 to the First World War [BERCETLEC16].
+
+**Known limitations.** No new products or sectors, no education, and no link from crises to lost research beyond lower sales. Growth speeds up when research spending does, without the falling returns found in real data.
+
+**Computational complexity.** O(makers²) a month.
+
+**Alternatives considered.** A fixed trend, which cannot answer what research does. The full source model with a list of machine ages.
+
+**Reason for selection.** It links research, investment, wages and jobs with rules a player can use.
+
+**Modifications for the game.** One average technology per shop instead of a list of machine ages.
+
+**Pseudocode.** ```
+each month: makers pay for research; draw successes; keep the best machine; shops buy machines by price and
+running cost; output per worker and all wages move with the technology in use
+```
+
+**Tests required.** `tests/test_banking.py`; T2, T3, T10, T11.
+
+## Changes to earlier models in stage 5
+
+- **Central bank (ECO-08):** output is divided by average productivity before the output gap is taken. Without this, growth would look like a boom.
+- **Company value (MKT-03):** the discount rate is lowered by the average growth of the last ten years, at most 4%, and never below zero before the risk premium.
+- **Machines (ECO-05):** the alternative profit-led investment rule adds the same growth to planned machines. The rule in use does not need it, because it follows actual machine use.
+- **Machines (ECO-05), from 28 December 2026:** a sold-out shop with no free work place orders machines for one more worker. ADAPTED from [DOSI10], where firms expand when planned output exceeds what they can make. No new parameter.
+```
+wanted machines = (machines in use + one work place if sold out and full) / 0.85 · rate effect
+```
+  Before this, a shop with n workers could add one more only if n / 0.85 ≥ n + 1, so shops with fewer than six workers never grew.
+- **Government, tested and switched off:** a debt-financed payment to every household when the policy rate is at zero and unemployment is above 10% (`support`, in average pay). Evidence is mixed: [MIYAMOTO18] find larger effects of public spending at the zero bound in Japan, [RAMZUB18] do not in long US data.
+- With several banks and research switched off, every stage 4 result is unchanged.
+
+
+# Stage 6: you as the player
+
+Code: `capitalworld_sim/player.py`, `ledger.py`, and the investors' rules in `equity.py`. Tests: `tests/test_player.py`, `run_stage6.py`.
+
+## PLY-01 The player's account and one-way link
+
+**Simulation purpose.** Let copies of real income and bills change virtual cash, and nothing else.
+
+**Original research.** None needed. This is ACCOUNTING, with three GAMEPLAY choices marked below.
+
+**Equations.**
+```
+unit             u = average monthly pay in the economy when you join / RM3,000          (GAMEPLAY, fixed afterwards)
+virtual cash     cash + owed = u · (real income − real bills) − money put into the economy + money received
+low cash         bills above the cash at hand become "owed": no interest, no penalty, no forced sale. Later money clears it first
+put off          d = min(payment due − cash, max(cash − owed + all real bills so far, 0))      (GAMEPLAY)
+circulation      g = money the player took out − money put in − money already returned;  g / 12 a month goes to all households equally,
+                 or, if negative, is taken from deposits in proportion, at most 10% a month                (ADAPTED)
+```
+`d` is the part of a home loan payment that you could have made if no real bill had ever arrived. It is paid for you and joins the money owed, so loans, homes and scores are the same with and without the bill.
+
+**Variables.** All money is whole units of the economy's currency. One real sen is `u` units.
+
+**Parameters and units.** RM3,000 a month as the reference pay: GAMEPLAY and hypothetical, not an estimate of Malaysian pay. It sets how far your money goes.
+
+**Estimation and data.** None. Tests use invented events only. Real records were never read.
+
+**Initial and boundary conditions.** You join after shares, homes and banks have opened. Cash is never negative. While money is owed, new purchases wait.
+
+**Assumptions.** Money enters the economy only when you buy, and leaves when you are paid. Idle virtual cash earns no interest.
+
+**What an event must carry.** ID, version, kind, amount in sen, refund reference, settled or not. The receiving side does not need the category or a description.
+
+**Why money returns to circulation.** Rent and dividends paid to a player who never spends them drained the economy: in the first final run, 39 of 40 worlds of 85 years fell into mass unemployment. The rule stands for a state that borrows idle savings and spends them. The speed, 12 months, is hypothetical. It never changes the player's own cash.
+
+**Known limitations.** Late payment is free for amounts put off because of real bills. A home loan can therefore not fail for a player with large real bills, even if they borrowed too much.
+
+**Complexity.** One pass over past events when cash is short.
+
+**Alternatives considered.** Excusing missed payments for 12 months after a bill: failed in practice, because large bills took longer to clear. Adding unpaid interest to the loan: changed the economy slightly, so scores differed.
+
+**Pseudocode.** ```
+event arrives: skip if pending or an old version; undo the earlier version; add the new amount; note any shortfall as owed
+```
+
+**Tests required.** Y1 to Y4.
+
+## PLY-02 Trading shares, owning homes, running a business
+
+**Simulation purpose.** Give the player the same markets as everyone else.
+
+**Original research.** Control premium: Dyck and Zingales (2004) [DYCZIN04]. Price effect of orders: MKT-02. Home loans: HOU-02.
+
+**Equations.**
+```
+share order      price effect m = 5 · shares traded / shares in the company · strain of the dealer        (as MKT-02)
+                 paid = number · price · exp(m / 2),  fee = 0.5% of the value                              (fee UNCALIBRATED)
+control          just over half the shares, at the market price · 1.14                                     (PUBLISHED average)
+home             price = max(asking price, usual price of its quality);  loan ≤ the landlords' limit        (ADAPTED)
+                 at most 1% of all homes, about 10 here                                                     (GAMEPLAY)
+business         price = your markup · unit cost;  pay = your level · average pay;  staff, machines and payout as you set them
+```
+Any decision you leave open follows the rule every other shop uses. An owner with half the shares or less loses control. If the company fails, the stake is lost and nothing else.
+
+**Parameters and units.** PUBLISHED: 14%, the mean of 412 control sales in 39 countries, range −4% to 65%. `UNCALIBRATED`: 0.5% trading cost. A company that replaces a failed one can be bought after 12 months of its own accounts (ADAPTED).
+
+**Assumptions.** The player's orders fill at once if the dealer has the shares. No short selling and no loans to buy shares.
+
+**Empirical evidence.** Owners of private companies do not earn more than holders of public shares, although their wealth is concentrated [MOSVIS02]. So a business should not be an easy win.
+
+**Known limitations.** Homes have no upkeep, tax or agent fee, so letting looks better than it should, all else equal. Net returns on homes in 16 rich countries were about 7% a year after inflation [JORDA17]. You cannot start a company from nothing.
+
+**Alternatives considered.** Buying a whole company; starting a new shop. Both need rules for raising money that the economy does not have yet.
+
+**Pseudocode.** ```
+your orders → month runs → dividends, rent and loan payments → holdings revalued → books checked to the last unit
+```
+
+**Tests required.** Y2, Y5 to Y9, Y11.
+
+## PLY-03 The score
+
+**Simulation purpose.** Judge investment choices, not real income or spending.
+
+**Original research.** Time-weighted return as in the Global Investment Performance Standards [GIPS20], already used in PRT-01.
+
+**Equations.**
+```
+month's return   r = (dividends + rent + price changes − trading costs) / (value of holdings at the start + purchases)
+score            Π(1 + r) − 1, shown next to the whole listed market and an equal split of all shares
+```
+Cash is left out, so pay and bills cannot move the score. The cost of loans is shown as its own line.
+
+**Known limitations.** The score ignores how much was invested, so a tiny holding can score well. Show the amount beside it. It leaves out loan costs, so borrowing never improves the score. Virtual net worth is shown but never ranked.
+
+**Tests required.** Y3.
+
+## PLY-04 Scenarios
+
+**Simulation purpose.** Change one cause and let prices, jobs and output follow.
+
+| Scenario | The cause that changes | Standard size, all hypothetical |
+|---|---|---|
+| Dearer money | Central bank rate, which then follows its rule again | +2 points |
+| Supply loss | Output per worker | −10% for 24 months |
+| Bank loss | Capital of the largest bank, plus part of its assets | all capital and 10% of assets |
+| Wary investors | Return that investors ask for | +2 points for 24 months |
+| Money handed out | Deposits of all households | +10% |
+| Faster ideas | Success rate of research | 3 times for 24 months. **UNVALIDATED** as a picture of a real breakthrough |
+
+**Tests required.** Y10, and that every account still balances.
+
+## Change to MKT-03: investors learn from company records
+
+**Why.** Practice players who bought the cheapest shares won in every world. Investors let all profit differences fade at one speed and judged the risk of failure from debt alone.
+
+**Rule (ADAPTED).** Once a year investors look at 15 years of accounts and learn, by weighted least squares, how much of a company's profit gap to the average is left within a year (`n`) and four to five years on (`l`), from its last month, quarter, year and up to five years. By logistic regression they learn the chance of failure within a year (`q`) and in later years (`q'`).
+```
+value = average profit · [ (1 + l) / (r + q') + (n − l) / (1 + r + q' − persistence) ] · (1 − max(q − q', 0))
+```
+`r` is the real rate less expected growth plus the risk premium. Each month they move only part of the way to a new estimate. The part is the one that would have come closest to their estimates a year later. The level of the whole market follows at once.
+
+**Evidence.** Fama and French (2000) [FAMFRE00] find that profitability returns to the average by about 38% a year. The learning rule itself is our own and **UNVALIDATED** as a description of real investors.
+
+**Effect on earlier stages.** Off by default in stages 3 to 5, so their results can be repeated. On from stage 6.

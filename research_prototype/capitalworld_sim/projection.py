@@ -1,7 +1,7 @@
 """PRT-02: long-term ranges from the stationary bootstrap (Politis and Romano, 1994).
 
-Uncertainty about the average return is included, as argued by
-Pastor and Stambaugh (2012). The way it is added is our adaptation.
+Uncertainty about the average return is included, following the argument of
+Barberis (2000) and Pastor and Stambaugh (2012). The way it is added is our adaptation.
 """
 
 import numpy as np

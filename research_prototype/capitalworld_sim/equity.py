@@ -40,6 +40,7 @@ class EquityParams(CreditParams):
     news_at_once: float = 1.0         # ADAPTED: share of a value change the dealer quotes at once
     value_floor: float = 0.1          # ADAPTED: least value, as a share of the average company
     profit_floor: float = 0.25        # ADAPTED: least average profit used for scaling, as a share of the ten-year average
+    learn_companies: bool = False     # ADAPTED, stage 6: investors learn from each company's own record how long profits last and who fails
     # Dealer. Order size: buying 1% of the shares moves the price 5%, Gabaix and Koijen (2021)
     price_multiple: float = 5.0
     shares: int = 1_000_000           # per company
@@ -61,6 +62,7 @@ class ShareBooks:
         self.total = np.asarray(shares, np.int64)
         self.investor = np.asarray(investor_shares, np.int64)
         self.dealer = self.total - self.investor
+        self.player = np.zeros_like(self.total)     # stage 6
         self.cash = [int(investor_cash), int(dealer_cash)]
         self.money = sum(self.cash)
 
@@ -84,7 +86,7 @@ class ShareBooks:
     def relist(self, firms):
         """A failed company's shares become worthless and its new owners receive new ones."""
         self.investor[firms] = self.total[firms]
-        self.dealer[firms] = 0
+        self.dealer[firms] = self.player[firms] = 0
 
     def pay_investors(self, amount):
         amount = int(np.clip(amount, -self.cash[0], self.cash[1]))
@@ -93,7 +95,8 @@ class ShareBooks:
 
     def check(self):
         if (sum(self.cash) != self.money or min(self.cash) < 0 or self.investor.min() < 0
-                or self.dealer.min() < 0 or not np.array_equal(self.investor + self.dealer, self.total)):
+                or min(self.dealer.min(), self.player.min()) < 0
+                or not np.array_equal(self.investor + self.dealer + self.player, self.total)):
             raise ArithmeticError("the share books do not balance")
 
 
@@ -103,6 +106,8 @@ class ShareEconomy(CreditEconomy):
 
     def __init__(self, params=EquityParams(), seed=0, productivity=None):
         super().__init__(params, seed, productivity)
+        self.seen_month, self.estimates, self.trust, self.settled_view = -1, [], 0.5, 0.0
+        self.fails_soon, self.broke_before, self.record = None, [], []
         # A separate random stream, so the share market cannot disturb the draws of the real side.
         self.luck = np.random.default_rng([seed, 3])
         self.open = False
@@ -147,6 +152,101 @@ class ShareEconomy(CreditEconomy):
         self.weights = np.clip(w, -1, 1)
         self.persistence = float(np.clip(guess @ later / max(guess @ ahead, 1e-9), 0, 0.95))
 
+    def _long_record(self, total, falls, t):
+        """Yearly profit against the average company, over up to five years without a failure, up to months t."""
+        long, count = total[t] - total[t - 12], np.full((t.size, total.shape[1]), 12)
+        for months in range(24, 61, 12):
+            whole = falls[t] == falls[t - months]
+            long, count = np.where(whole, total[t] - total[t - months], long), np.where(whole, months, count)
+        return self._against_average(long / count * 12)
+
+    def _latest(self, total, falls, t):
+        """Yearly pace of profit against the average company: last month, quarter and year, and the long record."""
+        pace = [self._against_average(12 / n * (total[t] - total[t - n])) for n in (1, 3, 12)]
+        return np.stack(pace + [self._long_record(total, falls, t)])
+
+    @staticmethod
+    def _terms(latest):
+        """A loss counts as no profit here, because losses seldom last: the company recovers or fails."""
+        return np.vstack([np.maximum(latest, -1), np.ones(latest.shape[1])])
+
+    def _against_average(self, year):
+        return np.clip(year / np.maximum(year.mean(axis=1), 12 * self.least)[:, None] - 1, -2, 20)
+
+    def _learn_companies(self):
+        """What 15 years of reports say about how much of a profit gap lasts, and about failure. Stage 6.
+
+        `next_year` and `lasting` say how much of a company's profit gaps is left within a year and four to five years on. Fama and French (2000) find that such gaps fade, but only in part. Errors count less for larger
+        companies, or a few of them would set the rule. Companies that failed on the way are left out, because the
+        chance of failure within a year is learned on its own, from the last month and quarter."""
+        months, broke = np.array(self.record), np.array(self.broke_before)
+        if len(months) < 168 or months.sum() <= 0:
+            return
+        total = np.vstack([np.zeros(self.shops), months.cumsum(axis=0)])
+        falls = np.vstack([np.zeros(self.shops), broke.cumsum(axis=0)])
+        self.least = self.p.profit_floor * months.mean()
+        for year, name in ((1, "next_year"), (5, "lasting")):
+            t = np.arange(60, len(months) + 1 - 12 * year)
+            now, later = self._latest(total, falls, t), self._against_average(total[t + 12 * year] - total[t + 12 * year - 12])
+            kept = falls[t + 12 * year] == falls[t]
+            x, each = self._terms(now[:, kept]), 1 / (np.maximum(1 + now[3][kept], 0) + self.p.profit_floor)
+            setattr(self, name, np.linalg.solve((x * each) @ x.T + 0.01 * each.sum() * np.diag([1, 1, 1, 1, 0]), (x * each) @ later[kept]))
+        self.fails_soon = self._learn_failures(total, falls, np.arange(60, len(months) - 11), 0, 12)
+        self.fails_later = self._learn_failures(total, falls, np.arange(60, len(months) - 59), 36, 60)
+
+    def _learn_failures(self, total, falls, t, start, stop):
+        """Logistic regression of failure between two later dates on the last month and quarter."""
+        there = falls[t + start] == falls[t]
+        x = np.minimum(self._latest(total, falls, t)[:2, there], 3)
+        x, y = np.vstack([x, np.ones(x.shape[1])]), (falls[t + stop] > falls[t + start])[there].astype(float)
+        w, hold = np.array([0, 0, np.log((y.mean() + 1e-3) / (1 - y.mean()))]), np.array([1, 1, 0.01])
+        for _ in range(12):
+            q = 1 / (1 + np.exp(-(w @ x)))
+            h = (x * q * (1 - q)) @ x.T + np.diag(hold)
+            w = w + np.clip(np.linalg.solve(h, x @ (y - q) - hold * w * np.array([1, 1, 0])), -1, 1)
+        return w
+
+    def _value_from_record(self, mean):
+        """Lasting profit for good, the rest of next year's forecast fading, both weighed by the chance of failure."""
+        p = self.p
+        total = np.vstack([np.zeros(self.shops), np.cumsum(self.record[-60:], axis=0)])
+        falls = np.vstack([np.zeros(self.shops), np.cumsum(self.broke_before[-60:], axis=0)])
+        end = np.array([len(total) - 1])
+        latest = self._latest(total, falls, end)[:, 0]
+        ahead, last = np.maximum(self.next_year @ self._terms(latest), -1), np.maximum(self.lasting @ self._terms(latest), -1)
+        x = np.vstack([np.minimum(latest[:2], 3), np.ones(self.shops)])
+        now, usual = 1 / (1 + np.exp(-(self.fails_soon @ x))), 0.5 / (1 + np.exp(-(self.fails_later @ x)))      # both per year
+        rate = max(self.real_rate - self.growth_outlook(), 0) + p.premium
+        value = (1 + last) / (rate + usual) + (ahead - last) / (1 + rate + usual - self.persistence)
+        return self._second_look(mean * np.maximum(value * (1 - np.maximum(now - usual, 0)), p.value_floor / rate))
+
+    def _second_look(self, value):
+        """ADAPTED: one month's accounts are noisy, so investors move only part of the way to each new estimate of what a
+        company is worth next to the others. `trust` is the part that would have come closest to the estimates made
+        a year later. The level of the whole market follows at once."""
+        if self.seen_month == self.month:
+            return self.calm
+        self.seen_month, level = self.month, np.log(value).mean()
+        new = np.log(value) - level
+        self.estimates = (self.estimates + [new])[-180:]
+        broke = self.broke_before[-1]
+        if len(self.estimates) == 1:
+            self.settled_view = new
+        self.settled_view = np.where(broke, new, self.settled_view + self.trust * (new - self.settled_view))
+        self.calm = np.exp(level + self.settled_view)
+        if len(self.estimates) >= 48 and self.month % 12 == 0:
+            seen, broke = np.array(self.estimates), np.array(self.broke_before[-len(self.estimates):])
+            falls, misses, tries = broke.cumsum(axis=0), [], np.linspace(0.05, 1, 20)
+            for part in tries:
+                view, error = seen[0], 0.0
+                for t in range(1, len(seen) - 12):
+                    view = np.where(broke[t], seen[t], view + part * (seen[t] - view))
+                    if t >= 12:
+                        error += float(((seen[t + 12] - view) ** 2)[falls[t + 12] == falls[t]].sum())
+                misses.append(error)
+            self.trust = float(tries[int(np.argmin(misses))])
+        return self.calm
+
     def company_value(self):
         """Present value of profit that drifts back to the average, at the real rate plus premium and failure risk."""
         p, months = self.p, np.array(self.reports[-12:])
@@ -155,11 +255,17 @@ class ShareEconomy(CreditEconomy):
         quarters = months[::-1].reshape(4, 3, -1).sum(axis=1)
         usual = quarters.mean(axis=1)
         gaps = (quarters - usual[:, None]) / np.maximum(usual, 3 * least)[:, None]
+        if self.fails_soon is not None:
+            return self._value_from_record(mean)
         ahead = mean * np.clip(self.weights @ gaps, -1, None)
         risk = 12 * self.failure_odds(self.leverage[:self.shops])
-        rate = np.maximum(self.real_rate, 0) + p.premium + np.minimum(risk, 1)
+        rate = np.maximum(self.real_rate - self.growth_outlook(), 0) + p.premium + np.minimum(risk, 1)
         value = mean / rate + ahead / (1 + rate - self.persistence)
-        return np.maximum(value, p.value_floor * mean / (max(self.real_rate, 0) + p.premium))
+        return np.maximum(value, p.value_floor * mean / (max(self.real_rate - self.growth_outlook(), 0) + p.premium))
+
+    def growth_outlook(self):
+        """Real growth of profits that investors expect in the long run. None before stage 5."""
+        return 0.0
 
     # --- the market -----------------------------------------------------------------
     def open_market(self):
@@ -220,8 +326,12 @@ class ShareEconomy(CreditEconomy):
         real = self.policy - self.inflation
         self.real_rate += (real - self.real_rate) / p.rate_memory
         self.reports = (self.reports + [self._earnings()])[-120:]
+        self.broke_before = (self.broke_before + [np.isin(np.arange(s), self.failed_firms)])[-180:]
+        self.record = (self.record + [self.reports[-1]])[-180:]
         if self.month % 12 == 0:
             self._learn_forecast()
+            if p.learn_companies:
+                self._learn_companies()
         if self.month < p.open_month:
             return
         if not self.open:

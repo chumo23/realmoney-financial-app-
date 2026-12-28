@@ -1,0 +1,5390 @@
+{
+ "market": {
+  "learning": {
+   "errors": [],
+   "stable": 37,
+   "daily_swing_pct": [
+    1.2636,
+    1.2847,
+    1.3059
+   ],
+   "tail": [
+    3.8807,
+    3.9291,
+    3.9776
+   ],
+   "excess_kurtosis": [
+    1.7255,
+    1.7993,
+    1.8731
+   ],
+   "fade_return_1": [
+    0.0073,
+    0.0104,
+    0.0135
+   ],
+   "fade_size_1": [
+    0.1475,
+    0.1538,
+    0.1601
+   ],
+   "fade_size_20": [
+    0.1092,
+    0.1151,
+    0.1211
+   ],
+   "fade_size_100": [
+    0.0404,
+    0.0465,
+    0.0526
+   ],
+   "down_day_effect": [
+    -0.0044,
+    -0.0006,
+    0.0031
+   ],
+   "share_swing_pct": [
+    2.8566,
+    2.9025,
+    2.9484
+   ],
+   "share_tail": [
+    1.7253,
+    1.7523,
+    1.7793
+   ],
+   "market_part_of_variance": [
+    0.1865,
+    0.1947,
+    0.2029
+   ],
+   "within_factor_two": [
+    0.9993,
+    0.9996,
+    0.9999
+   ],
+   "largest_index_gap": [
+    0.4967,
+    0.5192,
+    0.5418
+   ],
+   "price_to_value_swing": [
+    2.36,
+    2.4695,
+    2.5791
+   ],
+   "five_year_link": [
+    0.5449,
+    0.5949,
+    0.6449
+   ],
+   "company_news_to_noise": [
+    31.6538,
+    34.248,
+    36.8423
+   ],
+   "before_failure_pct": [
+    -60.8194,
+    -59.3585,
+    -57.8976
+   ],
+   "return_pct": [
+    10.2578,
+    10.7795,
+    11.3012
+   ],
+   "worst_year_pct": [
+    -38.8902,
+    -37.3373,
+    -35.7844
+   ],
+   "crashes_20pct_per_century": [
+    15.8002,
+    16.8333,
+    17.8665
+   ],
+   "price_earnings": [
+    13.0657,
+    13.4952,
+    13.9247
+   ],
+   "dealer_capital_least": [
+    0.3324,
+    0.3548,
+    0.3771
+   ],
+   "unfilled": [
+    0.0055,
+    0.0059,
+    0.0063
+   ],
+   "persistence": [
+    0.8186,
+    0.8266,
+    0.8346
+   ],
+   "most_unemployment": [
+    0.1461,
+    0.1533,
+    0.1604
+   ],
+   "unemployment": [
+    0.0467,
+    0.0495,
+    0.0524
+   ],
+   "inflation": [
+    0.0101,
+    0.1317,
+    0.2534
+   ],
+   "output_swing_pct": [
+    2.1364,
+    2.2555,
+    2.3747
+   ],
+   "investment_ratio": [
+    4.0855,
+    4.2212,
+    4.3569
+   ],
+   "consumption_ratio": [
+    0.5781,
+    0.6237,
+    0.6693
+   ],
+   "price_to_income": [
+    6.1259,
+    6.1616,
+    6.1972
+   ],
+   "yearly_swing": [
+    0.0894,
+    0.0978,
+    0.1062
+   ],
+   "momentum": [
+    0.1357,
+    0.1959,
+    0.2561
+   ],
+   "three_year_swing": [
+    0.1581,
+    0.1809,
+    0.2038
+   ],
+   "homes_five_year_link": [
+    -0.7181,
+    -0.6659,
+    -0.6136
+   ],
+   "level": [
+    -20.6209,
+    -20.6011,
+    -20.5814
+   ],
+   "yearly_sales": [
+    0.0748,
+    0.0756,
+    0.0764
+   ],
+   "months_listed": [
+    6.6836,
+    6.9179,
+    7.1523
+   ],
+   "own": [
+    0.8014,
+    0.81,
+    0.8185
+   ],
+   "rent": [
+    0.1245,
+    0.1326,
+    0.1407
+   ],
+   "without_home": [
+    0.057,
+    0.0574,
+    0.0579
+   ],
+   "empty": [
+    0.0073,
+    0.0078,
+    0.0083
+   ],
+   "rent_yield": [
+    0.0426,
+    0.0429,
+    0.0433
+   ],
+   "mortgages": [
+    1.3484,
+    1.3696,
+    1.3909
+   ],
+   "savings": [
+    1.3682,
+    1.3978,
+    1.4275
+   ],
+   "arrears_pct": [
+    0.495,
+    0.5098,
+    0.5247
+   ],
+   "taken_per_1000_homes": [
+    0.6123,
+    0.6645,
+    0.7166
+   ],
+   "losses_pct_income": [
+    0.0041,
+    0.0057,
+    0.0073
+   ],
+   "ltv": [
+    0.572,
+    0.5758,
+    0.5796
+   ],
+   "lti": [
+    3.5224,
+    3.5689,
+    3.6153
+   ],
+   "output_link": [
+    -0.0885,
+    -0.0465,
+    -0.0045
+   ],
+   "rent_level": [
+    -20.7835,
+    -20.764,
+    -20.7446
+   ],
+   "growth": [
+    1.3723,
+    1.4657,
+    1.559
+   ],
+   "output_growth": [
+    1.2752,
+    1.3714,
+    1.4677
+   ],
+   "real_wage_growth": [
+    1.0429,
+    1.1541,
+    1.2653
+   ],
+   "machine_growth": [
+    1.3059,
+    1.3905,
+    1.4752
+   ],
+   "ideas": [
+    2.0933,
+    2.1906,
+    2.288
+   ],
+   "copies": [
+    1.3223,
+    1.37,
+    1.4177
+   ],
+   "researchers": [
+    7.5984,
+    7.7319,
+    7.8655
+   ],
+   "price_to_value_low": [
+    0.6098,
+    0.6287,
+    0.6477
+   ],
+   "price_to_value_high": [
+    1.5414,
+    1.5791,
+    1.6168
+   ],
+   "longest_slump": [
+    1.3383,
+    2.1,
+    2.8617
+   ],
+   "unemployment_end": [
+    0.044,
+    0.054,
+    0.0641
+   ],
+   "markup_start": [
+    1.2342,
+    1.2443,
+    1.2545
+   ],
+   "markup_end": [
+    1.3099,
+    1.3271,
+    1.3443
+   ],
+   "richest_share": [
+    0.731,
+    0.8726,
+    1.0141
+   ],
+   "unmet_end": [
+    -0.008,
+    0.0226,
+    0.0532
+   ],
+   "shop_failures_pct": [
+    3.1826,
+    3.3744,
+    3.5662
+   ],
+   "years": [
+    40.0,
+    40.0,
+    40.0
+   ],
+   "crises": [
+    0.8607,
+    1.125,
+    1.3893
+   ],
+   "crisis_dip": [
+    -4.2001,
+    -3.2396,
+    -2.2792
+   ],
+   "banks_failed_yearly": [
+    0.1718,
+    0.2112,
+    0.2507
+   ],
+   "spread_failures_yearly": [
+    0.0572,
+    0.08,
+    0.1028
+   ],
+   "widest_failure": [
+    0.2536,
+    0.2994,
+    0.3452
+   ],
+   "months_with_failures": [
+    4.3492,
+    5.25,
+    6.1508
+   ],
+   "alone": [
+    2.8701,
+    3.575,
+    4.2799
+   ],
+   "rescue_cost": [
+    0.2515,
+    0.3213,
+    0.3911
+   ],
+   "banks_not_lending": [
+    0.3307,
+    0.3814,
+    0.4322
+   ],
+   "bank_equity_share": [
+    0.0463,
+    0.0474,
+    0.0484
+   ],
+   "interbank_share": [
+    0.1695,
+    0.1769,
+    0.1842
+   ],
+   "tail_worlds": 1.0,
+   "turbulence_worlds": 1.0,
+   "unpredictable_worlds": 1.0
+  },
+  "before": {
+   "errors": [],
+   "stable": 39,
+   "daily_swing_pct": [
+    1.3018,
+    1.3298,
+    1.3579
+   ],
+   "tail": [
+    3.817,
+    3.8804,
+    3.9439
+   ],
+   "excess_kurtosis": [
+    1.8569,
+    1.9595,
+    2.0622
+   ],
+   "fade_return_1": [
+    0.0072,
+    0.0108,
+    0.0144
+   ],
+   "fade_size_1": [
+    0.1562,
+    0.1624,
+    0.1685
+   ],
+   "fade_size_20": [
+    0.1155,
+    0.1218,
+    0.1282
+   ],
+   "fade_size_100": [
+    0.0439,
+    0.0499,
+    0.0559
+   ],
+   "down_day_effect": [
+    -0.0046,
+    -0.0004,
+    0.0038
+   ],
+   "share_swing_pct": [
+    2.3705,
+    2.4332,
+    2.4959
+   ],
+   "share_tail": [
+    2.1573,
+    2.1896,
+    2.2219
+   ],
+   "market_part_of_variance": [
+    0.2863,
+    0.2977,
+    0.309
+   ],
+   "within_factor_two": [
+    0.999,
+    0.9994,
+    0.9998
+   ],
+   "largest_index_gap": [
+    0.5045,
+    0.528,
+    0.5516
+   ],
+   "price_to_value_swing": [
+    2.653,
+    2.7937,
+    2.9343
+   ],
+   "five_year_link": [
+    0.4597,
+    0.5202,
+    0.5806
+   ],
+   "company_news_to_noise": [
+    12.4237,
+    13.228,
+    14.0322
+   ],
+   "before_failure_pct": [
+    -33.215,
+    -32.1859,
+    -31.1567
+   ],
+   "return_pct": [
+    9.2034,
+    9.7291,
+    10.2548
+   ],
+   "worst_year_pct": [
+    -41.0428,
+    -39.3778,
+    -37.7127
+   ],
+   "crashes_20pct_per_century": [
+    17.577,
+    19.0556,
+    20.5341
+   ],
+   "price_earnings": [
+    12.8846,
+    13.3098,
+    13.735
+   ],
+   "dealer_capital_least": [
+    0.2971,
+    0.3182,
+    0.3393
+   ],
+   "unfilled": [
+    0.005,
+    0.0053,
+    0.0056
+   ],
+   "persistence": [
+    0.8179,
+    0.8258,
+    0.8338
+   ],
+   "most_unemployment": [
+    0.1436,
+    0.1521,
+    0.1605
+   ],
+   "unemployment": [
+    0.0459,
+    0.0484,
+    0.0509
+   ],
+   "inflation": [
+    0.0112,
+    0.1131,
+    0.215
+   ],
+   "output_swing_pct": [
+    2.1137,
+    2.2561,
+    2.3986
+   ],
+   "investment_ratio": [
+    3.8566,
+    4.0127,
+    4.1688
+   ],
+   "consumption_ratio": [
+    0.5471,
+    0.5763,
+    0.6055
+   ],
+   "price_to_income": [
+    6.1296,
+    6.1631,
+    6.1967
+   ],
+   "yearly_swing": [
+    0.0892,
+    0.0982,
+    0.1072
+   ],
+   "momentum": [
+    0.1594,
+    0.217,
+    0.2746
+   ],
+   "three_year_swing": [
+    0.16,
+    0.1801,
+    0.2003
+   ],
+   "homes_five_year_link": [
+    -0.7378,
+    -0.6903,
+    -0.6427
+   ],
+   "level": [
+    -20.6193,
+    -20.6003,
+    -20.5813
+   ],
+   "yearly_sales": [
+    0.0743,
+    0.075,
+    0.0757
+   ],
+   "months_listed": [
+    6.6914,
+    6.8569,
+    7.0223
+   ],
+   "own": [
+    0.7978,
+    0.8044,
+    0.811
+   ],
+   "rent": [
+    0.1316,
+    0.1379,
+    0.1442
+   ],
+   "without_home": [
+    0.0573,
+    0.0577,
+    0.058
+   ],
+   "empty": [
+    0.0077,
+    0.0081,
+    0.0084
+   ],
+   "rent_yield": [
+    0.0424,
+    0.0428,
+    0.0431
+   ],
+   "mortgages": [
+    1.3566,
+    1.3772,
+    1.3979
+   ],
+   "savings": [
+    1.3786,
+    1.4038,
+    1.4291
+   ],
+   "arrears_pct": [
+    0.5006,
+    0.5196,
+    0.5387
+   ],
+   "taken_per_1000_homes": [
+    0.6455,
+    0.7033,
+    0.7611
+   ],
+   "losses_pct_income": [
+    0.0035,
+    0.0052,
+    0.0069
+   ],
+   "ltv": [
+    0.5749,
+    0.5781,
+    0.5812
+   ],
+   "lti": [
+    3.5527,
+    3.5922,
+    3.6316
+   ],
+   "output_link": [
+    -0.0404,
+    0.009,
+    0.0585
+   ],
+   "rent_level": [
+    -20.7848,
+    -20.7658,
+    -20.7468
+   ],
+   "growth": [
+    1.3558,
+    1.444,
+    1.5321
+   ],
+   "output_growth": [
+    1.2699,
+    1.3725,
+    1.4752
+   ],
+   "real_wage_growth": [
+    1.0497,
+    1.1558,
+    1.262
+   ],
+   "machine_growth": [
+    1.2801,
+    1.3665,
+    1.4529
+   ],
+   "ideas": [
+    2.0711,
+    2.1469,
+    2.2226
+   ],
+   "copies": [
+    1.3221,
+    1.3775,
+    1.4329
+   ],
+   "researchers": [
+    7.574,
+    7.6848,
+    7.7956
+   ],
+   "price_to_value_low": [
+    0.6044,
+    0.6232,
+    0.6421
+   ],
+   "price_to_value_high": [
+    1.5578,
+    1.5989,
+    1.64
+   ],
+   "longest_slump": [
+    0.7442,
+    2.35,
+    3.9558
+   ],
+   "unemployment_end": [
+    0.0392,
+    0.05,
+    0.0609
+   ],
+   "markup_start": [
+    1.2238,
+    1.2343,
+    1.2448
+   ],
+   "markup_end": [
+    1.3143,
+    1.3302,
+    1.3461
+   ],
+   "richest_share": [
+    0.7323,
+    0.8212,
+    0.9101
+   ],
+   "unmet_end": [
+    0.0154,
+    0.064,
+    0.1126
+   ],
+   "shop_failures_pct": [
+    3.1114,
+    3.2719,
+    3.4324
+   ],
+   "years": [
+    40.0,
+    40.0,
+    40.0
+   ],
+   "crises": [
+    0.6324,
+    0.925,
+    1.2176
+   ],
+   "crisis_dip": [
+    -3.8479,
+    -3.0189,
+    -2.1899
+   ],
+   "banks_failed_yearly": [
+    0.1613,
+    0.2006,
+    0.24
+   ],
+   "spread_failures_yearly": [
+    0.0452,
+    0.0675,
+    0.0898
+   ],
+   "widest_failure": [
+    0.2268,
+    0.2725,
+    0.3183
+   ],
+   "months_with_failures": [
+    4.3711,
+    5.3,
+    6.2289
+   ],
+   "alone": [
+    3.0345,
+    3.825,
+    4.6155
+   ],
+   "rescue_cost": [
+    0.2392,
+    0.3116,
+    0.384
+   ],
+   "banks_not_lending": [
+    0.3028,
+    0.3399,
+    0.3771
+   ],
+   "bank_equity_share": [
+    0.0466,
+    0.0478,
+    0.049
+   ],
+   "interbank_share": [
+    0.1694,
+    0.1769,
+    0.1843
+   ],
+   "tail_worlds": 1.0,
+   "turbulence_worlds": 1.0,
+   "unpredictable_worlds": 1.0
+  }
+ },
+ "scenarios": {
+  "worlds": 40,
+  "errors": [],
+  "dearer money": {
+   "output_24": [
+    -0.5014,
+    -0.0771,
+    0.3471
+   ],
+   "price_24": [
+    -0.3587,
+    -0.2394,
+    -0.1202
+   ],
+   "investment_24": [
+    -5.4414,
+    -4.3334,
+    -3.2254
+   ],
+   "productivity_60": [
+    -0.462,
+    -0.0738,
+    0.3144
+   ],
+   "shares_12": [
+    -1.8605,
+    -1.4852,
+    -1.1099
+   ],
+   "homes_24": [
+    -6.7532,
+    -5.1386,
+    -3.524
+   ],
+   "unemployment_24": [
+    0.8274,
+    1.1708,
+    1.5143
+   ]
+  },
+  "supply loss": {
+   "output_24": [
+    -10.7087,
+    -10.1071,
+    -9.5054
+   ],
+   "price_24": [
+    2.7929,
+    2.9423,
+    3.0916
+   ],
+   "investment_24": [
+    -2.6406,
+    -0.4149,
+    1.8107
+   ],
+   "productivity_60": [
+    -0.1418,
+    0.3914,
+    0.9246
+   ],
+   "shares_12": [
+    -17.9622,
+    -16.9725,
+    -15.9827
+   ],
+   "homes_24": [
+    -2.5792,
+    -1.087,
+    0.4051
+   ],
+   "unemployment_24": [
+    -1.5599,
+    -1.1528,
+    -0.7458
+   ]
+  },
+  "bank loss": {
+   "output_24": [
+    -3.2827,
+    -2.7912,
+    -2.2997
+   ],
+   "price_24": [
+    -0.7906,
+    -0.6576,
+    -0.5246
+   ],
+   "investment_24": [
+    -7.4306,
+    -5.8837,
+    -4.3369
+   ],
+   "productivity_60": [
+    -0.4842,
+    -0.1912,
+    0.1018
+   ],
+   "shares_12": [
+    -1.634,
+    -1.225,
+    -0.816
+   ],
+   "homes_24": [
+    -7.4113,
+    -4.3224,
+    -1.2335
+   ],
+   "unemployment_24": [
+    2.795,
+    3.3302,
+    3.8655
+   ]
+  },
+  "wary investors": {
+   "output_24": [
+    -0.4787,
+    0.0392,
+    0.5571
+   ],
+   "price_24": [
+    -0.1335,
+    -0.0467,
+    0.0402
+   ],
+   "investment_24": [
+    -1.0718,
+    -0.3646,
+    0.3427
+   ],
+   "productivity_60": [
+    -0.2004,
+    0.0582,
+    0.3169
+   ],
+   "shares_12": [
+    -16.2521,
+    -15.4872,
+    -14.7222
+   ],
+   "homes_24": [
+    -2.6901,
+    -1.5622,
+    -0.4343
+   ],
+   "unemployment_24": [
+    -0.0927,
+    0.1045,
+    0.3017
+   ]
+  },
+  "money handed out": {
+   "output_24": [
+    0.7615,
+    1.4894,
+    2.2173
+   ],
+   "price_24": [
+    1.2007,
+    1.3796,
+    1.5584
+   ],
+   "investment_24": [
+    1.7296,
+    3.4027,
+    5.0759
+   ],
+   "productivity_60": [
+    -0.347,
+    -0.0498,
+    0.2474
+   ],
+   "shares_12": [
+    3.5184,
+    4.2071,
+    4.8957
+   ],
+   "homes_24": [
+    -4.5345,
+    -2.8699,
+    -1.2053
+   ],
+   "unemployment_24": [
+    -2.7424,
+    -2.2584,
+    -1.7745
+   ]
+  },
+  "faster ideas": {
+   "output_24": [
+    0.0216,
+    0.4739,
+    0.9262
+   ],
+   "price_24": [
+    -0.1536,
+    -0.0749,
+    0.0038
+   ],
+   "investment_24": [
+    0.8598,
+    1.6547,
+    2.4495
+   ],
+   "productivity_60": [
+    2.3056,
+    3.2472,
+    4.1887
+   ],
+   "shares_12": [
+    -0.1364,
+    0.0208,
+    0.178
+   ],
+   "homes_24": [
+    -0.7849,
+    -0.0846,
+    0.6156
+   ],
+   "unemployment_24": [
+    0.1157,
+    0.3468,
+    0.5778
+   ]
+  }
+ },
+ "long": [
+  {
+   "stable": true,
+   "most_unemployment": 0.17100000000000004,
+   "unemployment_end": 0.0828333333333333,
+   "longest_slump": 10,
+   "growth": 1.7035510861563574,
+   "real_wage_growth": 1.4370364721337088,
+   "richest_share": 1.3405536759017478,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18000000000000005,
+   "unemployment_end": 0.008750000000000008,
+   "longest_slump": 5,
+   "growth": 1.664964491903653,
+   "real_wage_growth": 1.4057449739202785,
+   "richest_share": 0.5964780880188617,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18500000000000005,
+   "unemployment_end": 0.01175000000000001,
+   "longest_slump": 9,
+   "growth": 1.69429103222464,
+   "real_wage_growth": 1.4630163872217672,
+   "richest_share": 0.5175003919053048,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18300000000000005,
+   "unemployment_end": 0.037833333333333365,
+   "longest_slump": 6,
+   "growth": 1.454285259801072,
+   "real_wage_growth": 1.386970326894906,
+   "richest_share": 0.6193621693873367,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18899999999999995,
+   "unemployment_end": 0.06433333333333334,
+   "longest_slump": 10,
+   "growth": 2.141218541586801,
+   "real_wage_growth": 1.8578425369113467,
+   "richest_share": 0.5162264518806804,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17000000000000004,
+   "unemployment_end": 0.000833333333333334,
+   "longest_slump": 11,
+   "growth": 1.9301667383680183,
+   "real_wage_growth": 1.7613181908354136,
+   "richest_share": 0.7789589862002119,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17900000000000005,
+   "unemployment_end": 0.11824999999999998,
+   "longest_slump": 4,
+   "growth": 2.143062457073023,
+   "real_wage_growth": 2.0244157262800977,
+   "richest_share": 0.6288011336186784,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.20499999999999996,
+   "unemployment_end": 0.025583333333333357,
+   "longest_slump": 25,
+   "growth": 1.8376483730467967,
+   "real_wage_growth": 1.542887828730732,
+   "richest_share": 0.8650850558885176,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.241,
+   "unemployment_end": 0.05866666666666669,
+   "longest_slump": 12,
+   "growth": 1.3948390498325176,
+   "real_wage_growth": 1.0945211866751456,
+   "richest_share": 0.7274238948602265,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.20699999999999996,
+   "unemployment_end": 0.03225000000000003,
+   "longest_slump": 10,
+   "growth": 1.8402766362494927,
+   "real_wage_growth": 1.5580893054333547,
+   "richest_share": 1.1505298784277909,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.20899999999999996,
+   "unemployment_end": 0.10124999999999999,
+   "longest_slump": 13,
+   "growth": 1.3790140694065491,
+   "real_wage_growth": 1.3065797643682278,
+   "richest_share": 1.2208999898588087,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18100000000000005,
+   "unemployment_end": 0.047666666666666684,
+   "longest_slump": 8,
+   "growth": 1.7003245126947397,
+   "real_wage_growth": 1.4465092136578908,
+   "richest_share": 1.316164575138862,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16900000000000004,
+   "unemployment_end": 0.050416666666666686,
+   "longest_slump": 1,
+   "growth": 1.7356114134900054,
+   "real_wage_growth": 1.7868355403947171,
+   "richest_share": 0.6932479309226203,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14300000000000002,
+   "unemployment_end": 0.005166666666666671,
+   "longest_slump": 0,
+   "growth": 2.025752884532988,
+   "real_wage_growth": 1.88875458107686,
+   "richest_share": 1.0592512016137647,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18799999999999994,
+   "unemployment_end": 0.1148333333333333,
+   "longest_slump": 10,
+   "growth": 1.6842057977522125,
+   "real_wage_growth": 1.5460444115376113,
+   "richest_share": 0.46456424939971575,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16900000000000004,
+   "unemployment_end": 0.10241666666666664,
+   "longest_slump": 8,
+   "growth": 1.4926023858705717,
+   "real_wage_growth": 1.2309581460573054,
+   "richest_share": 1.3645829877713798,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.20999999999999996,
+   "unemployment_end": 0.06283333333333334,
+   "longest_slump": 12,
+   "growth": 2.2735814921035655,
+   "real_wage_growth": 2.1744725315059634,
+   "richest_share": 0.6801616229207462,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.19399999999999995,
+   "unemployment_end": 0.07375,
+   "longest_slump": 5,
+   "growth": 1.250064600093401,
+   "real_wage_growth": 1.098759415560824,
+   "richest_share": 0.6285049559471378,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15800000000000003,
+   "unemployment_end": 0.03183333333333335,
+   "longest_slump": 3,
+   "growth": 1.3663396131557037,
+   "real_wage_growth": 1.148646627353121,
+   "richest_share": 1.1944741939658126,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18799999999999994,
+   "unemployment_end": 0.009000000000000008,
+   "longest_slump": 9,
+   "growth": 1.597725210081398,
+   "real_wage_growth": 1.4249965796876563,
+   "richest_share": 0.9836958539693199,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14100000000000001,
+   "unemployment_end": 0.09216666666666666,
+   "longest_slump": 0,
+   "growth": 1.5774861210180695,
+   "real_wage_growth": 1.599294592864993,
+   "richest_share": 0.6665947458241966,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.135,
+   "unemployment_end": 0.019583333333333352,
+   "longest_slump": 0,
+   "growth": 1.63998145606644,
+   "real_wage_growth": 1.3954492862570922,
+   "richest_share": 0.8957644568845244,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15600000000000003,
+   "unemployment_end": 0.10141666666666664,
+   "longest_slump": 3,
+   "growth": 1.2535638202649275,
+   "real_wage_growth": 1.0947172859156473,
+   "richest_share": 0.7884185739276567,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18300000000000005,
+   "unemployment_end": 0.14433333333333334,
+   "longest_slump": 8,
+   "growth": 1.8006320030688856,
+   "real_wage_growth": 1.6661273797686635,
+   "richest_share": 0.4227511982513438,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.139,
+   "unemployment_end": 0.043833333333333335,
+   "longest_slump": 0,
+   "growth": 1.5308755035935677,
+   "real_wage_growth": 1.4282834721098443,
+   "richest_share": 0.6036862599974225,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18999999999999995,
+   "unemployment_end": 0.09441666666666665,
+   "longest_slump": 8,
+   "growth": 1.5362530843588917,
+   "real_wage_growth": 1.3702136693065623,
+   "richest_share": 1.0987294248991137,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18799999999999994,
+   "unemployment_end": 0.049333333333333375,
+   "longest_slump": 9,
+   "growth": 1.673923362278337,
+   "real_wage_growth": 1.549239731809263,
+   "richest_share": 1.862003761424253,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17900000000000005,
+   "unemployment_end": 0.07399999999999997,
+   "longest_slump": 3,
+   "growth": 1.6485851695573066,
+   "real_wage_growth": 1.3766268473058527,
+   "richest_share": 1.0897194040654317,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15700000000000003,
+   "unemployment_end": 0.035083333333333334,
+   "longest_slump": 3,
+   "growth": 1.5068719280235248,
+   "real_wage_growth": 1.28073553601143,
+   "richest_share": 0.7085474037459273,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.127,
+   "unemployment_end": 0.020083333333333352,
+   "longest_slump": 0,
+   "growth": 1.7885312492895158,
+   "real_wage_growth": 1.6523875641893546,
+   "richest_share": 0.49268874287044606,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17000000000000004,
+   "unemployment_end": 0.042083333333333355,
+   "longest_slump": 5,
+   "growth": 1.6008785258525078,
+   "real_wage_growth": 1.7169234889958458,
+   "richest_share": 1.8715275329988539,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17300000000000004,
+   "unemployment_end": 0.09483333333333328,
+   "longest_slump": 6,
+   "growth": 1.6292459759804052,
+   "real_wage_growth": 1.519855336321201,
+   "richest_share": 0.6028217567758268,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17500000000000004,
+   "unemployment_end": 0.021416666666666685,
+   "longest_slump": 5,
+   "growth": 1.8414420792412973,
+   "real_wage_growth": 1.654292478638179,
+   "richest_share": 0.5100932214071716,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.20099999999999996,
+   "unemployment_end": 0.08399999999999996,
+   "longest_slump": 11,
+   "growth": 1.873177790203366,
+   "real_wage_growth": 1.6806151261117224,
+   "richest_share": 0.7357307800377924,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18000000000000005,
+   "unemployment_end": 0.10591666666666666,
+   "longest_slump": 14,
+   "growth": 1.5379012097317828,
+   "real_wage_growth": 1.1694445339412805,
+   "richest_share": 0.5644859108105675,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.21199999999999997,
+   "unemployment_end": 0.10575,
+   "longest_slump": 11,
+   "growth": 2.3129141755696945,
+   "real_wage_growth": 2.2628452400836916,
+   "richest_share": 0.8094049114894083,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17500000000000004,
+   "unemployment_end": 0.007916666666666674,
+   "longest_slump": 4,
+   "growth": 1.5593813870799333,
+   "real_wage_growth": 1.3320189056238398,
+   "richest_share": 1.1228258789690326,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.19999999999999996,
+   "unemployment_end": 0.07333333333333329,
+   "longest_slump": 26,
+   "growth": 1.6502540296812633,
+   "real_wage_growth": 1.5168002116657133,
+   "richest_share": 1.5700402382167955,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17300000000000004,
+   "unemployment_end": 0.04266666666666671,
+   "longest_slump": 6,
+   "growth": 1.491281633521092,
+   "real_wage_growth": 1.287096412503797,
+   "richest_share": 1.0983100583834602,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14400000000000002,
+   "unemployment_end": 0.056416666666666705,
+   "longest_slump": 0,
+   "growth": 1.5361413330868536,
+   "real_wage_growth": 1.295558773757388,
+   "richest_share": 0.5158540578810795,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18600000000000005,
+   "unemployment_end": 0.1075,
+   "longest_slump": 8,
+   "growth": 1.7672817008324266,
+   "real_wage_growth": 1.6417894390195287,
+   "richest_share": 0.6904794212150455,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18000000000000005,
+   "unemployment_end": 0.10099999999999998,
+   "longest_slump": 6,
+   "growth": 1.2796433483293463,
+   "real_wage_growth": 1.1982662821684336,
+   "richest_share": 0.7047009492773708,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16100000000000003,
+   "unemployment_end": 0.00441666666666667,
+   "longest_slump": 5,
+   "growth": 1.7001447556691498,
+   "real_wage_growth": 1.467804725965241,
+   "richest_share": 0.6665657125049002,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15100000000000002,
+   "unemployment_end": 0.06333333333333332,
+   "longest_slump": 1,
+   "growth": 1.7707223403168129,
+   "real_wage_growth": 1.836336729738808,
+   "richest_share": 0.79726695287816,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16600000000000004,
+   "unemployment_end": 0.010250000000000009,
+   "longest_slump": 3,
+   "growth": 1.7081340826922928,
+   "real_wage_growth": 1.4734763972091436,
+   "richest_share": 0.7502415271661309,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15400000000000003,
+   "unemployment_end": 0.06924999999999995,
+   "longest_slump": 2,
+   "growth": 2.020854868207642,
+   "real_wage_growth": 1.8335379925947992,
+   "richest_share": 0.9719230570114987,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18400000000000005,
+   "unemployment_end": 0.01858333333333335,
+   "longest_slump": 7,
+   "growth": 2.1488073364327644,
+   "real_wage_growth": 1.9953523997317377,
+   "richest_share": 0.9545861181440136,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15300000000000002,
+   "unemployment_end": 0.010333333333333342,
+   "longest_slump": 1,
+   "growth": 1.9448544792129205,
+   "real_wage_growth": 1.7543026420652925,
+   "richest_share": 0.8729975949633711,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17100000000000004,
+   "unemployment_end": 0.1501666666666667,
+   "longest_slump": 7,
+   "growth": 1.4997538948048363,
+   "real_wage_growth": 1.4401055064111865,
+   "richest_share": 1.0945642454941642,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17800000000000005,
+   "unemployment_end": 0.014250000000000004,
+   "longest_slump": 5,
+   "growth": 1.6616159601570266,
+   "real_wage_growth": 1.5353392138537174,
+   "richest_share": 1.263804114032086,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17000000000000004,
+   "unemployment_end": 0.009416666666666676,
+   "longest_slump": 4,
+   "growth": 1.8222283138036877,
+   "real_wage_growth": 1.6787134335777196,
+   "richest_share": 0.8453636858878415,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14800000000000002,
+   "unemployment_end": 0.06191666666666667,
+   "longest_slump": 0,
+   "growth": 1.0022917815072723,
+   "real_wage_growth": 0.8797431714129539,
+   "richest_share": 0.9832712300741311,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18799999999999994,
+   "unemployment_end": 0.02375000000000002,
+   "longest_slump": 6,
+   "growth": 1.608273753935786,
+   "real_wage_growth": 1.420854635550155,
+   "richest_share": 1.4334805269739157,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16800000000000004,
+   "unemployment_end": 0.06641666666666664,
+   "longest_slump": 8,
+   "growth": 1.890634260577935,
+   "real_wage_growth": 1.6776507707276178,
+   "richest_share": 0.5299123621200282,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17100000000000004,
+   "unemployment_end": 0.06258333333333334,
+   "longest_slump": 5,
+   "growth": 1.872518108782685,
+   "real_wage_growth": 1.7182419445869908,
+   "richest_share": 0.5728182385379954,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14,
+   "unemployment_end": 0.051000000000000024,
+   "longest_slump": 0,
+   "growth": 1.6094504241428926,
+   "real_wage_growth": 1.5008105663898788,
+   "richest_share": 0.9307741507607495,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16700000000000004,
+   "unemployment_end": 0.016166666666666673,
+   "longest_slump": 6,
+   "growth": 1.5759518606789906,
+   "real_wage_growth": 1.3525612355578889,
+   "richest_share": 0.8465970967595249,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.22699999999999998,
+   "unemployment_end": 0.03866666666666669,
+   "longest_slump": 23,
+   "growth": 1.871202035526633,
+   "real_wage_growth": 1.5430856216616324,
+   "richest_share": 1.4706473295050013,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14900000000000002,
+   "unemployment_end": 0.07449999999999997,
+   "longest_slump": 0,
+   "growth": 1.9983483672443387,
+   "real_wage_growth": 1.832782617645186,
+   "richest_share": 1.246182491161053,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14,
+   "unemployment_end": 0.0009166666666666675,
+   "longest_slump": 0,
+   "growth": 1.8593060318534596,
+   "real_wage_growth": 1.6669050350461836,
+   "richest_share": 2.5408333291580605,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17000000000000004,
+   "unemployment_end": 0.01125000000000001,
+   "longest_slump": 7,
+   "growth": 1.5605216061754263,
+   "real_wage_growth": 1.2812274809984094,
+   "richest_share": 1.1652520120041963,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17300000000000004,
+   "unemployment_end": 0.05275000000000004,
+   "longest_slump": 3,
+   "growth": 1.354099008741414,
+   "real_wage_growth": 1.0912221202489851,
+   "richest_share": 0.6533017385052935,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18700000000000006,
+   "unemployment_end": 0.049916666666666686,
+   "longest_slump": 12,
+   "growth": 1.644706397051077,
+   "real_wage_growth": 1.5801343598201185,
+   "richest_share": 0.643664610097408,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17700000000000005,
+   "unemployment_end": 0.012416666666666678,
+   "longest_slump": 7,
+   "growth": 1.6594654170695082,
+   "real_wage_growth": 1.508688456714054,
+   "richest_share": 1.103344728677463,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18500000000000005,
+   "unemployment_end": 0.0006666666666666673,
+   "longest_slump": 6,
+   "growth": 2.3225417165068465,
+   "real_wage_growth": 2.1837492263253235,
+   "richest_share": 0.5406129147092457,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.21299999999999997,
+   "unemployment_end": 0.056083333333333346,
+   "longest_slump": 7,
+   "growth": 1.817350335009445,
+   "real_wage_growth": 1.6365635255343913,
+   "richest_share": 1.8332211986286207,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15600000000000003,
+   "unemployment_end": 0.06766666666666667,
+   "longest_slump": 2,
+   "growth": 1.6058963524675156,
+   "real_wage_growth": 1.426900472902672,
+   "richest_share": 0.5182309999626408,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16800000000000004,
+   "unemployment_end": 0.031083333333333362,
+   "longest_slump": 8,
+   "growth": 1.7910779970073867,
+   "real_wage_growth": 1.5175127894283125,
+   "richest_share": 0.8975876079200995,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17800000000000005,
+   "unemployment_end": 0.14791666666666667,
+   "longest_slump": 6,
+   "growth": 1.9442298061844705,
+   "real_wage_growth": 1.938840939642297,
+   "richest_share": 1.158940093724222,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18000000000000005,
+   "unemployment_end": 0.02708333333333336,
+   "longest_slump": 9,
+   "growth": 1.807353070826196,
+   "real_wage_growth": 1.6691300476703261,
+   "richest_share": 0.432382926020954,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17200000000000004,
+   "unemployment_end": 0.14900000000000002,
+   "longest_slump": 6,
+   "growth": 1.7781033348558577,
+   "real_wage_growth": 1.5530757131295603,
+   "richest_share": 1.1253870363605554,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.138,
+   "unemployment_end": 0.02275000000000002,
+   "longest_slump": 0,
+   "growth": 1.3962841134601007,
+   "real_wage_growth": 1.3439621170991438,
+   "richest_share": 0.6524886762705912,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16300000000000003,
+   "unemployment_end": 0.036333333333333356,
+   "longest_slump": 2,
+   "growth": 1.5531067802589065,
+   "real_wage_growth": 1.4468554488698686,
+   "richest_share": 0.7217697795363381,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.20899999999999996,
+   "unemployment_end": 0.07949999999999996,
+   "longest_slump": 13,
+   "growth": 1.4332589565559497,
+   "real_wage_growth": 1.131349519988722,
+   "richest_share": 0.5714870701913016,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16100000000000003,
+   "unemployment_end": 0.042166666666666706,
+   "longest_slump": 4,
+   "growth": 2.1292196173813203,
+   "real_wage_growth": 2.008303412143544,
+   "richest_share": 2.528528039930909,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15400000000000003,
+   "unemployment_end": 0.02891666666666669,
+   "longest_slump": 1,
+   "growth": 1.6893222402645443,
+   "real_wage_growth": 1.5327377803186562,
+   "richest_share": 0.8097520791839299,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.235,
+   "unemployment_end": 0.028750000000000026,
+   "longest_slump": 14,
+   "growth": 1.9360006672697132,
+   "real_wage_growth": 1.7867328003084622,
+   "richest_share": 0.6711562528314707,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.19599999999999995,
+   "unemployment_end": 0.06358333333333334,
+   "longest_slump": 8,
+   "growth": 1.938201220728609,
+   "real_wage_growth": 1.7538614212042918,
+   "richest_share": 1.594118113449813,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.19699999999999995,
+   "unemployment_end": 0.01175000000000001,
+   "longest_slump": 9,
+   "growth": 1.874362347772317,
+   "real_wage_growth": 1.635808171513089,
+   "richest_share": 1.3529816881034682,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.20499999999999996,
+   "unemployment_end": 0.10391666666666666,
+   "longest_slump": 9,
+   "growth": 1.6716401829111613,
+   "real_wage_growth": 1.5354228100308993,
+   "richest_share": 0.9804858556493724,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17800000000000005,
+   "unemployment_end": 0.0745,
+   "longest_slump": 5,
+   "growth": 1.2828939146165723,
+   "real_wage_growth": 1.1528129330331653,
+   "richest_share": 0.63594941922542,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18000000000000005,
+   "unemployment_end": 0.13258333333333333,
+   "longest_slump": 7,
+   "growth": 1.6085227855646222,
+   "real_wage_growth": 1.4458668201024472,
+   "richest_share": 0.9200260898346625,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.22399999999999998,
+   "unemployment_end": 0.0019166666666666683,
+   "longest_slump": 33,
+   "growth": 1.3619064786123247,
+   "real_wage_growth": 1.1759755565061247,
+   "richest_share": 0.5235868268363918,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.20499999999999996,
+   "unemployment_end": 0.050500000000000024,
+   "longest_slump": 14,
+   "growth": 1.7344530282032193,
+   "real_wage_growth": 1.5716703051172696,
+   "richest_share": 1.652605959344761,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16900000000000004,
+   "unemployment_end": 0.062083333333333345,
+   "longest_slump": 8,
+   "growth": 1.6521037582532503,
+   "real_wage_growth": 1.451045448603108,
+   "richest_share": 0.987161445308363,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17000000000000004,
+   "unemployment_end": 0.0755,
+   "longest_slump": 6,
+   "growth": 1.2781751472132115,
+   "real_wage_growth": 0.9968449248096746,
+   "richest_share": 1.1052419672851987,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.19899999999999995,
+   "unemployment_end": 0.03458333333333336,
+   "longest_slump": 18,
+   "growth": 1.3391273444002327,
+   "real_wage_growth": 1.1328603925885594,
+   "richest_share": 0.548971447586601,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17500000000000004,
+   "unemployment_end": 0.09274999999999999,
+   "longest_slump": 10,
+   "growth": 1.6108040733953803,
+   "real_wage_growth": 1.4050154061542004,
+   "richest_share": 0.8532062771084087,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15800000000000003,
+   "unemployment_end": 0.04966666666666671,
+   "longest_slump": 3,
+   "growth": 1.70257582218638,
+   "real_wage_growth": 1.5660053736228843,
+   "richest_share": 0.5961465402707461,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17900000000000005,
+   "unemployment_end": 0.07974999999999999,
+   "longest_slump": 3,
+   "growth": 1.533581353844828,
+   "real_wage_growth": 1.3022306253114815,
+   "richest_share": 0.7821129089478873,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18600000000000005,
+   "unemployment_end": 0.06758333333333329,
+   "longest_slump": 7,
+   "growth": 1.6047414304086325,
+   "real_wage_growth": 1.3307538444926386,
+   "richest_share": 1.026620738305281,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15000000000000002,
+   "unemployment_end": 0.11933333333333333,
+   "longest_slump": 1,
+   "growth": 1.735604602165091,
+   "real_wage_growth": 1.4881919412878406,
+   "richest_share": 0.8216404215371351,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17100000000000004,
+   "unemployment_end": 0.1416666666666667,
+   "longest_slump": 6,
+   "growth": 1.2109789918401004,
+   "real_wage_growth": 0.9652479806128671,
+   "richest_share": 0.7440022950363335,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.19099999999999995,
+   "unemployment_end": 0.03375000000000003,
+   "longest_slump": 27,
+   "growth": 1.4779505240512008,
+   "real_wage_growth": 1.2966075212021662,
+   "richest_share": 0.4284847298949119,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18200000000000005,
+   "unemployment_end": 0.0585,
+   "longest_slump": 10,
+   "growth": 2.1926177569989322,
+   "real_wage_growth": 1.9758884053351398,
+   "richest_share": 1.0773852793180827,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.19299999999999995,
+   "unemployment_end": 0.068,
+   "longest_slump": 7,
+   "growth": 1.3993112065598756,
+   "real_wage_growth": 1.160032853756234,
+   "richest_share": 0.6536307050170452,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18999999999999995,
+   "unemployment_end": 0.03225000000000003,
+   "longest_slump": 4,
+   "growth": 1.7380918143043502,
+   "real_wage_growth": 1.5693521880464452,
+   "richest_share": 0.5407726775218785,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15500000000000003,
+   "unemployment_end": 0.005416666666666671,
+   "longest_slump": 2,
+   "growth": 1.7338321341963068,
+   "real_wage_growth": 1.468192548790297,
+   "richest_share": 1.2006022335910707,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18300000000000005,
+   "unemployment_end": 0.06208333333333333,
+   "longest_slump": 6,
+   "growth": 1.7232542191241387,
+   "real_wage_growth": 1.6009602126659825,
+   "richest_share": 1.056295429642997,
+   "homes": 0,
+   "worth": 1000000.0
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17200000000000004,
+   "unemployment_end": 0.07308333333333332,
+   "longest_slump": 17,
+   "growth": 1.6094557095444082,
+   "real_wage_growth": 1.3091926538216476,
+   "richest_share": 1.1152137843285934,
+   "homes": 0,
+   "worth": 1000000.0
+  }
+ ],
+ "passive": [
+  {
+   "same": true
+  },
+  {
+   "same": true
+  },
+  {
+   "same": true
+  },
+  {
+   "same": true
+  },
+  {
+   "same": true
+  },
+  {
+   "same": true
+  },
+  {
+   "same": true
+  },
+  {
+   "same": true
+  }
+ ],
+ "random": [
+  {
+   "shares": 143,
+   "homes": 33,
+   "sold_homes": 79,
+   "business": 1,
+   "refused": 198,
+   "scenarios": 4,
+   "taken": 0,
+   "entries": 2386,
+   "balanced": true
+  },
+  {
+   "shares": 153,
+   "homes": 25,
+   "sold_homes": 59,
+   "business": 2,
+   "refused": 192,
+   "scenarios": 6,
+   "taken": 0,
+   "entries": 2249,
+   "balanced": true
+  },
+  {
+   "shares": 110,
+   "homes": 25,
+   "sold_homes": 37,
+   "business": 3,
+   "refused": 259,
+   "scenarios": 6,
+   "taken": 0,
+   "entries": 2588,
+   "balanced": true
+  },
+  {
+   "shares": 164,
+   "homes": 53,
+   "sold_homes": 87,
+   "business": 5,
+   "refused": 133,
+   "scenarios": 6,
+   "taken": 0,
+   "entries": 2853,
+   "balanced": true
+  },
+  {
+   "shares": 162,
+   "homes": 69,
+   "sold_homes": 105,
+   "business": 6,
+   "refused": 135,
+   "scenarios": 4,
+   "taken": 0,
+   "entries": 3208,
+   "balanced": true
+  },
+  {
+   "shares": 155,
+   "homes": 37,
+   "sold_homes": 83,
+   "business": 4,
+   "refused": 173,
+   "scenarios": 4,
+   "taken": 0,
+   "entries": 3005,
+   "balanced": true
+  },
+  {
+   "shares": 138,
+   "homes": 32,
+   "sold_homes": 55,
+   "business": 5,
+   "refused": 237,
+   "scenarios": 10,
+   "taken": 0,
+   "entries": 2256,
+   "balanced": true
+  },
+  {
+   "shares": 147,
+   "homes": 34,
+   "sold_homes": 61,
+   "business": 2,
+   "refused": 185,
+   "scenarios": 1,
+   "taken": 0,
+   "entries": 2380,
+   "balanced": true
+  },
+  {
+   "shares": 102,
+   "homes": 17,
+   "sold_homes": 35,
+   "business": 3,
+   "refused": 264,
+   "scenarios": 6,
+   "taken": 0,
+   "entries": 2408,
+   "balanced": true
+  },
+  {
+   "shares": 143,
+   "homes": 41,
+   "sold_homes": 70,
+   "business": 4,
+   "refused": 190,
+   "scenarios": 7,
+   "taken": 0,
+   "entries": 3532,
+   "balanced": true
+  },
+  {
+   "shares": 97,
+   "homes": 15,
+   "sold_homes": 42,
+   "business": 3,
+   "refused": 243,
+   "scenarios": 7,
+   "taken": 0,
+   "entries": 2535,
+   "balanced": true
+  },
+  {
+   "shares": 151,
+   "homes": 25,
+   "sold_homes": 47,
+   "business": 5,
+   "refused": 204,
+   "scenarios": 6,
+   "taken": 0,
+   "entries": 2441,
+   "balanced": true
+  },
+  {
+   "shares": 139,
+   "homes": 37,
+   "sold_homes": 64,
+   "business": 2,
+   "refused": 216,
+   "scenarios": 3,
+   "taken": 0,
+   "entries": 2643,
+   "balanced": true
+  },
+  {
+   "shares": 155,
+   "homes": 29,
+   "sold_homes": 84,
+   "business": 7,
+   "refused": 171,
+   "scenarios": 8,
+   "taken": 0,
+   "entries": 2596,
+   "balanced": true
+  },
+  {
+   "shares": 170,
+   "homes": 43,
+   "sold_homes": 71,
+   "business": 6,
+   "refused": 166,
+   "scenarios": 4,
+   "taken": 0,
+   "entries": 3465,
+   "balanced": true
+  },
+  {
+   "shares": 158,
+   "homes": 27,
+   "sold_homes": 45,
+   "business": 6,
+   "refused": 193,
+   "scenarios": 5,
+   "taken": 0,
+   "entries": 2152,
+   "balanced": true
+  },
+  {
+   "shares": 132,
+   "homes": 33,
+   "sold_homes": 56,
+   "business": 2,
+   "refused": 209,
+   "scenarios": 5,
+   "taken": 0,
+   "entries": 2322,
+   "balanced": true
+  },
+  {
+   "shares": 171,
+   "homes": 55,
+   "sold_homes": 85,
+   "business": 3,
+   "refused": 130,
+   "scenarios": 5,
+   "taken": 0,
+   "entries": 2833,
+   "balanced": true
+  },
+  {
+   "shares": 156,
+   "homes": 46,
+   "sold_homes": 81,
+   "business": 2,
+   "refused": 189,
+   "scenarios": 7,
+   "taken": 0,
+   "entries": 2911,
+   "balanced": true
+  },
+  {
+   "shares": 159,
+   "homes": 48,
+   "sold_homes": 93,
+   "business": 3,
+   "refused": 150,
+   "scenarios": 3,
+   "taken": 0,
+   "entries": 2711,
+   "balanced": true
+  },
+  {
+   "shares": 172,
+   "homes": 46,
+   "sold_homes": 103,
+   "business": 3,
+   "refused": 143,
+   "scenarios": 7,
+   "taken": 0,
+   "entries": 2328,
+   "balanced": true
+  },
+  {
+   "shares": 169,
+   "homes": 56,
+   "sold_homes": 95,
+   "business": 8,
+   "refused": 143,
+   "scenarios": 6,
+   "taken": 0,
+   "entries": 3228,
+   "balanced": true
+  },
+  {
+   "shares": 173,
+   "homes": 43,
+   "sold_homes": 79,
+   "business": 1,
+   "refused": 180,
+   "scenarios": 4,
+   "taken": 0,
+   "entries": 3155,
+   "balanced": true
+  },
+  {
+   "shares": 167,
+   "homes": 58,
+   "sold_homes": 78,
+   "business": 5,
+   "refused": 149,
+   "scenarios": 5,
+   "taken": 0,
+   "entries": 2902,
+   "balanced": true
+  },
+  {
+   "shares": 144,
+   "homes": 19,
+   "sold_homes": 43,
+   "business": 3,
+   "refused": 218,
+   "scenarios": 1,
+   "taken": 0,
+   "entries": 2564,
+   "balanced": true
+  },
+  {
+   "shares": 170,
+   "homes": 48,
+   "sold_homes": 75,
+   "business": 6,
+   "refused": 177,
+   "scenarios": 7,
+   "taken": 0,
+   "entries": 2594,
+   "balanced": true
+  },
+  {
+   "shares": 127,
+   "homes": 25,
+   "sold_homes": 47,
+   "business": 4,
+   "refused": 224,
+   "scenarios": 4,
+   "taken": 0,
+   "entries": 2323,
+   "balanced": true
+  },
+  {
+   "shares": 95,
+   "homes": 7,
+   "sold_homes": 40,
+   "business": 2,
+   "refused": 275,
+   "scenarios": 5,
+   "taken": 0,
+   "entries": 2231,
+   "balanced": true
+  },
+  {
+   "shares": 116,
+   "homes": 25,
+   "sold_homes": 32,
+   "business": 3,
+   "refused": 234,
+   "scenarios": 5,
+   "taken": 0,
+   "entries": 2447,
+   "balanced": true
+  },
+  {
+   "shares": 154,
+   "homes": 38,
+   "sold_homes": 68,
+   "business": 2,
+   "refused": 192,
+   "scenarios": 5,
+   "taken": 0,
+   "entries": 2387,
+   "balanced": true
+  },
+  {
+   "shares": 153,
+   "homes": 37,
+   "sold_homes": 58,
+   "business": 5,
+   "refused": 196,
+   "scenarios": 8,
+   "taken": 0,
+   "entries": 2180,
+   "balanced": true
+  },
+  {
+   "shares": 178,
+   "homes": 49,
+   "sold_homes": 82,
+   "business": 4,
+   "refused": 147,
+   "scenarios": 7,
+   "taken": 0,
+   "entries": 3193,
+   "balanced": true
+  },
+  {
+   "shares": 158,
+   "homes": 29,
+   "sold_homes": 73,
+   "business": 5,
+   "refused": 176,
+   "scenarios": 7,
+   "taken": 0,
+   "entries": 2228,
+   "balanced": true
+  },
+  {
+   "shares": 170,
+   "homes": 26,
+   "sold_homes": 79,
+   "business": 2,
+   "refused": 191,
+   "scenarios": 7,
+   "taken": 0,
+   "entries": 3039,
+   "balanced": true
+  },
+  {
+   "shares": 178,
+   "homes": 63,
+   "sold_homes": 81,
+   "business": 6,
+   "refused": 144,
+   "scenarios": 7,
+   "taken": 0,
+   "entries": 3240,
+   "balanced": true
+  },
+  {
+   "shares": 164,
+   "homes": 45,
+   "sold_homes": 78,
+   "business": 3,
+   "refused": 182,
+   "scenarios": 6,
+   "taken": 0,
+   "entries": 2383,
+   "balanced": true
+  },
+  {
+   "shares": 97,
+   "homes": 12,
+   "sold_homes": 39,
+   "business": 1,
+   "refused": 261,
+   "scenarios": 5,
+   "taken": 0,
+   "entries": 2217,
+   "balanced": true
+  },
+  {
+   "shares": 115,
+   "homes": 16,
+   "sold_homes": 42,
+   "business": 2,
+   "refused": 228,
+   "scenarios": 6,
+   "taken": 0,
+   "entries": 2452,
+   "balanced": true
+  },
+  {
+   "shares": 104,
+   "homes": 12,
+   "sold_homes": 45,
+   "business": 2,
+   "refused": 259,
+   "scenarios": 6,
+   "taken": 0,
+   "entries": 2393,
+   "balanced": true
+  },
+  {
+   "shares": 173,
+   "homes": 59,
+   "sold_homes": 94,
+   "business": 10,
+   "refused": 140,
+   "scenarios": 5,
+   "taken": 0,
+   "entries": 2726,
+   "balanced": true
+  }
+ ],
+ "bills": [
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3583278.917923323,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4649505.409105431,
+    "homes": 5
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3665776.652651757,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4640871.02399361,
+    "homes": 10
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3736546.9622126436,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4721528.483591954,
+    "homes": 5
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3713834.3492241376,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4736914.708994253,
+    "homes": 10
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3945081.9498706893,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3500000.0,
+    "homes": 0
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3686378.77,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3500000.0,
+    "homes": 0
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4119697.5007194243,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4519051.283669065,
+    "homes": 4
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3792793.3930575536,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4633214.946079137,
+    "homes": 10
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3601047.395131579,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4561750.942697369,
+    "homes": 4
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3552732.1630263156,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4106245.1063486845,
+    "homes": 5
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3759396.3920895522,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4650478.935343283,
+    "homes": 3
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3567708.4636417907,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4975334.887522388,
+    "homes": 6
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3871305.1540209786,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3500000.0,
+    "homes": 0
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3648972.4482167833,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3500000.0,
+    "homes": 0
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3931454.8265315318,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3771790.7064864864,
+    "homes": 1
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3775076.845945946,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3608847.990810811,
+    "homes": 1
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4008399.0497204973,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4566605.109875776,
+    "homes": 6
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3837875.2973602484,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4194922.823478261,
+    "homes": 10
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4022189.2037777775,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4548968.369619047,
+    "homes": 4
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3705769.942952381,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4845393.58752381,
+    "homes": 10
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3711822.574594595,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4636356.58402027,
+    "homes": 4
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3707705.21777027,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4871217.521858108,
+    "homes": 8
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3601480.521854103,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4731504.678206687,
+    "homes": 4
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3558227.5079027354,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4953002.556170213,
+    "homes": 9
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4067844.2033449477,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3806913.7178397216,
+    "homes": 1
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3814322.505296167,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3696125.2147038328,
+    "homes": 1
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4079041.6097280965,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4495533.728610272,
+    "homes": 3
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3872850.6250755284,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4074625.040120846,
+    "homes": 3
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4523511.044909091,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3832754.332863637,
+    "homes": 1
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4052762.3831818183,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3701891.8482727273,
+    "homes": 1
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3923853.3221451105,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4632732.03829653,
+    "homes": 5
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3577176.9218927445,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4559638.623785489,
+    "homes": 10
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3829611.499614148,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3500000.0,
+    "homes": 0
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3593028.384276527,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3500000.0,
+    "homes": 0
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4045785.77392638,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4749463.559969325,
+    "homes": 3
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3770286.808159509,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4827149.760674846,
+    "homes": 5
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4264415.245411765,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4699078.001254902,
+    "homes": 4
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3908012.7056470593,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4797232.965725491,
+    "homes": 8
+   }
+  },
+  {
+   "shares": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 4265117.22123348,
+    "homes": 0
+   },
+   "homes": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3500000.0,
+    "homes": 0
+   },
+   "business": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3907461.776563877,
+    "homes": 0
+   },
+   "loans": {
+    "same_score": true,
+    "score_gap": 0.0,
+    "same_assets": true,
+    "taken": 0,
+    "owed": 3500000.0,
+    "homes": 0
+   }
+  }
+ ],
+ "strategies": {
+  "errors": [],
+  "whole market": {
+   "score": [
+    9.1356,
+    10.4671,
+    11.7986
+   ],
+   "market": [
+    9.5598,
+    10.8747,
+    12.1896
+   ],
+   "ahead": [
+    -0.5072,
+    -0.4076,
+    -0.308
+   ],
+   "worth": [
+    8.4525,
+    9.7087,
+    10.9649
+   ],
+   "costs": [
+    1984.9396,
+    2081.322,
+    2177.7044
+   ],
+   "lost_control": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4407,
+    0.5676,
+    0.6946
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 12.5,
+   "worst": -0.06787977630127173,
+   "best": 23.235986509861938,
+   "worth_sd": 4.440379764759238,
+   "loses_money_pct": 0.0,
+   "against_even": [
+    -4.3729,
+    -3.1566,
+    -1.9404
+   ],
+   "beats_even_pct": 22.916666666666664,
+   "against_automatic": [
+    4.1769,
+    6.6997,
+    9.2225
+   ]
+  },
+  "equal split, monthly": {
+   "score": [
+    11.5556,
+    13.0078,
+    14.46
+   ],
+   "market": [
+    9.1198,
+    10.3119,
+    11.504
+   ],
+   "ahead": [
+    1.5114,
+    2.6959,
+    3.8804
+   ],
+   "worth": [
+    11.6781,
+    13.1241,
+    14.5701
+   ],
+   "costs": [
+    13669.2151,
+    15292.2173,
+    16915.2196
+   ],
+   "lost_control": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4824,
+    0.6276,
+    0.7728
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 75.0,
+   "worst": 5.11105458887644,
+   "best": 24.43561516725927,
+   "worth_sd": 5.1114485318238865,
+   "loses_money_pct": 0.0,
+   "against_even": [
+    -1.3834,
+    -0.616,
+    0.1515
+   ],
+   "beats_even_pct": 37.5,
+   "against_automatic": [
+    7.3285,
+    10.1151,
+    12.9017
+   ]
+  },
+  "equal split, yearly": {
+   "score": [
+    12.1822,
+    13.6238,
+    15.0654
+   ],
+   "market": [
+    9.3214,
+    10.6559,
+    11.9904
+   ],
+   "ahead": [
+    1.9543,
+    2.9678,
+    3.9813
+   ],
+   "worth": [
+    11.4724,
+    12.8106,
+    14.1487
+   ],
+   "costs": [
+    5418.8259,
+    5876.8481,
+    6334.8702
+   ],
+   "lost_control": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.5051,
+    0.6527,
+    0.8002
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 81.25,
+   "worst": 1.4202986173080578,
+   "best": 23.080812311161523,
+   "worth_sd": 4.73011972306356,
+   "loses_money_pct": 0.0,
+   "against_even": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_even_pct": 0.0,
+   "against_automatic": [
+    6.9893,
+    9.8016,
+    12.6138
+   ]
+  },
+  "one middle company": {
+   "score": [
+    -18.447,
+    -8.7845,
+    0.8781
+   ],
+   "market": [
+    9.4196,
+    10.7649,
+    12.1102
+   ],
+   "ahead": [
+    -29.257,
+    -19.5494,
+    -9.8417
+   ],
+   "worth": [
+    0.5454,
+    1.3232,
+    2.101
+   ],
+   "costs": [
+    300.256,
+    344.7949,
+    389.3338
+   ],
+   "lost_control": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4151,
+    0.5502,
+    0.6852
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 41.66666666666667,
+   "worst": -60.189282944650266,
+   "best": 28.439341779871974,
+   "worth_sd": 2.7494613724741996,
+   "loses_money_pct": 39.58333333333333,
+   "against_even": [
+    -32.5125,
+    -22.4082,
+    -12.304
+   ],
+   "beats_even_pct": 37.5,
+   "against_automatic": [
+    -4.2558,
+    -1.6858,
+    0.8843
+   ]
+  },
+  "cheapest on earnings": {
+   "score": [
+    11.1107,
+    13.072,
+    15.0332
+   ],
+   "market": [
+    9.2222,
+    10.4531,
+    11.6841
+   ],
+   "ahead": [
+    1.1914,
+    2.6188,
+    4.0462
+   ],
+   "worth": [
+    9.0353,
+    10.2723,
+    11.5092
+   ],
+   "costs": [
+    20778.6313,
+    22178.0583,
+    23577.4854
+   ],
+   "lost_control": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4314,
+    0.5804,
+    0.7294
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 66.66666666666666,
+   "worst": 2.4137832611063503,
+   "best": 31.271439099089072,
+   "worth_sd": 4.37223670240966,
+   "loses_money_pct": 0.0,
+   "against_even": [
+    -2.3314,
+    -0.5518,
+    1.2278
+   ],
+   "beats_even_pct": 37.5,
+   "against_automatic": [
+    4.5366,
+    7.2633,
+    9.9899
+   ]
+  },
+  "recent winners": {
+   "score": [
+    9.5096,
+    11.1084,
+    12.7073
+   ],
+   "market": [
+    10.0379,
+    11.2734,
+    12.5089
+   ],
+   "ahead": [
+    -1.774,
+    -0.165,
+    1.444
+   ],
+   "worth": [
+    9.2485,
+    10.6526,
+    12.0567
+   ],
+   "costs": [
+    71038.7282,
+    75945.1443,
+    80851.5603
+   ],
+   "lost_control": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.3493,
+    0.4812,
+    0.6131
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 50.0,
+   "worst": -0.3658643410067164,
+   "best": 23.74397495888976,
+   "worth_sd": 4.963148184884531,
+   "loses_money_pct": 2.083333333333333,
+   "against_even": [
+    -3.9001,
+    -2.5153,
+    -1.1306
+   ],
+   "beats_even_pct": 31.25,
+   "against_automatic": [
+    4.6499,
+    7.6436,
+    10.6373
+   ]
+  },
+  "recent losers": {
+   "score": [
+    -1.4215,
+    0.8004,
+    3.0224
+   ],
+   "market": [
+    9.3344,
+    10.7998,
+    12.2652
+   ],
+   "ahead": [
+    -12.2525,
+    -9.9994,
+    -7.7463
+   ],
+   "worth": [
+    -2.4546,
+    -0.1051,
+    2.2443
+   ],
+   "costs": [
+    68291.4775,
+    75786.846,
+    83282.2145
+   ],
+   "lost_control": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4097,
+    0.5578,
+    0.7059
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 10.416666666666668,
+   "worst": -17.824422115349936,
+   "best": 15.216247375340863,
+   "worth_sd": 8.304898157653163,
+   "loses_money_pct": 41.66666666666667,
+   "against_even": [
+    -15.0444,
+    -12.8233,
+    -10.6022
+   ],
+   "beats_even_pct": 6.25,
+   "against_automatic": [
+    -6.3543,
+    -3.1141,
+    0.126
+   ]
+  },
+  "homes to let": {
+   "score": [
+    3.1748,
+    3.8817,
+    4.5886
+   ],
+   "market": [
+    10.588,
+    12.0068,
+    13.4256
+   ],
+   "ahead": [
+    -9.9483,
+    -8.1251,
+    -6.3018
+   ],
+   "worth": [
+    2.698,
+    3.3097,
+    3.9213
+   ],
+   "costs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_control": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.1774,
+    0.2987,
+    0.4199
+   ],
+   "homes": [
+    4.1856,
+    4.5208,
+    4.856
+   ],
+   "beats_market_pct": 10.416666666666668,
+   "worst": -2.409791990031629,
+   "best": 8.906281551138285,
+   "worth_sd": 2.1621407790109526,
+   "loses_money_pct": 6.25,
+   "against_even": [
+    -11.5643,
+    -9.742,
+    -7.9198
+   ],
+   "beats_even_pct": 6.25,
+   "against_automatic": [
+    -2.5603,
+    0.3007,
+    3.1616
+   ]
+  },
+  "homes to let, with loans": {
+   "score": [
+    2.9248,
+    3.4696,
+    4.0145
+   ],
+   "market": [
+    10.3089,
+    11.606,
+    12.9032
+   ],
+   "ahead": [
+    -9.6098,
+    -8.1364,
+    -6.663
+   ],
+   "worth": [
+    1.3334,
+    2.3713,
+    3.4091
+   ],
+   "costs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_control": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "taken": [
+    -0.0009,
+    0.1042,
+    0.2092
+   ],
+   "inflation": [
+    0.176,
+    0.2889,
+    0.4018
+   ],
+   "homes": [
+    7.1367,
+    7.7083,
+    8.28
+   ],
+   "beats_market_pct": 2.083333333333333,
+   "worst": -1.8646424266897,
+   "best": 8.114630498466946,
+   "worth_sd": 3.668573159765275,
+   "loses_money_pct": 31.25,
+   "against_even": [
+    -11.7209,
+    -10.1541,
+    -8.5873
+   ],
+   "beats_even_pct": 2.083333333333333,
+   "against_automatic": [
+    -3.5919,
+    -0.6377,
+    2.3165
+   ]
+  },
+  "business, automatic": {
+   "score": [
+    -17.0792,
+    -7.7471,
+    1.585
+   ],
+   "market": [
+    9.7396,
+    10.915,
+    12.0903
+   ],
+   "ahead": [
+    -27.6124,
+    -18.6621,
+    -9.7118
+   ],
+   "worth": [
+    0.3729,
+    3.009,
+    5.6451
+   ],
+   "costs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_control": [
+    0.1438,
+    0.2708,
+    0.3979
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.3995,
+    0.5399,
+    0.6803
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 39.58333333333333,
+   "worst": -60.189282944650266,
+   "best": 27.4441192635271,
+   "worth_sd": 9.318027815592533,
+   "loses_money_pct": 31.25,
+   "against_even": [
+    -30.7978,
+    -21.3709,
+    -11.944
+   ],
+   "beats_even_pct": 29.166666666666668,
+   "against_automatic": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "business, price 10% over cost": {
+   "score": [
+    -3.5627,
+    2.8395,
+    9.2417
+   ],
+   "market": [
+    9.6612,
+    10.9866,
+    12.3119
+   ],
+   "ahead": [
+    -14.333,
+    -8.1471,
+    -1.9611
+   ],
+   "worth": [
+    1.8467,
+    3.9141,
+    5.9816
+   ],
+   "costs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_control": [
+    0.0168,
+    0.1042,
+    0.1915
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4032,
+    0.5576,
+    0.712
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 31.25,
+   "worst": -60.189282944650266,
+   "best": 24.83332355507011,
+   "worth_sd": 7.308042967390843,
+   "loses_money_pct": 25.0,
+   "against_even": [
+    -17.0062,
+    -10.7843,
+    -4.5623
+   ],
+   "beats_even_pct": 25.0,
+   "against_automatic": [
+    -2.4591,
+    0.9051,
+    4.2693
+   ]
+  },
+  "business, price 60% over cost": {
+   "score": [
+    2.08,
+    8.1603,
+    14.2407
+   ],
+   "market": [
+    9.4497,
+    10.9374,
+    12.4251
+   ],
+   "ahead": [
+    -8.7409,
+    -2.7771,
+    3.1867
+   ],
+   "worth": [
+    7.0046,
+    8.5949,
+    10.1853
+   ],
+   "costs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_control": [
+    0.0043,
+    0.0833,
+    0.1624
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4256,
+    0.5762,
+    0.7268
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 70.83333333333334,
+   "worst": -60.189282944650266,
+   "best": 26.482548660333038,
+   "worth_sd": 5.621716537652091,
+   "loses_money_pct": 8.333333333333332,
+   "against_even": [
+    -11.3214,
+    -5.4634,
+    0.3945
+   ],
+   "beats_even_pct": 52.083333333333336,
+   "against_automatic": [
+    2.7276,
+    5.5859,
+    8.4443
+   ]
+  },
+  "business, below cost": {
+   "score": [
+    -60.1893,
+    -60.1893,
+    -60.1893
+   ],
+   "market": [
+    9.6684,
+    10.9084,
+    12.1485
+   ],
+   "ahead": [
+    -72.3377,
+    -71.0977,
+    -69.8577
+   ],
+   "worth": [
+    -16.3402,
+    -16.0905,
+    -15.8408
+   ],
+   "costs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_control": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4255,
+    0.5712,
+    0.7169
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 0.0,
+   "worst": -60.189282944650266,
+   "best": -60.189282944650266,
+   "worth_sd": 0.8825895486140571,
+   "loses_money_pct": 100.0,
+   "against_even": [
+    -75.2546,
+    -73.813,
+    -72.3714
+   ],
+   "beats_even_pct": 0.0,
+   "against_automatic": [
+    -21.7975,
+    -19.0995,
+    -16.4015
+   ]
+  },
+  "business, pays 20% more": {
+   "score": [
+    -48.9734,
+    -39.8184,
+    -30.6633
+   ],
+   "market": [
+    9.8993,
+    11.2438,
+    12.5882
+   ],
+   "ahead": [
+    -60.3606,
+    -51.0622,
+    -41.7637
+   ],
+   "worth": [
+    -10.3493,
+    -7.5506,
+    -4.7519
+   ],
+   "costs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_control": [
+    0.5784,
+    0.7083,
+    0.8383
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4098,
+    0.5425,
+    0.6752
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 10.416666666666668,
+   "worst": -60.189282944650266,
+   "best": 22.972024642434242,
+   "worth_sd": 9.89271032958365,
+   "loses_money_pct": 75.0,
+   "against_even": [
+    -62.7659,
+    -53.4421,
+    -44.1184
+   ],
+   "beats_even_pct": 10.416666666666668,
+   "against_automatic": [
+    -14.2308,
+    -10.5596,
+    -6.8883
+   ]
+  },
+  "business, keeps its profit": {
+   "score": [
+    -9.2413,
+    -3.3369,
+    2.5674
+   ],
+   "market": [
+    9.8113,
+    11.3089,
+    12.8066
+   ],
+   "ahead": [
+    -20.7905,
+    -14.6459,
+    -8.5012
+   ],
+   "worth": [
+    -1.8258,
+    0.5856,
+    2.9969
+   ],
+   "costs": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lost_control": [
+    0.0168,
+    0.1042,
+    0.1915
+   ],
+   "taken": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "inflation": [
+    0.4017,
+    0.5558,
+    0.7099
+   ],
+   "homes": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "beats_market_pct": 10.416666666666668,
+   "worst": -60.189282944650266,
+   "best": 24.732891702116923,
+   "worth_sd": 8.523547366161115,
+   "loses_money_pct": 41.66666666666667,
+   "against_even": [
+    -22.8338,
+    -16.9607,
+    -11.0876
+   ],
+   "beats_even_pct": 8.333333333333332,
+   "against_automatic": [
+    -5.7377,
+    -2.4234,
+    0.8908
+   ]
+  }
+ },
+ "size": {
+  "worlds": 32,
+  "errors": [],
+  "shares 100000": {
+   "invested": [
+    87933.5395,
+    88643.2945,
+    89353.0494
+   ],
+   "shares_at_once": [
+    0.5095,
+    0.5697,
+    0.6298
+   ],
+   "homes_12": [
+    -0.2976,
+    0.5063,
+    1.3103
+   ],
+   "output_60": [
+    -0.4124,
+    0.1907,
+    0.7939
+   ],
+   "price_60": [
+    -0.3097,
+    0.0653,
+    0.4404
+   ],
+   "unemployment_60": [
+    -0.6157,
+    -0.057,
+    0.5017
+   ]
+  },
+  "homes 100000": {
+   "invested": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "shares_at_once": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "homes_12": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "output_60": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "price_60": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "unemployment_60": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "shares 500000": {
+   "invested": [
+    440817.4036,
+    445994.6178,
+    451171.832
+   ],
+   "shares_at_once": [
+    2.5238,
+    2.8128,
+    3.1018
+   ],
+   "homes_12": [
+    -0.864,
+    -0.1041,
+    0.6558
+   ],
+   "output_60": [
+    -0.3957,
+    0.1291,
+    0.6539
+   ],
+   "price_60": [
+    -0.3733,
+    -0.091,
+    0.1913
+   ],
+   "unemployment_60": [
+    -0.4714,
+    -0.0332,
+    0.4049
+   ]
+  },
+  "homes 500000": {
+   "invested": [
+    254274.6802,
+    294885.7122,
+    335496.7441
+   ],
+   "shares_at_once": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "homes_12": [
+    -1.0028,
+    -0.0211,
+    0.9607
+   ],
+   "output_60": [
+    -0.6906,
+    -0.0308,
+    0.6291
+   ],
+   "price_60": [
+    -0.6753,
+    -0.3051,
+    0.0651
+   ],
+   "unemployment_60": [
+    0.0575,
+    0.5011,
+    0.9447
+   ]
+  },
+  "shares 1000000": {
+   "invested": [
+    671966.2036,
+    725376.711,
+    778787.2184
+   ],
+   "shares_at_once": [
+    4.083,
+    4.266,
+    4.4491
+   ],
+   "homes_12": [
+    -0.3079,
+    0.4952,
+    1.2982
+   ],
+   "output_60": [
+    -0.2323,
+    0.2999,
+    0.832
+   ],
+   "price_60": [
+    -0.5502,
+    -0.1275,
+    0.2953
+   ],
+   "unemployment_60": [
+    -0.3261,
+    0.2584,
+    0.8429
+   ]
+  },
+  "homes 1000000": {
+   "invested": [
+    681705.8201,
+    774609.2051,
+    867512.5901
+   ],
+   "shares_at_once": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "homes_12": [
+    -0.0887,
+    0.7486,
+    1.5859
+   ],
+   "output_60": [
+    -1.4126,
+    -0.7314,
+    -0.0502
+   ],
+   "price_60": [
+    -0.9603,
+    -0.6065,
+    -0.2528
+   ],
+   "unemployment_60": [
+    0.2483,
+    0.8041,
+    1.3599
+   ]
+  },
+  "shares 10000000": {
+   "invested": [
+    693189.8311,
+    772511.9524,
+    851834.0737
+   ],
+   "shares_at_once": [
+    4.3343,
+    4.4372,
+    4.5401
+   ],
+   "homes_12": [
+    -0.1452,
+    0.6659,
+    1.4769
+   ],
+   "output_60": [
+    -0.6724,
+    -0.0766,
+    0.5192
+   ],
+   "price_60": [
+    -0.2739,
+    0.0867,
+    0.4474
+   ],
+   "unemployment_60": [
+    -0.5624,
+    -0.074,
+    0.4145
+   ]
+  },
+  "homes 10000000": {
+   "invested": [
+    1798785.7806,
+    2158721.2558,
+    2518656.731
+   ],
+   "shares_at_once": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "homes_12": [
+    1.8245,
+    3.2079,
+    4.5913
+   ],
+   "output_60": [
+    -3.7478,
+    -3.0315,
+    -2.3152
+   ],
+   "price_60": [
+    -1.647,
+    -1.2548,
+    -0.8626
+   ],
+   "unemployment_60": [
+    2.3355,
+    3.0481,
+    3.7608
+   ]
+  }
+ },
+ "pairs": {
+  "player": [
+   {
+    "stable": false,
+    "most_unemployment": 0.249,
+    "unemployment_end": 0.16683333333333336,
+    "longest_slump": 9,
+    "growth": 1.5688760903724839,
+    "real_wage_growth": 1.4042071182103955,
+    "richest_share": 0.6129893182809444,
+    "homes": 10,
+    "worth": 61616945.41436666
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18600000000000005,
+    "unemployment_end": 0.06516666666666664,
+    "longest_slump": 9,
+    "growth": 1.0882034092542883,
+    "real_wage_growth": 1.1054835053220138,
+    "richest_share": 0.8966791477005215,
+    "homes": 10,
+    "worth": 41455847.710488886
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17000000000000004,
+    "unemployment_end": 0.04575000000000001,
+    "longest_slump": 5,
+    "growth": 1.9064483451710121,
+    "real_wage_growth": 1.6410803023421894,
+    "richest_share": 1.051764460618511,
+    "homes": 10,
+    "worth": 128500489.33782467
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19499999999999995,
+    "unemployment_end": 0.07541666666666666,
+    "longest_slump": 10,
+    "growth": 2.2974077899572394,
+    "real_wage_growth": 2.092474204673303,
+    "richest_share": 0.595113136829462,
+    "homes": 10,
+    "worth": 193611028.42552903
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15300000000000002,
+    "unemployment_end": 0.04033333333333337,
+    "longest_slump": 1,
+    "growth": 1.8254337416302742,
+    "real_wage_growth": 1.5270286519909981,
+    "richest_share": 2.352798472959024,
+    "homes": 10,
+    "worth": 119155378.81506097
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.16500000000000004,
+    "unemployment_end": 0.09833333333333331,
+    "longest_slump": 5,
+    "growth": 1.4205736573989318,
+    "real_wage_growth": 1.2301354905178783,
+    "richest_share": 0.647347381710969,
+    "homes": 10,
+    "worth": 60708023.34505882
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18000000000000005,
+    "unemployment_end": 0.07024999999999998,
+    "longest_slump": 9,
+    "growth": 1.933831481067053,
+    "real_wage_growth": 1.7518708504191334,
+    "richest_share": 1.1152839734351605,
+    "homes": 10,
+    "worth": 126664772.78536278
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19099999999999995,
+    "unemployment_end": 0.07433333333333329,
+    "longest_slump": 6,
+    "growth": 1.4188002891170834,
+    "real_wage_growth": 1.2537186554340445,
+    "richest_share": 0.7794356074018244,
+    "homes": 10,
+    "worth": 88499509.31255102
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17100000000000004,
+    "unemployment_end": 0.01808333333333335,
+    "longest_slump": 5,
+    "growth": 1.536796397662584,
+    "real_wage_growth": 1.425635113170532,
+    "richest_share": 0.886255529849019,
+    "homes": 10,
+    "worth": 80078012.3155
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17800000000000005,
+    "unemployment_end": 0.08399999999999998,
+    "longest_slump": 12,
+    "growth": 1.8475577982182312,
+    "real_wage_growth": 1.8437513137097683,
+    "richest_share": 0.6074377545767929,
+    "homes": 10,
+    "worth": 85496736.75614285
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.16500000000000004,
+    "unemployment_end": 0.062333333333333324,
+    "longest_slump": 3,
+    "growth": 1.753989943805287,
+    "real_wage_growth": 1.578111368168071,
+    "richest_share": 0.9480567139324729,
+    "homes": 10,
+    "worth": 101777201.52400602
+   },
+   {
+    "stable": false,
+    "most_unemployment": 0.20799999999999996,
+    "unemployment_end": 0.00833333333333334,
+    "longest_slump": 7,
+    "growth": 2.0732644095026,
+    "real_wage_growth": 1.8451923622088229,
+    "richest_share": 1.3223429208787112,
+    "homes": 10,
+    "worth": 144509054.1220818
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15700000000000003,
+    "unemployment_end": 0.038583333333333365,
+    "longest_slump": 2,
+    "growth": 1.5668150355962693,
+    "real_wage_growth": 1.5389223173563136,
+    "richest_share": 1.0605320250915455,
+    "homes": 10,
+    "worth": 91077450.74129808
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15500000000000003,
+    "unemployment_end": 0.09291666666666665,
+    "longest_slump": 1,
+    "growth": 1.8643887912123753,
+    "real_wage_growth": 1.6487831800797628,
+    "richest_share": 1.0140473811282813,
+    "homes": 10,
+    "worth": 155515717.81388488
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.16500000000000004,
+    "unemployment_end": 0.019583333333333352,
+    "longest_slump": 5,
+    "growth": 2.253221790022136,
+    "real_wage_growth": 1.947965955023674,
+    "richest_share": 0.6125852445581997,
+    "homes": 10,
+    "worth": 180952458.8986885
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.16400000000000003,
+    "unemployment_end": 0.025416666666666688,
+    "longest_slump": 7,
+    "growth": 1.7091617243110182,
+    "real_wage_growth": 1.4849383987963738,
+    "richest_share": 0.672489763531098,
+    "homes": 10,
+    "worth": 148713259.4496154
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15700000000000003,
+    "unemployment_end": 0.01416666666666668,
+    "longest_slump": 3,
+    "growth": 1.5411482827735667,
+    "real_wage_growth": 1.340136115618994,
+    "richest_share": 0.8200674121656095,
+    "homes": 10,
+    "worth": 87165495.52204546
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19299999999999995,
+    "unemployment_end": 0.008500000000000008,
+    "longest_slump": 6,
+    "growth": 2.0721330717982207,
+    "real_wage_growth": 1.878198054540601,
+    "richest_share": 0.9417159770932844,
+    "homes": 10,
+    "worth": 100190840.91560607
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15800000000000003,
+    "unemployment_end": 0.022416666666666685,
+    "longest_slump": 3,
+    "growth": 1.4870666420062395,
+    "real_wage_growth": 1.2405637829212985,
+    "richest_share": 0.707619135245671,
+    "homes": 10,
+    "worth": 81756757.12819315
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15100000000000002,
+    "unemployment_end": 0.06183333333333333,
+    "longest_slump": 2,
+    "growth": 2.3371125736975964,
+    "real_wage_growth": 2.1618422822262473,
+    "richest_share": 1.0151289526876792,
+    "homes": 10,
+    "worth": 111379713.50810345
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17100000000000004,
+    "unemployment_end": 0.059666666666666694,
+    "longest_slump": 6,
+    "growth": 1.2384441428743058,
+    "real_wage_growth": 1.1714715171013044,
+    "richest_share": 0.9848844726350982,
+    "homes": 10,
+    "worth": 98348089.75292683
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17800000000000005,
+    "unemployment_end": 0.15483333333333335,
+    "longest_slump": 8,
+    "growth": 1.6567622233226285,
+    "real_wage_growth": 1.5536178101108462,
+    "richest_share": 0.8864816263141814,
+    "homes": 10,
+    "worth": 103775676.24580985
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19099999999999995,
+    "unemployment_end": 0.0029166666666666694,
+    "longest_slump": 15,
+    "growth": 1.9002697248833265,
+    "real_wage_growth": 1.7772475836288437,
+    "richest_share": 0.8454974035924616,
+    "homes": 10,
+    "worth": 104454294.74277993
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18600000000000005,
+    "unemployment_end": 0.0760833333333333,
+    "longest_slump": 8,
+    "growth": 1.8883360289058404,
+    "real_wage_growth": 1.7234970594331653,
+    "richest_share": 0.47241015254937513,
+    "homes": 10,
+    "worth": 116144997.08220237
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15900000000000003,
+    "unemployment_end": 0.06591666666666667,
+    "longest_slump": 3,
+    "growth": 1.634731556579661,
+    "real_wage_growth": 1.4945778274377275,
+    "richest_share": 0.5819165271430295,
+    "homes": 10,
+    "worth": 84805608.79989208
+   },
+   {
+    "stable": false,
+    "most_unemployment": 0.21299999999999997,
+    "unemployment_end": 0.12466666666666666,
+    "longest_slump": 20,
+    "growth": 1.7151733703897207,
+    "real_wage_growth": 1.5888351542536139,
+    "richest_share": 0.6371611796738726,
+    "homes": 10,
+    "worth": 108266864.76525597
+   },
+   {
+    "stable": false,
+    "most_unemployment": 0.259,
+    "unemployment_end": 0.11816666666666664,
+    "longest_slump": 26,
+    "growth": 1.4296166764415723,
+    "real_wage_growth": 1.1624220059841264,
+    "richest_share": 0.7523924157639668,
+    "homes": 10,
+    "worth": 74334485.8815942
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.14500000000000002,
+    "unemployment_end": 0.025750000000000012,
+    "longest_slump": 0,
+    "growth": 1.5093936074550225,
+    "real_wage_growth": 1.3740973626119475,
+    "richest_share": 0.7715585868067864,
+    "homes": 10,
+    "worth": 107517650.48487805
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19099999999999995,
+    "unemployment_end": 0.030416666666666686,
+    "longest_slump": 15,
+    "growth": 1.84862371063844,
+    "real_wage_growth": 1.6374307228201384,
+    "richest_share": 0.7207282490019183,
+    "homes": 10,
+    "worth": 109724332.48156157
+   },
+   {
+    "stable": false,
+    "most_unemployment": 0.21299999999999997,
+    "unemployment_end": 0.008000000000000007,
+    "longest_slump": 9,
+    "growth": 1.3502595798305623,
+    "real_wage_growth": 1.0751485685243278,
+    "richest_share": 0.5550468911305623,
+    "homes": 10,
+    "worth": 91207456.46202347
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15600000000000003,
+    "unemployment_end": 0.07166666666666661,
+    "longest_slump": 2,
+    "growth": 1.3818573523448685,
+    "real_wage_growth": 1.1152738294214615,
+    "richest_share": 1.4315997809268657,
+    "homes": 10,
+    "worth": 69528006.74416667
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19999999999999996,
+    "unemployment_end": 0.039250000000000035,
+    "longest_slump": 15,
+    "growth": 1.7651603562168583,
+    "real_wage_growth": 1.5192178073711375,
+    "richest_share": 0.6578867661158824,
+    "homes": 10,
+    "worth": 147503675.05713782
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17400000000000004,
+    "unemployment_end": 0.040666666666666705,
+    "longest_slump": 6,
+    "growth": 1.8072636208491235,
+    "real_wage_growth": 1.6482353230602256,
+    "richest_share": 0.9134183479447058,
+    "homes": 10,
+    "worth": 123956584.83155406
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15800000000000003,
+    "unemployment_end": 0.043500000000000004,
+    "longest_slump": 6,
+    "growth": 1.974765373848479,
+    "real_wage_growth": 1.8225995963148252,
+    "richest_share": 0.7663888798065221,
+    "homes": 10,
+    "worth": 129544758.6371517
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.136,
+    "unemployment_end": 0.03425000000000001,
+    "longest_slump": 0,
+    "growth": 1.7457134208519274,
+    "real_wage_growth": 1.5721197460372132,
+    "richest_share": 0.6528489636380964,
+    "homes": 10,
+    "worth": 66583244.24521452
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15700000000000003,
+    "unemployment_end": 0.0693333333333333,
+    "longest_slump": 3,
+    "growth": 1.6102047650129876,
+    "real_wage_growth": 1.3645280755663545,
+    "richest_share": 1.2456774388003722,
+    "homes": 10,
+    "worth": 81519511.3000295
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.16800000000000004,
+    "unemployment_end": 0.07525,
+    "longest_slump": 6,
+    "growth": 1.5368659829246185,
+    "real_wage_growth": 1.2512685620934647,
+    "richest_share": 0.6973214064526081,
+    "homes": 10,
+    "worth": 100382981.1844375
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18700000000000006,
+    "unemployment_end": 0.026083333333333358,
+    "longest_slump": 7,
+    "growth": 1.7381390460454718,
+    "real_wage_growth": 1.4841137278735201,
+    "richest_share": 0.44715987030531584,
+    "homes": 10,
+    "worth": 111503351.23077236
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15900000000000003,
+    "unemployment_end": 0.08174999999999996,
+    "longest_slump": 4,
+    "growth": 1.700364238106282,
+    "real_wage_growth": 1.5128331228875145,
+    "richest_share": 0.6132008412916531,
+    "homes": 10,
+    "worth": 149868518.42300412
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19899999999999995,
+    "unemployment_end": 0.04125000000000003,
+    "longest_slump": 9,
+    "growth": 1.8170835431030936,
+    "real_wage_growth": 1.5996768363829208,
+    "richest_share": 0.5579905795479162,
+    "homes": 10,
+    "worth": 101302941.09848276
+   }
+  ],
+  "alone": [
+   {
+    "stable": false,
+    "most_unemployment": 0.20299999999999996,
+    "unemployment_end": 0.01391666666666668,
+    "longest_slump": 7,
+    "growth": 1.8172429339095049,
+    "real_wage_growth": 1.5066546504939755,
+    "richest_share": 0.5826972358270711,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15900000000000003,
+    "unemployment_end": 0.03133333333333336,
+    "longest_slump": 5,
+    "growth": 1.476859963096322,
+    "real_wage_growth": 1.3929560392008886,
+    "richest_share": 1.4184475745990581,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": false,
+    "most_unemployment": 0.21799999999999997,
+    "unemployment_end": 0.05375000000000002,
+    "longest_slump": 24,
+    "growth": 2.051221525913867,
+    "real_wage_growth": 1.7164471655353881,
+    "richest_share": 0.6783205204666352,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": false,
+    "most_unemployment": 0.276,
+    "unemployment_end": 0.06958333333333332,
+    "longest_slump": 31,
+    "growth": 1.8779968695794302,
+    "real_wage_growth": 1.6909568394313321,
+    "richest_share": 1.7198859141607854,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17000000000000004,
+    "unemployment_end": 0.10249999999999998,
+    "longest_slump": 2,
+    "growth": 1.5030915829037332,
+    "real_wage_growth": 1.3299700920684692,
+    "richest_share": 1.4105929998099618,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.14700000000000002,
+    "unemployment_end": 0.12249999999999998,
+    "longest_slump": 0,
+    "growth": 2.00541637097106,
+    "real_wage_growth": 1.821248462198408,
+    "richest_share": 2.4777106999869654,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15600000000000003,
+    "unemployment_end": 0.10683333333333334,
+    "longest_slump": 3,
+    "growth": 1.4600453260723907,
+    "real_wage_growth": 1.3428996821933281,
+    "richest_share": 0.6161767107960713,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18000000000000005,
+    "unemployment_end": 0.03275000000000003,
+    "longest_slump": 13,
+    "growth": 1.6100758612842558,
+    "real_wage_growth": 1.4227764421816593,
+    "richest_share": 0.8120985483123319,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15200000000000002,
+    "unemployment_end": 0.11016666666666665,
+    "longest_slump": 2,
+    "growth": 1.286306700525395,
+    "real_wage_growth": 1.2431240653431241,
+    "richest_share": 0.38815263269935185,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.16700000000000004,
+    "unemployment_end": 0.008750000000000008,
+    "longest_slump": 4,
+    "growth": 1.4505416307401404,
+    "real_wage_growth": 1.4785132806693893,
+    "richest_share": 1.1169975797997798,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": false,
+    "most_unemployment": 0.20099999999999996,
+    "unemployment_end": 0.03958333333333334,
+    "longest_slump": 6,
+    "growth": 1.6322729747517637,
+    "real_wage_growth": 1.4459095789225769,
+    "richest_share": 0.8832940442593855,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17300000000000004,
+    "unemployment_end": 0.13425,
+    "longest_slump": 6,
+    "growth": 1.7235126990371417,
+    "real_wage_growth": 1.5879920983796285,
+    "richest_share": 1.6129193259270096,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15300000000000002,
+    "unemployment_end": 0.04975000000000004,
+    "longest_slump": 2,
+    "growth": 1.511512066975667,
+    "real_wage_growth": 1.3086942536765038,
+    "richest_share": 1.1507239610612634,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17300000000000004,
+    "unemployment_end": 0.0035833333333333364,
+    "longest_slump": 4,
+    "growth": 1.5008192142301509,
+    "real_wage_growth": 1.3194112638247517,
+    "richest_share": 0.6786446663551702,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": false,
+    "most_unemployment": 0.30800000000000005,
+    "unemployment_end": 0.053416666666666675,
+    "longest_slump": 40,
+    "growth": 1.7702653706284175,
+    "real_wage_growth": 1.4372066921624138,
+    "richest_share": 1.0872819699666634,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19699999999999995,
+    "unemployment_end": 0.12,
+    "longest_slump": 10,
+    "growth": 1.410594471143271,
+    "real_wage_growth": 1.1989473288303305,
+    "richest_share": 0.9887532756782734,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15900000000000003,
+    "unemployment_end": 0.08441666666666665,
+    "longest_slump": 2,
+    "growth": 1.6761411247102003,
+    "real_wage_growth": 1.5771892449046765,
+    "richest_share": 1.686442849820896,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15000000000000002,
+    "unemployment_end": 0.04491666666666671,
+    "longest_slump": 1,
+    "growth": 1.6410072009268548,
+    "real_wage_growth": 1.478498825563311,
+    "richest_share": 0.514788227902506,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18000000000000005,
+    "unemployment_end": 0.043916666666666666,
+    "longest_slump": 4,
+    "growth": 1.3114028511299711,
+    "real_wage_growth": 1.1980687271271235,
+    "richest_share": 1.4547636792514553,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15100000000000002,
+    "unemployment_end": 0.09991666666666665,
+    "longest_slump": 1,
+    "growth": 1.4613758975677023,
+    "real_wage_growth": 1.2346837397124395,
+    "richest_share": 0.7305570882214374,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19899999999999995,
+    "unemployment_end": 0.009166666666666675,
+    "longest_slump": 8,
+    "growth": 1.776340078662712,
+    "real_wage_growth": 1.624171942103347,
+    "richest_share": 1.4807058273416769,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.137,
+    "unemployment_end": 0.07408333333333332,
+    "longest_slump": 0,
+    "growth": 1.488649180739484,
+    "real_wage_growth": 1.2990287335292026,
+    "richest_share": 1.1310792957752593,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15800000000000003,
+    "unemployment_end": 0.03766666666666668,
+    "longest_slump": 2,
+    "growth": 2.1261782959664632,
+    "real_wage_growth": 1.968439667503774,
+    "richest_share": 0.4755037078262189,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.135,
+    "unemployment_end": 0.08766666666666666,
+    "longest_slump": 0,
+    "growth": 1.6251866104841144,
+    "real_wage_growth": 1.4544300168068687,
+    "richest_share": 0.6115476659213691,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.139,
+    "unemployment_end": 0.007916666666666674,
+    "longest_slump": 0,
+    "growth": 1.940252767725336,
+    "real_wage_growth": 1.714410486853029,
+    "richest_share": 1.7373988162403737,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15100000000000002,
+    "unemployment_end": 0.01075000000000001,
+    "longest_slump": 1,
+    "growth": 1.340715531199582,
+    "real_wage_growth": 1.2118116783993513,
+    "richest_share": 0.5098191783125893,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18799999999999994,
+    "unemployment_end": 0.11949999999999998,
+    "longest_slump": 6,
+    "growth": 1.5916930635132314,
+    "real_wage_growth": 1.5653127563372304,
+    "richest_share": 0.8359061047919089,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15300000000000002,
+    "unemployment_end": 0.030666666666666693,
+    "longest_slump": 2,
+    "growth": 1.873821692295513,
+    "real_wage_growth": 1.777718515475783,
+    "richest_share": 0.4942815765865126,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.15200000000000002,
+    "unemployment_end": 0.04691666666666671,
+    "longest_slump": 3,
+    "growth": 1.828757848411126,
+    "real_wage_growth": 1.5933284519837458,
+    "richest_share": 0.5710899623958787,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.19899999999999995,
+    "unemployment_end": 0.06516666666666666,
+    "longest_slump": 16,
+    "growth": 1.5681275680482216,
+    "real_wage_growth": 1.4512392002266032,
+    "richest_share": 1.7604781112640706,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.136,
+    "unemployment_end": 0.026750000000000024,
+    "longest_slump": 0,
+    "growth": 1.2506964080544667,
+    "real_wage_growth": 1.0080789274029063,
+    "richest_share": 0.652260704292502,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": false,
+    "most_unemployment": 0.22899999999999998,
+    "unemployment_end": 0.053583333333333365,
+    "longest_slump": 11,
+    "growth": 1.3832024398124232,
+    "real_wage_growth": 1.127097640712567,
+    "richest_share": 0.7020795886236509,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17600000000000005,
+    "unemployment_end": 0.0023333333333333353,
+    "longest_slump": 5,
+    "growth": 2.080622596449681,
+    "real_wage_growth": 2.0172405689700064,
+    "richest_share": 0.8693978358018002,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18500000000000005,
+    "unemployment_end": 0.010333333333333342,
+    "longest_slump": 10,
+    "growth": 1.7812883402709347,
+    "real_wage_growth": 1.5018730568315561,
+    "richest_share": 1.4785816543301307,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17600000000000005,
+    "unemployment_end": 0.16075000000000003,
+    "longest_slump": 10,
+    "growth": 1.8899417998360328,
+    "real_wage_growth": 1.5574367914371583,
+    "richest_share": 1.3947164689372378,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17800000000000005,
+    "unemployment_end": 0.09199999999999998,
+    "longest_slump": 9,
+    "growth": 1.3507667523516786,
+    "real_wage_growth": 1.118785789378853,
+    "richest_share": 1.2719813736793544,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.17500000000000004,
+    "unemployment_end": 0.014750000000000013,
+    "longest_slump": 5,
+    "growth": 1.5344337316930987,
+    "real_wage_growth": 1.3951712120318154,
+    "richest_share": 0.8176373940509148,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.137,
+    "unemployment_end": 0.00758333333333334,
+    "longest_slump": 0,
+    "growth": 1.720119901479761,
+    "real_wage_growth": 1.606538948208931,
+    "richest_share": 1.1818229421500173,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18100000000000005,
+    "unemployment_end": 0.010416666666666676,
+    "longest_slump": 5,
+    "growth": 1.4941217827098152,
+    "real_wage_growth": 1.3229301755591094,
+    "richest_share": 0.7262255223672581,
+    "homes": 0,
+    "worth": 1000000.0
+   },
+   {
+    "stable": true,
+    "most_unemployment": 0.18500000000000005,
+    "unemployment_end": 0.04008333333333336,
+    "longest_slump": 4,
+    "growth": 1.6933467203284827,
+    "real_wage_growth": 1.4735691951863183,
+    "richest_share": 1.029857015755941,
+    "homes": 0,
+    "worth": 1000000.0
+   }
+  ]
+ }
+}

@@ -2,7 +2,7 @@
 
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
 
-Statuses are defined in `RESEARCH_POLICY.md`. The new roles and the architecture were **approved on 24 December 2026. Stages 1 and 2 were approved and are built. Stage 3 was approved on 25 December 2026 and is built. Stage 4 was approved on 26 December 2026 and is built. Stage 5 and later are not approved**. Models of later stages stay PROPOSED until their stage is approved. Nothing is calibrated or empirically validated.
+Statuses are defined in `RESEARCH_POLICY.md`. The new roles and the architecture were **approved on 24 December 2026. Stages 1 and 2 were approved and are built. Stage 3 was approved on 25 December 2026 and is built. Stages 4 and 5 were approved on 26 December 2026 and are built. Stage 6 was approved on 28 December 2026 and is built**. Models of later stages stay PROPOSED until their stage is approved. Nothing is calibrated or empirically validated.
 
 ## The eight existing models under the new objective
 Six stay as they are or grow in importance. Two change role. None is discarded.
@@ -38,12 +38,16 @@ FIN-01 and FIN-02 stay `APPROVED` for the prototype until this change of role is
 | MKT-03 | Company value | Profit that fades towards the average, with forecasts learned from reports [OHLSON95, ASHTON11] | PRT-05; last year's profit alone | 3 | BUILT, gate met |
 | MKT-04 | Dealer and share accounts | One dealer with limited cash and shares [GABKOI21, COMFOR10] | Market clearing [BROHOM98] | 3 | BUILT, gate met |
 | MKT-05 | Spending from share prices | 3.2 cents a year per unit of the lasting gap between price and value, building up slowly [CHORNEN21, LETLUD04, CAROTS11] | All share wealth, which counted profits twice; no link | 3 | BUILT, gate met |
-| MKT-02 | Borrowing by investors | Loan limits and forced sales [THURNER12] | None | 5 | CANDIDATE |
+| MKT-02 | Borrowing by investors | Loan limits and forced sales [THURNER12] | None | Not built in stage 5: share cash is still kept apart from the banks | CANDIDATE |
 | HOU-05 | Buying and selling homes | Bids and offers [BAPTISTA16, CARRO22] | HOU-01 price equation | 4 | Built, uncalibrated |
 | HOU-06 | Mortgages and home savings | Loan limits [CARRO22], exact accounts, repossession | Separate housing wealth effect | 4 | Built, uncalibrated |
 | HOU-07 | Renting | Rent bids and leases [BAPTISTA16, CARRO22] | Fixed rent yield | 4 | Built, uncalibrated |
-| ECO-10 | Innovation and growth | Research, imitation and competition [DOSI10] | Solow trend | 5 | CANDIDATE |
-| ECO-11 | Bank contagion | Losses pass between banks [GAIKAP10] | One bank | 5 | CANDIDATE |
+| ECO-10 | Innovation and growth | Research, imitation and competition [DOSI10] | Solow trend | 5 | BUILT, stage 5 gate missed on long-run stability |
+| ECO-11 | Bank contagion | Several banks. Losses pass between them [GAIKAP10], [DOSI15] | One bank | 5 | BUILT, stage 5 gate missed on long-run stability |
+| PLY-01 | The player's account and one-way link | Outside account, exact ledger, real bills never change results | Excused payments, failed in practice | 6 | BUILT |
+| PLY-02 | Shares, homes and a business for the player | Same markets and rules as everyone; control premium [DYCZIN04] | Starting a new company | 6 | BUILT |
+| PLY-03 | Score | Time-weighted return on holdings [GIPS20] | Net worth, which reflects real income | 6 | BUILT |
+| PLY-04 | Scenarios | One cause changes, effects follow | Setting results directly, forbidden by the rulebook | 6 | BUILT, sizes hypothetical, "faster ideas" UNVALIDATED |
 
 **Mechanisms still without a chosen rule:** supply chains between firms, imports and exchange rates, population and careers, insurance, and property vacancy.
 
@@ -85,3 +89,7 @@ The table combines source findings with properties that follow from the equation
 | 2026-12-24 | v1.1, architecture approved; ECO-01 to ECO-04 built. BUILT means coded and tested, not calibrated or validated. ECO-01 and ECO-03 now use the Lengnick rules |
 | 2026-12-24 | v1.2, ECO-05 to ECO-09 built and tested. Stage 2 gate not met |
 | 2026-12-24 | v1.3, stage 2 repaired: shops differ, failed shops close, normal-cost pricing, published spending values and machine life, slower taxes |
+| 2026-12-26 | Stage 5 built, ECO-10 and ECO-11. Two versions put through the final tests; the gate is missed on long-run stability. A stage 4 lease fault was corrected |
+| 2026-12-28 | ECO-05 gets an expansion rule for sold-out small shops. Endless slumps no longer occur. Gate still missed on T14 |
+| 2026-12-28 | Stage 6 built, PLY-01 to PLY-04. MKT-03 changed from stage 6 on: investors learn from company records |
+| 2026-12-28 | PLY-01 and PLY-02 changed after the first final run: player money returns to circulation, at most 1% of homes per player. 13 of 14 marks met, gate for stage 7 met |

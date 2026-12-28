@@ -102,3 +102,9 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 
 ## 8. Gaps to close
 1. Read the original of [MARKO52]. 2. Read other sources at level `A`, `B` or `U` before relying on them. 3. Malaysian equity premium, small-cap costs and factor returns. 4. Malaysian house price dynamics, vacancy and rent. 5. Full reviews for business, housing and human capital. 6. Liquidity, price discovery and sentiment, which have only been touched on.
+
+## Slumps that do not end (added 28 December 2026)
+- **Wealth can condense in very few hands** when exchange is restricted [BOUMEZ00]. Estate and capital income taxes reduce inequality in a model with finite lives [BENBISZHU11].
+- **Budget rules that force cuts in a slump** raise unemployment and crises sharply in a related model [DOSI15]. Our taxes already pause in slumps.
+- **Public spending at a zero interest rate.** In Japan the first-quarter effect on output was 1.5 for each unit spent, against 0.6 in normal times [MIYAMOTO18]. Over a century of US data there is no clear difference [RAMZUB18]. The evidence is mixed.
+- **What the evidence meant here.** The slumps in our economy came from shops that could not expand, not from weak spending, so the repair is in the investment rule. All four sources except [BENBISZHU11] and [DOSI15] were read as abstracts only.

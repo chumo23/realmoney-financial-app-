@@ -86,3 +86,4 @@ The table combines source findings with properties that follow from the equation
 | 2026-12-24 | v1.2, ECO-05 to ECO-09 built and tested. Stage 2 gate not met |
 | 2026-12-24 | v1.3, stage 2 repaired: shops differ, failed shops close, normal-cost pricing, published spending values and machine life, slower taxes |
 | 2026-12-26 | Stage 5 built, ECO-10 and ECO-11. Two versions put through the final tests; the gate is missed on long-run stability. A stage 4 lease fault was corrected |
+| 2026-12-28 | ECO-05 gets an expansion rule for sold-out small shops. Endless slumps no longer occur. Gate still missed on T14 |

@@ -25,7 +25,10 @@ class GrowthParams(BankingParams):
     payback: float = 9.0              # months of labour cost that buyers weigh against the price, 3 quarters
     makers_catch_up: bool = True
     plan_for_growth: bool = True
+    support: float = 0.0              # monthly payment to every household in a deep slump at zero rates, in average pay
+    support_from: float = 0.1         # unemployment above which it is paid
     wages_follow: float = 1.0         # share of productivity growth passed into all wages, Dosi et al. (2010)
+    plan_one_more: bool = True        # sold-out shops without a free work place buy machines for one more worker
 
 
 class GrowingEconomy(BankingEconomy):
@@ -111,6 +114,27 @@ class GrowingEconomy(BankingEconomy):
             self.found += how == 1
             self.copied += how == 2
         return pay
+
+    def _room_to_grow(self):
+        """ADAPTED from the expansion rule of Dosi et al. (2010), where firms buy machines when planned output exceeds
+        what they can make. Without it a shop with fewer than six workers could never grow, because its machines were
+        never fully used. Sold-out shops then kept high prices, and profits outgrew pay for a century."""
+        if not (self.growing and self.p.plan_one_more):
+            return 0
+        return np.where(self.blocked, self.place, 0)
+
+    def _government(self, gross, share, has_job):
+        """ADAPTED: once the policy rate can go no lower and unemployment is high, the state pays every household
+        a small amount, financed by debt. Miyamoto, Nguyen and Sergeyev (2018) find that public spending lifts output
+        about twice as much at the zero bound. Its size and the 10% threshold are UNCALIBRATED."""
+        super()._government(gross, share, has_job)
+        p = self.p
+        self.support_paid = 0
+        if self.growing and p.support and self.policy < 0.0025 and 1 - has_job.mean() > p.support_from and has_job.any():
+            aid = np.full(p.households, int(p.support * gross[has_job].mean()), np.int64)
+            self.support_paid = int(aid.sum())
+            self.accounts.post("slump support", aid, debt=self.support_paid)
+            self.benefits = self.benefits + aid
 
     # --- effects elsewhere ----------------------------------------------------------
     def _set_wages(self):

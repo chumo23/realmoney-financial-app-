@@ -1,7 +1,7 @@
 """Stage 5 tests. Pass marks are in docs/research/VALIDATION_REPORT.md and were fixed first.
 
-python run_stage5.py [--trial] [part ...]   parts: accounts worlds causes spread extreme map long
-Results are merged into results_stage5_repaired.json. --trial uses other seeds and a separate file.
+python run_stage5.py [--trial] [part ...]   parts: accounts worlds causes spread extreme map long century
+Results are merged into results_slump_fix.json. --trial uses other seeds and a separate file.
 """
 
 import copy
@@ -19,8 +19,8 @@ from capitalworld_sim.innovation import GrowingEconomy, GrowthParams
 from run_stage4 import FAIL, OPEN, SETTLE, interval
 
 TRIAL = "--trial" in sys.argv
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trial_stage5.json" if TRIAL else "results_stage5_repaired.json")
-BASE = 98000 if TRIAL else 82000          # 80000 to 81099 were used by the first version
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "trial_slump_fix.json" if TRIAL else "results_slump_fix.json")
+BASE = 96000 if TRIAL else 84000          # 80000 to 83099 were used by earlier versions
 START = OPEN + SETTLE
 
 
@@ -36,6 +36,15 @@ def crises(failed, gap=12):
     return starts
 
 
+def longest(high):
+    """Months in the longest unbroken spell."""
+    run = best = 0
+    for x in high:
+        run = run + 1 if x else 0
+        best = max(best, run)
+    return best
+
+
 def facts(e):
     col = lambda c: e.series(c)[START:]
     out, years = run_stage4.facts(e), (len(e.history) - START) / 12
@@ -45,6 +54,9 @@ def facts(e):
             "machine_growth": pace(col("machines") * tech), "ideas": float(col("new_ideas").sum()) / years,
             "copies": float(col("copies").sum()) / years, "researchers": float(col("research_staff").mean()),
             "price_to_value_low": float(np.exp(col("index_mispricing").min())), "price_to_value_high": float(np.exp(col("index_mispricing").max())),
+            "longest_slump": longest(col("unemployment") > 0.15), "unemployment_end": float(col("unemployment")[-12:].mean()),
+            "markup_start": float(col("markup")[:60].mean()), "markup_end": float(col("markup")[-60:].mean()),
+            "richest_share": 100 * float(e.accounts.households.max() / e.accounts.households.sum()), "unmet_end": 100 * float(col("unmet")[-60:].mean()),
             "shop_failures_pct": 12 * float(col("shop_failures").mean()) / e.shops * 100}
     if not e.banks_ready:
         return out | {"years": years}
@@ -91,7 +103,7 @@ def worlds(pool):
     return summary(rows) | {"rows": rows}
 
 
-CAUSES = {"base": {}, "one bank": dict(several_banks=False), "state covers other banks": dict(guarantee=True), "no state backstop": dict(backstop=1.0), "twice the bank capital": dict(capital_scale=1.2),
+CAUSES = {"base": {}, "without the expansion rule": dict(plan_one_more=False), "support in slumps": dict(support=0.1), "one bank": dict(several_banks=False), "state covers other banks": dict(guarantee=True), "no state backstop": dict(backstop=1.0), "twice the bank capital": dict(capital_scale=1.2),
           "a quarter less bank capital": dict(capital_scale=0.45), "no research": dict(innovation=False), "twice the research": dict(research=0.08),
           "half the research": dict(research=0.02), "no copying": dict(to_new=1.0, research=0.02)}
 
@@ -129,8 +141,8 @@ def shocked(job):
         return {"error": repr(error)}
 
 
-SPREAD = {"base": {}, "no state backstop": dict(backstop=1.0), "state covers other banks": dict(guarantee=True), "no loans between banks": dict(interbank=0.0, partners=0.0), "links 1": dict(partners=1.0), "links 2": dict(partners=2.0), "links 5": dict(partners=5.0),
-          "links 7": dict(partners=7.0), "twice the bank capital": dict(capital_scale=1.2), "twice the loans between banks": dict(interbank=0.4)}
+SPREAD = {"base": {}, "no state backstop": dict(backstop=1.0), "state covers other banks": dict(guarantee=True), "no loans between banks": dict(interbank=0.0, partners=0.0),
+          "twice the bank capital": dict(capital_scale=1.2)}     # links and loan size were tested on the version before
 
 
 def spread(pool):
@@ -195,7 +207,7 @@ RANGES = {"banks": (5, 10), "size_shape": (1.2, 4.0), "interbank": (0.05, 0.35),
 
 def region(pool):
     rows = cases(pool, {f"{k}={v}": {k: v} for k, pair in RANGES.items() for v in pair}, range(BASE + 500, BASE + (502 if TRIAL else 504)), 360)
-    keep = ("worlds", "stable", "errors", "crises_per_100_years", "growth", "unemployment", "most_unemployment", "inflation")
+    keep = ("worlds", "stable", "errors", "crises_per_100_years", "growth", "unemployment", "most_unemployment", "longest_slump", "richest_share", "inflation")
     return {k: {n: s.get(n) for n in keep} for k, s in ((k, summary(v)) for k, v in rows.items())}
 
 
@@ -204,7 +216,14 @@ def long(pool):
     return summary(rows) | {"rows": rows, "worst": sorted((r.get("most_unemployment", 1.0) for r in rows), reverse=True)[:6]}
 
 
-PARTS = {"accounts": accounts, "worlds": worlds, "causes": causes, "spread": spread, "extreme": extremes, "map": region, "long": long}
+def century(pool):
+    """150 years, with and without the rule that lets sold-out small shops expand."""
+    n = 16 if TRIAL else 40
+    got = cases(pool, {"with the rule": {}, "without the rule": dict(plan_one_more=False)}, range(BASE + 2000, BASE + 2000 + n), 1800)
+    return {k: summary(v) | {"rows": v, "worst": sorted((x.get("most_unemployment", 1.0) for x in v), reverse=True)[:6]} for k, v in got.items()}
+
+
+PARTS = {"accounts": accounts, "worlds": worlds, "causes": causes, "spread": spread, "extreme": extremes, "map": region, "long": long, "century": century}
 
 if __name__ == "__main__":
     warnings.filterwarnings("ignore", category=RuntimeWarning)

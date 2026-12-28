@@ -62,14 +62,18 @@
 - **A long slump can feed on itself.** In one practice world prices fell while the interest rate was already zero, home prices dropped, debts grew heavier and unemployment reached 84%. Nothing in the model ends such a slump. None of the 100 final long worlds did this: 3 passed the 20% limit, and the worst reached 21%.
 
 ## Found by stage 5, several banks and innovation
-- **Some worlds fall into a slump that never ends.** At least 4 of 100 sank to 81% to 98% unemployment within 105 virtual years of measurement. Only the nine worlds already in trouble were followed that long. The interest rate is at zero and nothing in the model lifts spending. Worlds with one bank do it too. **Do not put a player into the economy before this is fixed.**
-- **Bank crises are rarer than in reality**, under 1 per 100 years against roughly 2 to 4, and their number depends on an uncalibrated capital level.
+- **Endless slumps are repaired, deep recessions remain.** Before 28 December some worlds sank to 81% to 98% unemployment and stayed there, because sold-out small shops could not expand and one household ended with most of the money. With the repair no world of 40 that ran 150 years did. But unemployment still passes 20% at times: in 11 of 100 worlds over 85 years and 18 of 40 over 150 years, with a peak of 28%. These recessions end by themselves.
+- **Unemployment is a little high**, about 5.2% to 5.4% on average.
+- **Stages 2 to 4 on their own still have the old fault.** The repair starts with research in stage 5. Use the full economy for anything longer than about 40 years.
+- **Money can still pile up if profits grow faster than pay.** Profits go to households in proportion to their deposits, not to shares they chose to buy. Check the richest household's share after any change to prices, pay or investment.
+- **State payments in slumps** lower unemployment by only about 0.2 points here, because these recessions come from falling machine orders. This is not evidence about real support programmes.
+- **Bank crises depend on an uncalibrated capital level.** They now come about 2 to 2.5 times per 100 years, close to the 2 to 4 seen in real countries. With a quarter less capital they come 7.5 times.
 - **How many links banks have makes no clear difference here**, unlike in the source model.
 - **The average pace of growth is an input.** One setting was chosen to land near 2% a year. The model can show what more research does, not how fast a real economy grows.
-- **Real pay lags productivity** by 0.4 to 0.5 points a year, so owners' share of income slowly rises. Do not teach this as a law of growth.
-- **Faster growth brings more unemployment** (4.5% as standard, 5.4% with twice the research). This comes from slow hiring rules and is not a finding about technology.
+- **Real pay still lags productivity a little**, by about 0.1 to 0.2 points a year over long periods. Do not teach this as a law of growth.
+- **Faster growth brings more unemployment** (2.9% without research, 4.5% as standard, 5.4% with twice the research). This comes from slow hiring rules and is not a finding about technology.
 - No bank runs, no fire sales, no loans to share investors, and no foreign banks.
-- Home prices keep less of last year's movement (0.15) than after stage 4 (0.21).
+- Home price momentum changes with the length of the test: 0.23 over 40 years, 0.18 over 85 and 0.15 over 150. The mark is 0.2 or more.
 
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.

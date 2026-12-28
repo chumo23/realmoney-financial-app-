@@ -12,8 +12,8 @@ Reference version of the eight stock and portfolio models, and stages 1 to 5 of 
     python run_stage2.py                # with banks and government, about 40 minutes on 4 cores; writes results_stage2_repaired.json
     python run_stage3.py                # with the share market, about 75 minutes on 4 cores; writes results_stage3_repaired.json
     python run_stage4.py                # with homes and mortgages, about 60 minutes on 4 cores; writes results_stage4_repaired.json
-    python run_stage5.py                # with several banks and research, about 90 minutes on 4 cores; writes results_stage5_repaired.json
-    python run_stage5_followup.py 83050  # follow one slumped world for 20 more years
+    python run_stage5.py                # with several banks and research, about 90 minutes on 4 cores; writes results_slump_fix.json
+    python run_stage5_followup.py 86038 1800  # run one world past the end of its test
     python run_stage4_recheck.py homes long  # stage 4 main results after the lease fix
 
 | Module | Models |

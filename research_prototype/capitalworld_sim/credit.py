@@ -203,6 +203,7 @@ class CreditEconomy(Economy):
         # No work place, no new job.
         blocked = self.vacancy & self.is_shop & ((self.staff() + 1) * self.place > self.machines)
         self.vacancy &= ~blocked
+        self.blocked = blocked
         self.staffed_months[blocked] = 0       # still short of workers, so no reason to cut pay
 
     def _markup_prices(self):
@@ -256,7 +257,7 @@ class CreditEconomy(Economy):
         if p.invest_rule == "caiani":
             want = self._wanted_machines(dear)
         else:
-            gap = self.used / p.target_use * dear - self.machines
+            gap = (self.used + self._room_to_grow()) / p.target_use * dear - self.machines
             want = np.where(moves, p.adjust * gap + p.wear / p.invest_chance * self.used, 0)
         want = np.maximum(want, 0).astype(np.int64)
         orders = np.zeros(p.firms, np.int64)
@@ -364,6 +365,10 @@ class CreditEconomy(Economy):
     def sales_trend(self):
         """Growth of sales per quarter that shops plan for. None before stage 5."""
         return 0.0
+
+    def _room_to_grow(self):
+        """Machines for new work places that a shop wants beyond those in use. None before stage 5."""
+        return 0
 
     def trend_level(self):
         """Productivity level by month, which the central bank takes out of output."""

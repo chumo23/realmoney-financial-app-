@@ -1,17 +1,9 @@
-"""Follow long worlds that slumped for 20 more years. Usage: python run_stage5_followup.py SEED [SEED ...]"""
-import sys
-
+"""Run one world past the end of a test. Usage: python run_stage5_followup.py SEED TEST_MONTHS"""
+import sys, warnings
 import numpy as np
-
+warnings.simplefilter("ignore")
 from capitalworld_sim.innovation import GrowingEconomy
-
-START, LONG_TEST, MONTHS = 360, 1020, 1620  # measurement starts at 360; the long test covers 1,020 months
-
-for seed in map(int, sys.argv[1:]):
-    unemployment = GrowingEconomy(seed=seed).run(MONTHS).series("unemployment")[START:]
-    print(
-        seed,
-        f"peak in test {unemployment[:LONG_TEST].max():.2f}",
-        f"peak with 20 more years {unemployment.max():.2f}",
-        f"last month {unemployment[-1]:.2f}",
-    )
+s, n = int(sys.argv[1]), int(sys.argv[2])
+e = GrowingEconomy(seed=s).run(360+n+180)
+u = e.series("unemployment")[360:]
+print(s,'last test year %.2f'%u[n-12:n].mean(),'months until below 10%% after test end: %s'%next((k for k in range(180) if u[n+k]<.1),None),'peak after %.2f'%u[n:].max(),'by year',[round(float(x),2) for x in u[n-24:].reshape(-1,12).mean(1)])

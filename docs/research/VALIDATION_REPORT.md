@@ -662,7 +662,7 @@ All marks above stay the same, T1 to T14 and R7. New seeds, 82000 to 83099. The 
 | T14 | 91 of 100 stable. Highest unemployment in the worst worlds: 53%, 37%, 28%, 24%, 24%, 23% | **Fail** |
 | R7 | Momentum 0.15 (0.11 to 0.19) | **Fail** |
 
-**The slumps that did not end.** Nine of the 100 long worlds passed 20% unemployment. We ran those nine for 20 more years (`run_stage5_followup.py`; not a planned test). Five recovered. **Four kept sinking, to between 81% and 98% unemployment.** The T14 figures for the worst worlds therefore understate the problem, because the test stopped while they were still falling. The interest rate was at or near zero when the slumps deepened. Worlds with a single bank show similar slumps, so several banks are not their only cause.
+**The slumps that did not end.** Nine of the 100 long worlds passed 20% unemployment. We ran those nine for 20 more years (`run_stage5_followup.py`; not a planned test). Five recovered. **Four kept sinking, to between 81% and 98% unemployment.** The T14 figures for the worst worlds therefore understate the problem, because the test stopped while they were still falling. **Corrected on 28 December: weak spending was not the cause. See the slump repair below.** The interest rate was at or near zero when the slumps deepened. Worlds with a single bank show similar slumps, so several banks are not their only cause.
 
 **How one large bank failure spreads.** The largest bank loses its capital and a tenth of its assets. 40 pairs each.
 
@@ -724,3 +724,96 @@ The table above follows the nine slumped worlds.
 
 This was the second version put through the final tests.
 
+## Slump repair, third version: test plan, fixed 28 December 2026 before the final runs
+
+Asked for by the owner after stage 5: some worlds sank into slumps that never ended.
+
+**The cause was not weak spending.** The earlier explanation in this report, that nothing lifted spending at a zero interest rate, was wrong.
+1. A shop orders machines from how fully its machines are used. A shop with fewer than six workers could never pass the point where it orders enough for one more worker, even when it was sold out. About 80 of 100 shops were stuck this way.
+2. Sold-out shops have no reason to cut prices when costs fall, and they stop looking for staff, so pay lags. Price over cost rose from about 1.3 to between 1.9 and 3.7 in 95 years.
+3. The growing profits are paid to households in proportion to their money. Above a certain profit share, the richest household gains faster than it spends. It also shops at only seven places, which run out. In the collapsed worlds one household of 1,000 ended with 85% to 97% of all deposits.
+4. The other 999 could buy less and less, while up to 80% of planned purchases, mostly the rich household's, went unfilled.
+
+Restricted exchange is also what makes wealth pile up in Bouchaud and Mézard (2000) [BOUMEZ00].
+
+**The repair.** A sold-out shop with no free work place now orders machines for one more worker, `plan_one_more`. This is ADAPTED from [DOSI10], where firms expand when planned output exceeds what they can make. It adds no new number.
+
+**Seen in trials, before these marks were set.** Trial seeds: 96000 to 98203.
+- 150 years, 16 pairs of worlds: with the rule, nobody held more than a few percent of the money, price over cost ended at 1.34, and 11 of 16 worlds never passed 20% unemployment. The other five peaked at 21% to 25% and recovered; in the four we looked at, unemployment was below 10% again 6 to 27 months after the peak. Without the rule only 4 of 16 were stable, and the worst reached 92%.
+- 85 years: 20 of 24 worlds stayed below 20%. **So a miss on T14 is expected.** The mark stays as it was.
+- Three other remedies were tried alone: rich households using more shops, dividing estates between heirs, and state payments in slumps. Each only delayed the collapse in some worlds. They are not used.
+- State payments of 5% or 10% of average pay to every household, once the interest rate is at zero, were added to the repair on the same 24 worlds: 21 and 22 of 24 instead of 20. That is within luck. The remaining recessions come from falling machine orders, while household purchases drop only about 5%. The payments are off, and are compared again below.
+
+New seeds: 84000 to 86039. Marks T1 to T14 and R7 are unchanged. New marks:
+
+| Test | What is measured | Pass mark |
+|---|---|---|
+| U1 | 40 worlds of 150 years | In no world does unemployment stay above 15% for more than five years, or average above 15% in the last year. The limit is our choice |
+| U2 | Same worlds, money of the richest household at the end | Below 5% of all deposits on average, and below 10% in every world. Our choice |
+| U3 | Same worlds, price over cost | Rises by less than 0.25 on average between the first and last five years. Our choice |
+| U4 | The same 40 worlds without the rule | The average longest spell above 15% is longer, 95% intervals apart |
+
+**Gate for the next stage:** T1, T4, T6, T10, T13, T14 as before, plus U1 and U2.
+
+## Slump repair, third version: results, 28 December 2026. Gate missed on T14, U1
+
+15 of 19 marks passed. Data: `results_slump_fix.json`. Brackets show 95% intervals.
+
+| Test | Result | Verdict |
+|---|---|---|
+| T1 | 8 of 8 worlds identical to stage 4. Accounting errors in all runs: 0 | Pass |
+| T2 | 1.50 (1.40 to 1.61)% a year | Pass |
+| T3 | Real pay grew 0.24 points a year less than productivity | Pass |
+| T4 | 2.38 (1.75 to 3.06) crises per 100 years | Pass |
+| T5 | -2.5 (-3.6 to -1.4)%, 30 crises | Pass |
+| T6 | 2.3 (1.8 to 2.8) other banks fail. Output -2.5 (-3.1 to -1.9)% over two years, -3.7 (-4.4 to -3.0)% over five | Pass |
+| T7 | 0.0 (0.0 to 0.0) other banks fail. Output -1.2 (-1.7 to -0.8)% | Pass |
+| T8 | 1.5 (1.1 to 1.9) other banks fail | **Fail** |
+| T9 | 0.9 (0.6 to 1.3) other banks fail | Pass |
+| T10 | Growth changes by 1.55 (1.25 to 1.84) points | Pass |
+| T11 | Output grows -0.06 (-0.12 to 0.01)% a year | Pass |
+| T12 | Purchases 0.62 (0.58 to 0.65), investment 4.21 (4.01 to 4.40) times output. Unemployment 4.6 (4.4 to 4.9)%. Late loans 0.51% | Pass |
+| T13 | All finite | Pass |
+| T14 | 89 of 100 stable. Highest unemployment in the worst worlds: 26%, 25%, 23%, 22%, 22%, 22% | **Fail** |
+| R7 | Momentum 0.23 (0.18 to 0.29) | **Fail** |
+| U1 | 1 of 40 worlds. Longest spell in any world: 43 months. 22 of 40 never passed 20%, worst peaks 28%, 27%, 25%, 25%, 25%, 25% | **Fail** |
+| U2 | 0.9 (0.7 to 1.1)% on average, 2.5% at most. Without the rule 55 (42 to 67)% | Pass |
+| U3 | Rises by 0.10. Without the rule 1.77 | Pass |
+| U4 | 14 (11 to 17) months with the rule, 225 (154 to 296) without | Pass |
+
+**Without the rule, 150 years:** 13 of 40 stable, worst peaks 100%, 98%, 98%, 98%, 98%, 98%. 26 of 40 were above 15% in the last year; with the rule 1.
+
+**The recessions that remain.** In the 100 worlds of 85 years, 11 passed 20%. Their longest spell above 15% lasted 6 to 38 months. Machine orders fall, interest rates reach zero, and hiring recovers once shops need machines again.
+
+| Setting | Productivity growth a year | Crises per 100 years | Unemployment | Highest unemployment | Stable worlds |
+|---|---|---|---|---|---|
+| Base | 1.44 (1.30 to 1.58)% | 1.8 | 4.5 (4.2 to 4.8)% | 14.7 (13.7 to 15.7)% | 24 of 24 |
+| Without the expansion rule | 1.45 (1.35 to 1.55)% | 1.7 | 4.6 (4.1 to 5.2)% | 13.7 (12.6 to 14.7)% | 23 of 24 |
+| Support in slumps | 1.48 (1.37 to 1.58)% | 2.2 | 4.3 (4.1 to 4.5)% | 14.4 (13.5 to 15.3)% | 24 of 24 |
+| One bank | 1.50 (1.38 to 1.63)% | none possible | 5.0 (4.7 to 5.3)% | 13.8 (12.9 to 14.7)% | 24 of 24 |
+| State covers other banks | 1.32 (1.18 to 1.46)% | 0.3 | 4.0 (3.8 to 4.2)% | 13.3 (12.3 to 14.4)% | 24 of 24 |
+| No state backstop | 1.44 (1.30 to 1.59)% | 2.1 | 4.7 (4.4 to 5.0)% | 14.2 (13.3 to 15.1)% | 24 of 24 |
+| Twice the bank capital | 1.45 (1.33 to 1.57)% | 0.0 | 4.9 (4.7 to 5.1)% | 13.6 (12.7 to 14.5)% | 24 of 24 |
+| A quarter less bank capital | 1.49 (1.36 to 1.61)% | 7.5 | 6.3 (5.7 to 6.8)% | 16.2 (15.2 to 17.2)% | 22 of 24 |
+| No research | 0.00 (0.00 to 0.00)% | 1.1 | 2.9 (2.6 to 3.1)% | 11.3 (9.7 to 12.9)% | 22 of 24 |
+| Twice the research | 2.98 (2.75 to 3.21)% | 2.6 | 5.4 (5.1 to 5.7)% | 15.2 (14.2 to 16.3)% | 23 of 24 |
+| Half the research | 0.65 (0.56 to 0.73)% | 3.1 | 4.4 (4.0 to 4.8)% | 14.8 (13.6 to 16.0)% | 22 of 24 |
+| No copying | 0.63 (0.58 to 0.68)% | 1.7 | 4.1 (3.9 to 4.3)% | 14.3 (13.4 to 15.2)% | 24 of 24 |
+
+24 worlds each, 30 years. State payments changed unemployment by -0.24 (-0.45 to -0.03) points.
+
+| Largest bank fails | Other banks that fail | Output over two years | Rescue cost, % of a year's income |
+|---|---|---|---|
+| Base | 2.3 (1.8 to 2.8) | -2.5 (-3.1 to -1.9)% | 20 (19 to 22) |
+| No state backstop | 5.8 (5.1 to 6.4) | -3.4 (-3.9 to -2.9)% | 30 (26 to 34) |
+| State covers other banks | 0.0 (0.0 to 0.0) | -1.2 (-1.7 to -0.8)% | 15 (14 to 16) |
+| No loans between banks | 1.5 (1.1 to 1.9) | -1.9 (-2.4 to -1.5)% | 18 (16 to 20) |
+| Twice the bank capital | 0.9 (0.6 to 1.3) | -3.0 (-3.5 to -2.5)% | 17 (14 to 19) |
+
+**Safe settings.** 40 cases, 4 worlds of 30 years. 39 had 4 of 4 stable. Others: `closing_cost=0.2` 3 of 4.
+
+**Extreme shocks**, average of 4 worlds: no shock: unemployment peak 12%, last year 5%; every bank loses its capital: unemployment peak 18%, last year 8%; policy rate 20%: unemployment peak 15%, last year 3%; half of deposits gone: unemployment peak 58%, last year 2%; no bank capital target: unemployment peak 22%, last year 16%; ideas ten times as often: unemployment peak 16%, last year 12%; all best machines lost: unemployment peak 19%, last year 2%.
+
+**Followed further (not a planned test).** The one world that missed U1 (86038) was in a recession when the test ended, with 16% unemployment. We ran it and six others that ended with raised unemployment for 15 more years. All seven came back below 10% within 31 months of the test's end. So no world was found that stays down, but U1 stays a miss.
+
+This was the third version put through the final tests.

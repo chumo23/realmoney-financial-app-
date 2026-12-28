@@ -124,7 +124,7 @@ Each stage starts with full specifications and ends with a test report for your 
 | 2 (built and repaired 24 Dec 2026, gate missed by one mark) | Banks, loans, machines, failures, government, central bank | Cycles without scripted shocks. More failures in downturns. Investment swings more than output |
 | 3 (built 25 Dec 2026, gate met) | Share market built on company accounts | Prices follow company value loosely. Heavy tails and lasting turbulence. No free money |
 | 4 (built and repaired 26 Dec 2026, gate met) | Homes, rent and mortgages | Prices respond to supply, lending and rates. Cycles fade when price expectations are switched off |
-| 5 (built 26 Dec 2026, gate missed: 91 of 100 long worlds stable, 95 needed) | Several banks, contagion, innovation | Rare but wide failures. Long-run growth |
+| 5 (built 26 Dec 2026, endless slumps repaired 28 Dec. Gate missed: 89 of 100 long worlds stable, 95 needed) | Several banks, contagion, innovation | Rare but wide failures. Long-run growth |
 | 6 | You: portfolio, property, running a business, one-way sync, scenarios | Your real spending never affects your score. Your choices matter, without a guaranteed winning strategy |
 
 Graphics and the app interface follow once the economy is stable.

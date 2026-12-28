@@ -153,3 +153,13 @@ def test_backlogged_makers_raise_pay_until_it_is_average():
     e.tech_levels = [1.0]
     e._set_wages()
     assert (e.wage[s:] <= before).all()
+
+
+def test_sold_out_small_shop_buys_machines_for_one_more_worker():
+    e = make()
+    shop = int(np.flatnonzero(e.is_shop & (e.staff() > 0) & (e.staff() < 5))[0])
+    e.blocked = np.arange(e.p.firms) == shop
+    room = e._room_to_grow()
+    assert room[shop] == e.place[shop] and room.sum() == e.place[shop]
+    e.growing = False
+    assert np.all(np.asarray(e._room_to_grow()) == 0)

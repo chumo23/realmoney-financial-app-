@@ -1336,5 +1336,11 @@ running cost; output per worker and all wages move with the technology in use
 - **Central bank (ECO-08):** output is divided by average productivity before the output gap is taken. Without this, growth would look like a boom.
 - **Company value (MKT-03):** the discount rate is lowered by the average growth of the last ten years, at most 4%, and never below zero before the risk premium.
 - **Machines (ECO-05):** the alternative profit-led investment rule adds the same growth to planned machines. The rule in use does not need it, because it follows actual machine use.
+- **Machines (ECO-05), from 28 December 2026:** a sold-out shop with no free work place orders machines for one more worker. ADAPTED from [DOSI10], where firms expand when planned output exceeds what they can make. No new parameter.
+```
+wanted machines = (machines in use + one work place if sold out and full) / 0.85 · rate effect
+```
+  Before this, a shop with n workers could add one more only if n / 0.85 ≥ n + 1, so shops with fewer than six workers never grew.
+- **Government, tested and switched off:** a debt-financed payment to every household when the policy rate is at zero and unemployment is above 10% (`support`, in average pay). Evidence is mixed: [MIYAMOTO18] find larger effects of public spending at the zero bound in Japan, [RAMZUB18] do not in long US data.
 - With several banks and research switched off, every stage 4 result is unchanged.
 

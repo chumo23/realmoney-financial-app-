@@ -1,5 +1,6 @@
 """Start the game: `python -m game`."""
 import argparse
+import multiprocessing
 import os
 import secrets
 import socket
@@ -18,11 +19,27 @@ from game.server import create_app  # noqa: E402
 PORT = 5220
 
 
+def stop_with_input(table):
+    """The finance app holds this program's input open. When that closes, for whatever reason, the game ends too."""
+    try:
+        sys.stdin.read()
+    except (OSError, ValueError):
+        pass
+    table.stopped = True                                 # a running test ends after the copy in progress
+    with table.lock:                                     # never in the middle of a save
+        for worker in multiprocessing.active_children():
+            worker.terminate()
+        os._exit(0)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="game")
     parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--folder", default=None, help="where the saved game is kept")
     parser.add_argument("--practice-link", metavar="FOLDER", help="take made-up records from the finance app's --demo --link-folder")
+    parser.add_argument("--link", action="store_true", help="take the records that the finance app shares, if the owner has turned sharing on")
+    parser.add_argument("--shown-by", metavar="ORIGIN", help="the one page that may show the game in a frame")
+    parser.add_argument("--stop-with-input", action="store_true", help="stop when the program that started the game ends")
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     with socket.socket() as s:
@@ -30,14 +47,16 @@ def main():
         if s.connect_ex(("127.0.0.1", args.port)) == 0:
             raise UserError(f"The game is already running, or another program uses port {args.port}. Close its window first.")
     token = secrets.token_urlsafe(32)
-    inbox = link.practice(args.practice_link) if args.practice_link else None
-    folder = args.folder or default_folder() / ("practice-link" if inbox else ".")
-    app, url = create_app(folder, token, args.port, inbox), f"http://127.0.0.1:{args.port}/#token={token}"
+    inbox = link.practice(args.practice_link) if args.practice_link else link.shared if args.link else None
+    folder = args.folder or default_folder() / ("practice-link" if args.practice_link else ".")
+    app, url = create_app(folder, token, args.port, inbox, args.shown_by), f"http://127.0.0.1:{args.port}/#token={token}"
     if args.no_browser:
         print(url, flush=True)
     else:
         threading.Timer(1.0, webbrowser.open, [url]).start()
         print("CapitalWorld is open in your browser. Close this window to stop it. Your game is saved after every action.", flush=True)
+    if args.stop_with_input:
+        threading.Thread(target=stop_with_input, args=(app.state.table,), daemon=True).start()
     uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False, log_level="warning", server_header=False)
 
 

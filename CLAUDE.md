@@ -46,4 +46,4 @@ Architecture: `docs/simulation/SIMULATION_ARCHITECTURE.md`. Equations: `docs/res
 
 - First version approved by the owner on 24 December 2026. Code: `finance/`, `finance_web/`, `tests/finance/`. Start with `finance/README.md`.
 - **Never open or read the real records, and never start the app without `--demo` in a development session.** They live in `%LOCALAPPDATA%\CapitalWorld\finance`.
-- The simulation must never import `finance`. The one-way link (`finance/game_link.py`, `real_inbox/`, `game/link.py`) carries made-up records only until the owner approves real ones.
+- The simulation must never import `finance`. The one-way link (`finance/game_link.py`, `real_inbox/`, `game/link.py`) is off until the owner turns it on in Settings. Never turn it on for real records. `finance/window.py` joins the two programs into one app.

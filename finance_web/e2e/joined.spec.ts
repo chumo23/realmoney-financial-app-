@@ -1,4 +1,4 @@
-// The finance app and the game together: made-up data only, joined by a practice inbox in a temporary folder.
+// The whole app: the records and the game in one window, with made-up data only.
 import { type ChildProcess, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -43,20 +43,16 @@ test.afterEach(async () => {
 	rmSync(folder, { recursive: true, force: true });
 });
 
-test("made-up records reach the game once, and nothing comes back", async ({
+test("one app: records reach the game once, and nothing comes back", async ({
 	page,
-	context,
 }) => {
 	test.skip(!existsSync("game"), "the game is not beside the finance app");
 	test.setTimeout(180_000);
 	page.setDefaultTimeout(15_000);
 	const link = join(folder, "link");
-	const game = await context.newPage();
-	game.setDefaultTimeout(15_000);
 	const problems: string[] = [];
-	for (const p of [page, game])
-		p.on("pageerror", (e) => problems.push(e.message));
-
+	page.on("pageerror", (e) => problems.push(e.message));
+	page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
 	await open(
 		page,
 		"finance",
@@ -67,32 +63,28 @@ test("made-up records reach the game once, and nothing comes back", async ({
 		"--link-folder",
 		link,
 	);
-	const at = await open(
-		game,
-		"game",
-		"--no-browser",
-		"--port",
-		"5341",
-		"--practice-link",
-		link,
-		"--folder",
-		join(folder, "save"),
+	const rail = page.getByRole("navigation", { name: "Screens" });
+	const game = page.frameLocator("iframe.game");
+	await rail.getByRole("link", { name: "History" }).click();
+	await rail.getByRole("link", { name: "Game" }).click();
+	await expect(game.getByRole("heading", { name: "Start" })).toBeVisible();
+	const src = new URL(
+		(await page.locator("iframe.game").getAttribute("src")) ?? "",
 	);
 	const headers = {
-		"X-Session-Token": new URLSearchParams(at.hash.slice(1)).get("token") ?? "",
+		"X-Session-Token":
+			new URLSearchParams(src.hash.slice(1)).get("token") ?? "",
 	};
 	const state = async () =>
-		(await game.request.get(`${at.origin}/api/game`, { headers })).json();
+		(await page.request.get(`${src.origin}/api/game`, { headers })).json();
 
-	// A world without records: no money, and the game says why.
-	await game.getByRole("button", { name: "Make a new world" }).click();
-	await expect
-		.poll(async () => Boolean((await state()).game), { timeout: 120_000 })
-		.toBe(true);
-	expect((await state()).waiting).toContain("nothing is shared yet");
-
-	// Sharing turns the finance app's own figures into virtual cash.
-	await page.getByRole("link", { name: "Settings", exact: true }).click();
+	// Nothing is shared yet, so only made-up pay is on offer. The way to change that is one click away.
+	await expect(
+		game.getByRole("button", { name: "Play with my shared records" }),
+	).toHaveCount(0);
+	if (process.env.SHOTS)
+		await page.screenshot({ path: `${process.env.SHOTS}/one-start.png` });
+	await game.getByRole("link", { name: "turn on sharing" }).click();
 	const card = page.locator("section", {
 		has: page.getByRole("heading", { name: "Virtual economy" }),
 	});
@@ -100,51 +92,57 @@ test("made-up records reach the game once, and nothing comes back", async ({
 	await expect(
 		card.getByRole("button", { name: "Stop sharing" }),
 	).toBeVisible();
-	const first = (await state()).game;
 	const shared = Number(
 		/\((\d+) entr/.exec(
 			(await card.locator("summary").textContent()) ?? "",
 		)?.[1],
 	);
+
+	await rail.getByRole("link", { name: "Game" }).click();
+	await game
+		.getByRole("button", { name: "Play with my shared records" })
+		.click();
+	await expect
+		.poll(async () => Boolean((await state()).game), { timeout: 120_000 })
+		.toBe(true);
+	const first = (await state()).game;
 	expect(first.real.received).toBe(shared);
 	expect((await state()).game.real.received).toBe(shared);
+	await expect(
+		game.getByRole("button", { name: "Play one month" }),
+	).toBeVisible();
 
-	// A new entry arrives as the same amount of money, and playing never touches the inbox.
+	// A new entry changes the virtual cash by the same amount, and the game shows it at once.
+	await game.getByRole("link", { name: "My money" }).click();
+	await expect(rail).toBeVisible();
 	await page.getByLabel("Type an entry").first().fill("Lunch 12.50 Bank A");
 	await page.keyboard.press("Enter");
 	await page.getByRole("button", { name: "Save RM" }).click();
 	await expect(page.getByRole("dialog")).toHaveCount(0);
-	const second = (await state()).game;
-	expect(second.real.received).toBe(shared + 1);
-	expect(second.real.spent - first.real.spent).toBeCloseTo(12.5, 2);
+	await rail.getByRole("link", { name: "Game" }).click();
+	const cash = async () => (await state()).game.now.cash;
+	expect(first.now.cash - (await cash())).toBeCloseTo(12.5, 2);
 
+	// Playing never touches the inbox.
 	const sum = () =>
 		createHash("sha256")
 			.update(readFileSync(join(link, "inbox.db")))
 			.digest("hex");
 	const before = sum();
-	await game.reload();
-	await game
-		.getByRole("button", { name: /play one month/i })
-		.first()
-		.click();
-	await expect.poll(async () => (await state()).game.played).toBe(1);
+	await game.getByRole("button", { name: "Play one month" }).click();
 	await game.getByRole("button", { name: "Decide what to do next" }).click();
+	expect((await state()).game.played).toBe(1);
 	expect((await state()).game.real.received).toBe(shared + 1);
 	expect(sum()).toBe(before);
 
-	await game
-		.getByRole("button", { name: /real life/i })
-		.first()
-		.click();
-	await expect(
-		game.getByRole("button", { name: "Check for new records" }),
-	).toBeVisible();
-	await game.waitForTimeout(500);
-	expect((await new AxeBuilder({ page: game }).analyze()).violations).toEqual(
-		[],
-	);
-	if (process.env.SHOTS)
-		await game.screenshot({ path: `${process.env.SHOTS}/joined.png` });
+	for (const width of [1280, 390]) {
+		await page.setViewportSize({ width, height: 844 });
+		await page.waitForTimeout(500);
+		expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+		if (process.env.SHOTS)
+			await page.screenshot({
+				path: `${process.env.SHOTS}/one-game-${width}.png`,
+			});
+	}
 	expect(problems).toEqual([]);
 });

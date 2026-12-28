@@ -11,6 +11,8 @@ main:not(.home) { max-width: 1320px; }
 .top { margin-bottom: 8px; }
 #note { max-width: none; font-size: 13px; margin-bottom: 26px; }
 #view { outline: none; animation: arrive 300ms ease-out; }
+.rail .to-money { margin-top: auto; }
+.rail .to-money .icon { color: var(--green); }
 .rail a[aria-current] .icon { color: var(--violet-light); }
 .virtual { border: 1.5px dashed var(--violet-light); color: #d9cbff; }
 #link { margin-left: auto; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--quiet); }
@@ -132,6 +134,7 @@ input[type="range"] { padding: 0; border: 0; background: none; accent-color: var
 }
 @media (max-width: 640px) {
 	.rail a { font-size: 11px; padding: 0; }
+	.rail .to-money { margin: 0; }
 	#link { margin-left: 0; padding: 8px 0; }
 	.top .go { flex: 1 1 auto; }
 	.chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }

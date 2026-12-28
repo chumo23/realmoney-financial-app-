@@ -5,9 +5,12 @@
 	const ICONS = {
 		home: "M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z", overview: "M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
 		shares: "M4 20V9M10 20V4M16 20v-8M21 20H3", shop: "M5 10v10h14V10M3 10l2-6h14l2 6zM10 20v-5h4v5", economy: "M3 12h4l3-8 4 16 3-8h4",
+		money: "M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7l11-3v3M16 13.5h.01",
 		whatif: "M12 20V12M12 12L6 5M12 12l6-7M6 9V5h4M18 9V5h-4",
 	};
 	const icon = (n) => `<svg aria-hidden="true" class="icon" width="20" height="20" viewBox="0 0 24 24"><path d="${ICONS[n]}"/></svg>`;
+	/* Inside the finance app this page is a frame. The two exchange three words: "shown" comes in, "money" and "settings" go out. */
+	const framed = parent !== window;
 	const VIEWS = { overview: "Overview", shares: "Shares", homes: "Homes", shop: "Shop", economy: "Economy", whatif: "What if" };
 	const comma = (x, n = 0) => Math.abs(x).toLocaleString("en-MY", { minimumFractionDigits: n, maximumFractionDigits: n });
 	const V = (x, n = 0) => `${Math.round(x * 100) < 0 ? "− " : ""}V ${comma(x, n)}`;
@@ -37,7 +40,7 @@
 
 	async function ask(path, body) {
 		const r = await fetch(`/api/${path}`, { method: body ? "POST" : "GET", headers: { "x-session-token": KEY, ...(body ? { "content-type": "application/json" } : {}) }, body: body && JSON.stringify(body) })
-			.catch(() => { throw new Error("The game has stopped. Start it again from its shortcut."); });
+			.catch(() => { throw new Error(`The game has stopped. ${framed ? "Go back to My money, then open the game again." : "Start it again from its shortcut."}`); });
 		const data = await r.json().catch(() => null);
 		if (!r.ok) throw new Error(data?.error || "Something went wrong.");
 		return data;
@@ -285,14 +288,15 @@ ${LARGE}`);
 			return;
 		}
 		open(`<header><h2 id="box-title">From real life</h2>${closing}</header>
-<p>Everything here is made up. Your finance app is not connected. If you connect it later, copies of your real income and bills would arrive here, and nothing would ever go back.</p>
+<p>Everything in this world is made up, and your real records do not reach it. ${G.can_link ? "To play with copies of your real income and bills, make a new world under Your game." : "You can also play with copies of your real income and bills. Turn that on in the settings of My money, then make a new world."}</p>
 <dl class="lines"><dt>Pay this month</dt><dd>+ RM ${comma(r.pay, 2)}</dd><dt>Bills this month</dt><dd>− RM ${comma(r.this_month, 2)}</dd><dt>Still waiting after large bills</dt><dd>${V(-x.sync_owed)}</dd></dl>
 <h3>Add a made-up record</h3><form id="real" class="line-form"><label>Kind<select name="kind"><option value="expense">Real bill</option><option value="income">Real income</option></select></label><label>Amount in RM<input name="amount" type="number" min="0.01" max="1000000" step="0.01" required placeholder="5000"></label><button class="main">Add it</button></form>
 ${r.extras.length ? `<ul class="news">${[...r.extras].reverse().map(([id, m, k, a]) => `<li><span>${k === "income" ? "+" : "−"} RM ${comma(a, 2)}<small>${when(m)}</small></span><button class="quiet" data-remove="${id}">Remove</button></li>`).join("")}</ul>` : ""}
 ${LARGE}`);
 	}
 	const LARGE = `<h3>When a real bill is larger than your virtual cash</h3><p>The rest waits, with no interest and no penalty. Nothing is sold. Later income clears it first, and your score stays the same. Paying a real bill is never a mistake here.</p>`;
-	const form = () => (G.linked ? `<form id="new" class="stack"><p class="quiet-text">Your virtual cash comes from the records that the finance app shares. RM1 of real money counts as V1, and RM3,000 is about average pay in this world.</p><button class="main">Make a new world</button></form>` : FORM);
+	const LINKED = `<form id="new-linked" class="stack"><p class="quiet-text">Your virtual cash comes from the income and spending you share. Real money stays where it is. RM1 counts as V1, and RM3,000 is about average pay in this world.</p><button class="main">Play with my shared records</button></form>`;
+	const form = () => (G.can_link ? `${LINKED}<details><summary>Or play with made-up pay</summary>${FORM}</details>` : `${FORM}<p class="quiet-text">${framed ? `To play with copies of your own income and spending, first <a href="#settings">turn on sharing</a>.` : ""}</p>`);
 	const FORM = `<form id="new" class="stack"><div class="line-form"><label>Pay each month, RM<input name="pay" type="number" min="0" max="1000000" step="0.01" value="3800" required></label><label>Usual bills each month, RM<input name="bills" type="number" min="0" max="1000000" step="0.01" value="1900" required></label><label>Savings to start with, RM<input name="start" type="number" min="0" max="1000000" step="0.01" value="0" required></label></div><p class="quiet-text">Use made-up amounts. RM1 of real money counts as V1, and RM3,000 is about average pay in this world. Bills vary a little from month to month.</p><button class="main">Make a new world</button></form>`;
 	function menuBox() {
 		open(`<header><h2 id="box-title">Your game</h2>${closing}</header><p>World ${D.seed}, ${when(D.played)}. It is saved on this computer after every action.</p>
@@ -315,6 +319,7 @@ ${G.earlier ? `<h3>Your earlier game</h3><p>You can switch between the two at an
 		const ready = Boolean(D) && G.making === null, view = $("#view");
 		for (const id of ["link", "menu", "year", "play"]) $(`#${id}`).hidden = !ready;
 		$(".rail").innerHTML = ready ? Object.entries(VIEWS).map(([k, t]) => `<a href="#${k}" ${k === S.view ? 'aria-current="page"' : ""}>${icon(k === "homes" ? "home" : k)}<span>${t}</span></a>`).join("") : "";
+		if (framed) $(".rail").insertAdjacentHTML("beforeend", `<a href="#money" class="to-money">${icon("money")}<span>My money</span></a>`);
 		$("#clock").textContent = ready ? when(D.played) : "CapitalWorld";
 		$("#note").textContent = !ready ? "" : G.changed ? "The rules of the economy were updated after this game began. It goes on under the new rules." : G.linked ? "A made-up world. Income and bills are copies from the finance app. Nothing here is a forecast or advice." : "A made-up world with made-up pay and bills. Nothing here is a forecast or advice.";
 		if (!ready) {
@@ -384,7 +389,8 @@ ${G.earlier ? `<h3>Your earlier game</h3><p>You can switch between the two at an
 		agree: () => { const action = agreed; agreed = null; box.close(); action?.(); },
 	};
 	document.addEventListener("click", (e) => {
-		const link = e.target.closest("a"), b = e.target.closest("button");
+		const link = e.target.closest("a"), b = e.target.closest("button"), to = link?.getAttribute("href");
+		if (framed && (to === "#money" || to === "#settings")) { e.preventDefault(); parent.postMessage(to.slice(1), "*"); return; }
 		if (link?.dataset.shop) { S.shop = +link.dataset.shop; S.choice = null; }
 		if (link?.id === "cheapest") { S.sort = "control"; S.find = ""; S.company = companies()[0].f; S.side = "buy"; }
 		if (!b || b.disabled) return;
@@ -406,7 +412,8 @@ ${G.earlier ? `<h3>Your earlier game</h3><p>You can switch between the two at an
 		e.preventDefault();
 		const f = new FormData(e.target), sen = (k) => Math.round(f.get(k) * 100);
 		if (e.target.id === "real") decide("real", { kind: f.get("kind"), amount: sen("amount") }).then((s) => s && linkBox());
-		if (e.target.id === "new") start("new", G.linked ? {} : { pay: sen("pay"), bills: sen("bills"), start: sen("start") });
+		if (e.target.id === "new-linked") start("new", { linked: true });
+		if (e.target.id === "new") start("new", { pay: sen("pay"), bills: sen("bills"), start: sen("start") });
 	});
 	document.addEventListener("input", (e) => {
 		const t = e.target;
@@ -420,5 +427,8 @@ ${G.earlier ? `<h3>Your earlier game</h3><p>You can switch between the two at an
 	});
 	box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
 	addEventListener("hashchange", route);
+	addEventListener("message", (e) => {                    // new records may have arrived meanwhile
+		if (framed && e.source === parent && e.data === "shown" && G && !box.open && !busy) ask("game").then((s) => { take(s); draw(); }).catch((error) => say(error.message));
+	});
 	ask("game").then((s) => { take(s); route(); }).catch((error) => { $("#view").innerHTML = "<p></p>"; $("#view p").textContent = error.message; });
 }

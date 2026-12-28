@@ -1,11 +1,11 @@
-# Finance app
+# CapitalWorld
 
-Real accounts, income, expenses and budgets, kept in an encrypted file on this PC. Separate from the CapitalWorld simulation, which must never import this package.
+One app for real accounts, income, expenses and budgets, with the virtual economy beside them. Under the surface they are two programs: this package keeps the real records in an encrypted file, and `game` is a separate process that never imports it.
 
 ## Use it
+- **CapitalWorld** on the desktop or in the Start menu opens the app in its own window. **Start finance app.cmd** does the same.
 - **Try with made-up data.cmd** opens a practice copy that is deleted when it stops.
-- **Try both with made-up data.cmd** opens a practice copy together with the game. Turn on Settings, Virtual economy, to see the records arrive.
-- **Start finance app.cmd** opens your own records. Close its window to stop the app.
+- Close the window to stop the app. Everything is saved as you go.
 
 Records live in `%LOCALAPPDATA%\CapitalWorld\finance`, outside this project. The key is in Windows Credential Manager. Use Settings to save a backup before anything else depends on the app.
 
@@ -38,6 +38,7 @@ Settings, Pair a phone, shows a code. Scan it with the phone's camera, check tha
 | `phone.py` | Pairing and the one sealed door on the home network, port 5211. Closed when no phone is paired |
 | `api.py` | Local service: this PC only, session token, no amounts in logs |
 | `game_link.py` | The one-way copy for the game |
+| `window.py` | The app window, the game's process, and stopping when the window closes |
 | `demo.py` | Made-up data |
 
 The phone app is in `phone`. It shows the same screens and answers them itself from `finance_web/src/local`, a second copy of the rules held to the PC's answers by `cases.json`. `link.ts` is the other half of `phone.py`, `keep.ts` holds the records, and `native.ts` is everything Android does.
@@ -53,14 +54,17 @@ Settings, Virtual economy, turns on a one-way copy. It is off by default, and a 
 - What to send is worked out after every save by comparing the records with the inbox, so phone syncs and restores need nothing special. Versions in the inbox are its own and only rise.
 - Apply rows in `seq` order, once each. In that order a refund is never larger than its expense.
 - If the feed ID changes, the app has started a new inbox and nothing more will come for the old events.
-- Practice: `python -m finance --demo --link-folder FOLDER` puts `inbox.db` and `practice-key.txt` in FOLDER, and `python -m game --practice-link FOLDER` plays on it. `finance_web/e2e/joined.spec.ts` tests the two programs together.
+- Each new world uses either shared records or made-up pay, for good. Sharing is offered only while an inbox exists.
+- Real records: the inbox is `%LOCALAPPDATA%\CapitalWorldLink\inbox.db`. The owner turns it on in Settings. A development session never does.
+- Practice: `python -m finance --demo --link-folder FOLDER` puts `inbox.db` and `practice-key.txt` in FOLDER. `finance_web/e2e/joined.spec.ts` tests the whole app.
 
 ## Rules worth knowing
 - Green is income, gains and the main action. Coral is spending, loss and warnings. Violet is savings and net worth.
 - A typed sentence never saves by itself, and never changes a field the person set by hand.
 - Money is whole sen. Accounts are negative when you owe.
 - An edit adds a version and reverses the old postings. A refund counts in its purchase's month.
-- The link to the game (`game_link.py`) works with made-up data only. Real records get no link until chumo approves it: `__main__.py` gives a `GameLink` to `--demo` alone, and a test holds it there.
+- `window.py` starts the game as a child process on a free port and shows it in a frame. The game allows only this app's address to frame it. The two pages exchange three words: "shown", "money" and "settings".
+- The app stops about 8 seconds after its last window closes. With `--no-browser` it runs until stopped. The game stops when the process that started it ends, however it ends.
 - A planned payment becomes an entry only when the person records it. The entry's ID is worked out from the plan and the due date, so the same payment cannot be recorded twice.
 - Next due dates and goal progress are worked out each time, never stored. Goals that share an account fill from its balance, the earliest date first.
 - To change the tables, raise `SCHEMA_VERSION`, add the new part to `UPGRADES`, and keep older backups restorable. The file from before an upgrade is kept as `ledger-before-upgrade.db`.

@@ -16,6 +16,7 @@ declare module "react" {
 		deps: unknown[],
 	): void;
 	export function useRef<T>(initial: T | null): { current: T | null };
+	export const Fragment: (props: { children?: unknown }) => JSX.Element;
 	export function useId(): string;
 	export function useCallback<T>(fn: T, deps: unknown[]): T;
 	export namespace JSX {

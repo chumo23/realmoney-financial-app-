@@ -42,6 +42,7 @@ class Act(Body):
 
 
 class NewGame(Body):
+    linked: bool = False                 # the finance app's shared records instead of made-up pay
     pay: Annotated[int, Field(strict=True, ge=0, le=MOST)] = 380_000
     bills: Annotated[int, Field(strict=True, ge=0, le=MOST)] = 190_000
     start: Annotated[int, Field(strict=True, ge=0, le=MOST)] = 0
@@ -114,12 +115,10 @@ class Table:
             self.problem = str(error)
         else:
             self.world, self.changed = found or (None, False)
-            if self.world and self.world.linked != bool(self.inbox):
-                self.world, self.problem = None, "This saved game belongs to the other way of playing."
 
     def _receive(self):
         """Take in new real records. Trouble with the inbox never stops the game."""
-        if not self.inbox or not self.world or self.making is not None:
+        if not self.inbox or not self.world or not self.world.linked or self.making is not None:
             return
         world, self.waiting = self.world, None
         try:
@@ -134,10 +133,17 @@ class Table:
             self.waiting = "A record from the finance app could not be used. Your game goes on without it."
             self._open()
 
+    def _can_link(self):
+        """Whether the owner shares records that a new world could use."""
+        try:
+            return bool(self.inbox) and bool(self.inbox(10 ** 15).feed)
+        except InboxError:
+            return False
+
     def state(self):
         with self.lock:
             self._receive()
-            return {"making": self.making, "testing": self.testing, "problem": self.problem, "failure": self.failure, "changed": self.changed, "linked": bool(self.inbox), "waiting": self.waiting,
+            return {"making": self.making, "testing": self.testing, "problem": self.problem, "failure": self.failure, "changed": self.changed, "linked": bool(self.world and self.world.linked), "can_link": self._can_link(), "waiting": self.waiting,
                     "earlier": self.saves.earlier.exists(), "game": self.world.view() if self.world else None}
 
     def do(self, body, what, /, **with_what):
@@ -164,6 +170,8 @@ class Table:
         with self.lock:
             if self.making is not None:
                 raise UserError("A new world is already being made.", 409)
+            if body.linked and not self._can_link():
+                raise UserError("The finance app shares no records yet.", 409)
             self.making, self.failure, self.stopped = 0.0, None, True
         threading.Thread(target=self._make, args=(body,), daemon=True).start()
 
@@ -171,7 +179,7 @@ class Table:
         def progress(part):
             self.making = part
         try:
-            world = World(secrets.randbelow(2 ** 32) if body.seed is None else body.seed, body.pay, body.bills, body.start, progress, bool(self.inbox))
+            world = World(secrets.randbelow(2 ** 32) if body.seed is None else body.seed, body.pay, body.bills, body.start, progress, body.linked)
             with self.lock:
                 self.saves.set_aside()
                 self.saves.write(world)
@@ -222,11 +230,14 @@ class Table:
                 self.saves.write(self.world)
 
 
-def create_app(folder, token, port, inbox=None):
+def create_app(folder, token, port, inbox=None, shown_by=None):
     table = Table(Saves(folder), inbox)
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     app.state.table = table
     host = f"127.0.0.1:{port}"
+    headers = dict(HEADERS)
+    if shown_by:                         # the finance app's own page, and no other
+        headers["Content-Security-Policy"] = headers["Content-Security-Policy"].replace("frame-ancestors 'none'", f"frame-ancestors {shown_by}")
 
     @app.middleware("http")
     async def guard(request: Request, call_next):
@@ -241,7 +252,7 @@ def create_app(folder, token, port, inbox=None):
             except Exception as error:  # noqa: BLE001
                 log.error("Request failed: %s", type(error).__name__)
                 response = JSONResponse({"error": "Something went wrong. The game is back at its last saved moment."}, 500)
-        response.headers.update(HEADERS)
+        response.headers.update(headers)
         return response
 
     @app.exception_handler(UserError)

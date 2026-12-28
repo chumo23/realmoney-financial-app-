@@ -11,7 +11,7 @@ from typing import Annotated, Any, Literal
 
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
@@ -20,6 +20,7 @@ from finance.errors import UserError
 from finance.game_link import GameLink
 from finance.phone import Phone
 from finance.store import Store
+from finance.window import Game, Windows
 
 log = logging.getLogger("finance")
 # Windows takes file types from the registry, where another program may have changed them.
@@ -151,10 +152,14 @@ class Erase(Body):
 def create_app(
     store: Store, token: str, port: int, web: Path | None = None, today: Callable[[], date] = date.today,
     phone: Phone | None = None, game: GameLink | None = None,
+    played: Game | None = None, windows: Windows | None = None,
 ) -> FastAPI:
     link = phone or Phone(store)
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     host = f"127.0.0.1:{port}"
+    headers = dict(HEADERS)
+    if played:
+        headers["Content-Security-Policy"] += f"; frame-src {played.origin}"
 
     @app.middleware("http")
     async def guard(request: Request, call_next: Any) -> Response:
@@ -172,7 +177,7 @@ def create_app(
                 # The type only: an error's text could hold an amount or a note.
                 log.error("Request failed: %s", type(error).__name__)
                 response = JSONResponse({"error": "Something went wrong. Nothing was saved."}, 500)
-        response.headers.update(HEADERS)
+        response.headers.update(headers)
         return response
 
     @app.exception_handler(UserError)
@@ -368,6 +373,21 @@ def create_app(
         if game:
             with link.lock:
                 game.turn_off()
+
+    @app.get("/api/play")
+    def play_status() -> dict[str, Any] | None:
+        """Where the game's own program can be shown from, or nothing when it is not installed."""
+        return played.status() if played else None
+
+    @app.post("/api/play")
+    def start_game() -> None:
+        if played:
+            played.start()
+
+    @app.get("/api/open")
+    async def hold_open(request: Request) -> StreamingResponse:
+        """Held by every open page, so that the app can stop when the last one closes."""
+        return StreamingResponse((windows or Windows()).hold(request.is_disconnected), media_type="text/plain")
 
     @app.post("/api/backup")
     def backup(body: Passphrase) -> Response:

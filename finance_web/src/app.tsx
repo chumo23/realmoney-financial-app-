@@ -1,7 +1,8 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useState } from "react";
 import { type Entry, type Plan, type Setup, send, useLoad } from "./api";
 import { Checks, ChecksNotice } from "./checks";
 import { AccountForm, EntryDetails, EntryForm, RefundForm } from "./forms";
+import { GameFrame, useGame, useHeldOpen } from "./game";
 import { Home } from "./home";
 import { monthWords } from "./money";
 import { Icon, type IconName } from "./parts";
@@ -50,6 +51,14 @@ export function App({
 	const [typed, setTyped] = useState("");
 	const [message, setMessage] = useState("");
 	const { data: setup, error } = useLoad<Setup>("setup", stamp);
+	const onPc = !settings;
+	const playing = onPc && route === "game";
+	const game = useGame(onPc, playing);
+	const [last, setLast] = useState("home");
+	useHeldOpen(onPc);
+	useEffect(() => {
+		if (route && route !== "game") setLast(route);
+	}, [route]);
 	useEffect(() => {
 		const follow = () => {
 			setRoute(location.hash.slice(1));
@@ -157,8 +166,12 @@ export function App({
 			) : null}
 		</header>
 	);
-	return (
-		<>
+	const frame = game ? (
+		<GameFrame key="game" status={game} shown={playing} back={last} />
+	) : null;
+	if (playing && game) return <>{[null, frame]}</>;
+	const screens = (
+		<Fragment key="screens">
 			<nav className="rail" aria-label="Screens">
 				{PAGES.map((p) => (
 					<a
@@ -170,6 +183,12 @@ export function App({
 						{p[0].toUpperCase() + p.slice(1)}
 					</a>
 				))}
+				{game ? (
+					<a href="#game" className="to-game">
+						<Icon name="game" size={21} />
+						Game
+					</a>
+				) : null}
 			</nav>
 			<main key={route} className={checking ? "checks" : page}>
 				{strip}
@@ -217,6 +236,7 @@ export function App({
 			{open?.what === "refund" && open.entry ? (
 				<RefundForm {...form} entry={open.entry} />
 			) : null}
-		</>
+		</Fragment>
 	);
+	return <>{[screens, frame]}</>;
 }

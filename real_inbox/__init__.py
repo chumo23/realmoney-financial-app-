@@ -4,6 +4,7 @@ This package must never import the finance app or learn where the real records a
 """
 
 import importlib
+import os
 from pathlib import Path
 from typing import Any, NamedTuple
 
@@ -30,6 +31,11 @@ class Batch(NamedTuple):
     feed: str  # changes when the finance app starts a new inbox. Earlier events are then finished with
     start: str
     events: list[Event]
+
+
+def windows_inbox() -> Path:
+    """Where the finance app keeps the inbox. It is not the folder of the real records."""
+    return Path(os.environ["LOCALAPPDATA"]) / "CapitalWorldLink" / "inbox.db"
 
 
 def windows_key() -> str | None:

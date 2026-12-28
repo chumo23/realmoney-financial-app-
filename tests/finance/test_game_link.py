@@ -184,11 +184,13 @@ def test_the_game_cannot_write_or_open_the_records(side):
     assert out.stdout.strip() == "[]"
 
 
-def test_real_records_have_no_link_yet():
-    """Remove this only when chumo has approved connecting real records."""
-    source = (ROOT / "finance" / "__main__.py").read_text(encoding="utf-8")
-    assert source.count("GameLink(") == 1
-    assert source.index("GameLink(") < source.index("import keyring")
+def test_nothing_is_shared_before_the_owner_says_so(side):
+    """Real records start with sharing off, and only the switch in Settings turns it on."""
+    fill(side.store, TODAY)
+    side.link.push()
+    assert not side.link.path.exists() and side.link.keys.get() is None
+    source = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "finance").glob("*.py"))
+    assert source.count(".turn_on(") == 1  # the route behind the switch
 
 
 def client_for(side, game):

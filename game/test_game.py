@@ -303,3 +303,22 @@ def test_shared_records_count_once_and_never_stop_the_game(made_linked, tmp_path
     again = server.create_app(tmp_path, "key", 5220, shared).state.table.state()["game"]
     assert cash(again) == 270_000 and again["real"]["received"] == 7
     assert c.post("/api/real", json={"revision": again["revision"], "kind": "income", "amount": 5}).status_code == 400
+
+
+def test_a_new_world_uses_shared_records_only_when_there_are_some(tmp_path):
+    shared = Shared()
+    app = server.create_app(tmp_path, "key", 5220, shared, "http://127.0.0.1:5210")
+    c = TestClient(app, base_url="http://127.0.0.1:5220", headers={"x-session-token": "key"})
+    assert "frame-ancestors http://127.0.0.1:5210;" in c.get("/").headers["content-security-policy"]
+    assert c.get("/api/game").json()["can_link"]
+    shared.broken = True
+    assert not c.get("/api/game").json()["can_link"]
+    assert c.post("/api/new", json={"linked": True}).status_code == 409
+
+
+def test_a_made_up_world_never_takes_shared_records(made, tmp_path):
+    shared = Shared()
+    shared.add("pay", 1, "income", 400_000)
+    Saves(tmp_path).write(unpack(made))
+    state = server.create_app(tmp_path, "key", 5220, shared).state.table.state()
+    assert not state["linked"] and state["can_link"] and state["game"]["real"]["received"] == 0

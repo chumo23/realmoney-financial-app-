@@ -1,6 +1,6 @@
 """The game's end of the one-way link. It only reads, and only the inbox that the finance app fills.
 
-Real records are not connected: that needs the owner's yes, and `real_inbox.windows_key` is not used here.
+The inbox exists only after the owner has turned sharing on in the finance app's settings.
 """
 import sys
 from pathlib import Path
@@ -10,12 +10,19 @@ if not (ROOT / "real_inbox").exists() and (ROOT / "finance-app" / "real_inbox").
     sys.path.insert(0, str(ROOT / "finance-app"))       # the shared files keep it there
 
 try:
-    from real_inbox import InboxError, read
+    from real_inbox import InboxError, read, windows_inbox, windows_key
 except ImportError:                                     # the game also runs without the link
     read = None
 
     class InboxError(Exception):
         pass
+
+
+def shared(after):
+    """The copies that the owner chose to share."""
+    if read is None:
+        raise InboxError("the link is not installed")
+    return read(windows_inbox(), windows_key(), after)
 
 
 def practice(folder):

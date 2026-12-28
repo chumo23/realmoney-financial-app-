@@ -98,10 +98,31 @@ The server names in `deny` are placeholders to match against `claude mcp list` a
 - Data tools are read-only and limited to named hosts.
 
 ## App baseline
-- The local service listens on 127.0.0.1 only, needs a session token and checks the request origin.
+- The local service, apart from the phone door below, listens on 127.0.0.1 only, needs a session token and checks the request origin.
 - Money is stored as whole sen. Ledgers are append-only.
 - Logs hold no names, amounts or account numbers.
 - Backups are encrypted, and a restore is tested.
+
+## The phone
+Chumo approved the sync plan on 26 December 2026. It adds one door to the home network, port 5211 (`finance/phone.py`).
+
+- **Closed by default.** It opens while a pairing code is on the screen or a phone is paired, and closes when the phone is removed.
+- **Two requests only:** pair and sync. Both are encrypted end to end. Anything else gets an empty refusal, and so does any address outside a private network.
+- **Pairing** needs the code on the PC's screen, scanned within five minutes, then a yes on the PC after comparing six digits. One phone at a time.
+- **Keys:** the PC keeps the pairing key inside the encrypted records file, never in a backup. The phone keeps its database key in storage protected by Android's keystore.
+- **On the phone:** screen lock required, asked again after a minute away. Amounts are hidden from recent apps and screenshots. Android's cloud backup and phone-to-phone copy are off.
+- **Plain http is allowed in the phone app,** because home addresses have no certificates. The messages inside are sealed.
+- **A removed phone** cannot sync, but keeps its copy. A lost one has to be erased with Google's Find Hub.
+
+| Package | Version | Released | Licence | Used for |
+|---|---|---|---|---|
+| cryptography | 51.0.1 | 4 Dec 2026 | Apache-2.0 or BSD-3-Clause | Sealing messages on the PC. Already installed as part of pdfplumber |
+| @capacitor/core, android, cli | 8.7.1 | 11 Dec 2026 | MIT | Turning the screens into an Android app |
+| @capacitor/app | 8.1.2 | 2 Oct 2026 | MIT | Opening the scanned code, noticing the app going to the background |
+| @capacitor-community/sqlite | 8.1.1 | 6 Aug 2026 | MIT | The encrypted file on the phone |
+| @aparajita/capacitor-biometric-auth | 10.0.0 | 9 Feb 2026 | MIT | Fingerprint, face or phone PIN |
+
+Capacitor 9 was passed over because it was less than 14 days old. `npm audit` found nothing. Exact versions are in `phone/package-lock.json`.
 
 ## If something leaks
 Stop, revoke the key, remove the tool, check git history, and record what happened. Deleting a file does not remove it from git history.

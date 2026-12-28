@@ -128,6 +128,25 @@ export interface MonthRow {
 	spent_sen: number;
 }
 
+/** Something only the person can settle after two devices were changed apart. */
+export interface Version {
+	id: string;
+	deleted: number;
+	recorded_at: string;
+	device: string;
+	data: Record<string, string | number | null>;
+}
+export type Check = { key: string } & (
+	| { type: "edited"; kind: string; item: string; versions: Version[] }
+	| {
+			type: "twice" | "balance" | "refund" | "early" | "paid" | "skipped";
+			entries: Entry[];
+			due?: string;
+	  }
+	| { type: "closed"; account_id: number }
+	| { type: "name"; kind: "account" | "category"; id: number }
+);
+
 export const TYPES: Record<AccountType, string> = {
 	bank: "Bank",
 	ewallet: "E-wallet",
@@ -137,6 +156,17 @@ export const TYPES: Record<AccountType, string> = {
 	savings: "Savings or investments",
 };
 export const owes = (type: AccountType) => type === "card" || type === "loan";
+
+/** On the phone, the app answers its own screens instead of asking the PC. */
+type Answer = (
+	method: string,
+	path: string,
+	body?: unknown,
+) => Promise<unknown>;
+let here: Answer | null = null;
+export function answerHere(answer: Answer) {
+	here = answer;
+}
 
 const TOKEN = "session-token";
 const given = /^#token=(.+)$/.exec(location.hash);
@@ -150,6 +180,7 @@ export async function send(
 	path: string,
 	body?: unknown,
 ): Promise<Response> {
+	if (here) return new Response(JSON.stringify(await here(method, path, body)));
 	const raw = body instanceof Blob;
 	let response: Response;
 	try {

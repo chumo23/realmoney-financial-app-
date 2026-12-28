@@ -3,19 +3,15 @@
 import calendar
 import uuid
 from collections.abc import Iterator
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, timedelta
 from itertools import count, takewhile
 from typing import Any, Literal
 
-from finance import ledger
+from finance import changes, ledger
 from finance.errors import UserError
 
 AHEAD = timedelta(days=60)  # how far ahead payments are listed
-PLAN_FIELDS = (
-    "name", "kind", "amount_sen", "account_id", "to_account_id", "category_id", "fee_sen",
-    "unit", "step", "first", "last",
-)
-GOAL_FIELDS = ("name", "target_sen", "account_id", "by_date", "finished_on")
+PLAN_FIELDS, GOAL_FIELDS = changes.FIELDS["plan"], changes.FIELDS["goal"]
 
 
 def _day(text: str) -> date:
@@ -48,7 +44,7 @@ def due_dates(plan: dict[str, Any]) -> Iterator[date]:
         n += 1
 
 
-def _entry_ids(plan_id: str, due: str) -> Iterator[str]:
+def entry_ids(plan_id: str, due: str) -> Iterator[str]:
     """The entry for one due date has a fixed ID, so recording it on two devices gives one entry.
 
     A deleted entry's ID cannot be used again, so recording once more takes the next ID in line.
@@ -66,7 +62,7 @@ class Dealt:
         self.current = {r["entry_id"] for r in con.execute("SELECT entry_id FROM current_entry")}
 
     def recorded(self, plan_id: str, due: str) -> bool:
-        used = takewhile(self.known.__contains__, _entry_ids(plan_id, due))
+        used = takewhile(self.known.__contains__, entry_ids(plan_id, due))
         return any(entry_id in self.current for entry_id in used)
 
     def __call__(self, plan_id: str, due: str) -> bool:
@@ -90,6 +86,12 @@ def _find(con: Any, table: Table, key: str, version: int | None = None) -> dict[
 
 
 def _record(con: Any, table: str, keys: dict[str, str], row: dict[str, Any], deleted: bool = False) -> None:
+    at = changes.now()
+    put(con, table, keys, row, deleted, at)
+    changes.write(con, table, "|".join(keys.values()), changes.outward(con, row), deleted, at)
+
+
+def put(con: Any, table: str, keys: dict[str, str], row: dict[str, Any], deleted: bool, at: str) -> None:
     """Add the next version. Earlier ones are never changed."""
     same = " AND ".join(f"{k} = ?" for k in keys)
     newest = con.execute(f"SELECT MAX(version) FROM {table}_version WHERE {same}", tuple(keys.values()))  # nosec B608
@@ -97,7 +99,7 @@ def _record(con: Any, table: str, keys: dict[str, str], row: dict[str, Any], del
         **keys,
         "version": (newest.fetchone()[0] or 0) + 1,
         "deleted": int(deleted),
-        "recorded_at": datetime.now(UTC).isoformat(timespec="microseconds"),
+        "recorded_at": at,
         **row,
     }
     con.execute(
@@ -139,7 +141,7 @@ def save_plan(con: Any, key: str, version: int, data: dict[str, Any], today: dat
 
 def _check_due(con: Any, key: str, due: str) -> str:
     when = _day(due)
-    if when not in _until(_find(con, "plan", key), when):
+    if when not in until(_find(con, "plan", key), when):
         raise UserError("That payment is no longer planned. Reload and try again.", 409)
     return when.isoformat()
 
@@ -149,7 +151,7 @@ def record(con: Any, key: str, due: str, data: dict[str, Any], today: date) -> s
     due = _check_due(con, key, due)
     if (key, due) in Dealt(con).skips:
         raise UserError("That payment was skipped. Bring it back first.", 409)
-    for entry_id in _entry_ids(key, due):
+    for entry_id in entry_ids(key, due):
         entry = ledger.current(con, entry_id)
         if entry:
             sent = ledger.validate(con, {**ledger.BLANK, **data, "entry_id": entry_id}, entry, today)
@@ -199,7 +201,7 @@ def save_goal(con: Any, key: str, version: int, data: dict[str, Any], today: dat
     _record(con, "goal", {"goal_id": key}, goal)
 
 
-def _until(plan: dict[str, Any], end: date) -> Iterator[date]:
+def until(plan: dict[str, Any], end: date) -> Iterator[date]:
     for when in due_dates(plan):
         if when > end:
             return
@@ -211,7 +213,8 @@ def goals(con: Any, today: date) -> list[dict[str, Any]]:
     left = {key: max(sen, 0) for key, sen in ledger.balances(con).items()}
     result = []
     for row in con.execute(
-        "SELECT * FROM current_goal ORDER BY finished_on IS NOT NULL, by_date IS NULL, by_date, created_at, goal_id"
+        "SELECT g.*, (SELECT MIN(c.recorded_at) FROM change c WHERE c.kind = 'goal' AND c.item = g.goal_id) AS began "
+        "FROM current_goal g ORDER BY finished_on IS NOT NULL, by_date IS NULL, by_date, began, goal_id"
     ):
         goal = dict(row)
         goal |= {"saved_sen": 0, "monthly_sen": None}
@@ -236,7 +239,7 @@ def overview(con: Any, today: date) -> dict[str, Any]:
         plan = dict(row)
         key = plan["plan_id"]
         plans.append({**plan, "next": dealt.next(plan)})
-        for when in (d.isoformat() for d in _until(plan, today + AHEAD)):
+        for when in (d.isoformat() for d in until(plan, today + AHEAD)):
             if (key, when) in dealt.skips:
                 if when >= (today - AHEAD).isoformat():
                     skipped.append({"plan_id": key, "due": when})

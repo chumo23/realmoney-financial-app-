@@ -15,6 +15,7 @@ import uvicorn
 from finance.api import create_app
 from finance.demo import fill
 from finance.errors import UserError
+from finance.phone import Phone
 from finance.store import MemoryKeyStore, Store, WindowsKeyStore, set_aside
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -46,7 +47,9 @@ def serve(store: Store, token: str, port: int, open_browser: bool) -> None:
         print("The finance app is open in your browser. Close this window to stop it.", flush=True)
     else:
         print(url, flush=True)
-    uvicorn.run(create_app(store, token, port, WEB), host="127.0.0.1", port=port, access_log=False,
+    phone = Phone(store, port=port + 1)
+    phone.open_if_paired()
+    uvicorn.run(create_app(store, token, port, WEB, phone=phone), host="127.0.0.1", port=port, access_log=False,
                 log_level="warning", server_header=False)
 
 

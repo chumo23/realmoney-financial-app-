@@ -4,8 +4,9 @@
   "scripts": {
     "build": "tsc -p finance_web && vite build -c finance_web/vite.config.mts",
     "test": "vitest run --root finance_web --dir finance_web/src",
+    "phone:test-build": "vite build -c phone/vite.config.mts --mode fake",
     "test:browser": "playwright test",
-    "lint": "biome lint finance_web/src finance_web/e2e"
+    "lint": "biome lint finance_web/src finance_web/e2e phone/src phone/e2e"
   },
   "dependencies": {
     "react": "19.3.1",

@@ -1,11 +1,12 @@
 """Database schema. History tables are append-only: triggers refuse any change or removal."""
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 # Copy order for backup and restore: parents before children. The number is the version that added each table.
 TABLES = {
     "account": 1, "category": 1, "budget": 1, "entry_version": 1, "journal": 1, "posting": 1,
     "plan_version": 2, "skip_version": 2, "goal_version": 2,
+    "change": 3,
 }
 
 
@@ -161,8 +162,32 @@ WHERE v.deleted = 0
   AND v.version = (SELECT MAX(m.version) FROM goal_version m WHERE m.goal_id = v.goal_id);
 """ + _append_only("plan_version", "skip_version", "goal_version")
 
-SCHEMA = RECORDS + PLANS
-UPGRADES = {1: PLANS}  # what to add to records of each older version
+# Every change to an item, from every device, exactly as it is sent between them. See changes.py.
+CHANGES = """
+ALTER TABLE account ADD COLUMN uid TEXT;
+CREATE UNIQUE INDEX account_uid ON account (uid);
+ALTER TABLE category ADD COLUMN uid TEXT;
+CREATE UNIQUE INDEX category_uid ON category (uid);
+
+CREATE TABLE change (
+    device TEXT NOT NULL,
+    seq INTEGER NOT NULL CHECK (seq > 0),
+    kind TEXT NOT NULL,
+    item TEXT NOT NULL,
+    deleted INTEGER NOT NULL CHECK (deleted IN (0, 1)),
+    recorded_at TEXT NOT NULL,
+    seen TEXT NOT NULL,
+    data TEXT NOT NULL,
+    PRIMARY KEY (device, seq)
+);
+CREATE INDEX change_item ON change (kind, item);
+
+-- Facts about this copy only. Never backed up or sent.
+CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+""" + _append_only("change")
+
+SCHEMA = RECORDS + PLANS + CHANGES
+UPGRADES = {1: PLANS, 2: CHANGES}  # what to add to records of each older version
 
 DEFAULT_CATEGORIES = {
     "expense": (

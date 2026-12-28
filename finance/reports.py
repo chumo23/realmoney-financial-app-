@@ -41,7 +41,7 @@ def entries(
         f"COALESCE(SUM({SPENT}), 0) AS spent_sen {source}", values
     ).fetchone()
     rows = con.execute(
-        f"SELECT * {source} ORDER BY report_date DESC, COALESCE(refund_of, entry_id), kind = 'refund', date "
+        f"SELECT * {source} ORDER BY report_date DESC, COALESCE(refund_of, entry_id), kind = 'refund', date, entry_id "
         "LIMIT ? OFFSET ?", [*values, limit, offset]
     )
     return {**dict(total), "entries": [dict(r) for r in rows]}
@@ -113,7 +113,7 @@ def statement(con: Any, month: str) -> dict[str, Any]:
         **{
             side: [
                 {"name": names[key], "sen": sen}
-                for key, sen in sorted(found.items(), key=lambda item: -item[1])
+                for key, sen in sorted(found.items(), key=lambda item: (-item[1], names[item[0]], item[0]))
             ]
             for side, found in lines.items()
         },

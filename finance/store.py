@@ -5,13 +5,13 @@ import os
 import secrets
 import shutil
 import threading
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
 
-from finance import ledger
+from finance import changes, merge, records
 from finance.errors import UserError
 from finance.schema import DEFAULT_CATEGORIES, SCHEMA, SCHEMA_VERSION, TABLES, UPGRADES
 
@@ -107,7 +107,12 @@ class Store:
                 while version < SCHEMA_VERSION:
                     added = UPGRADES[version]
                     version += 1
-                    con.executescript(f"BEGIN IMMEDIATE; {added} PRAGMA user_version = {version}; COMMIT;")
+                    con.executescript(f"BEGIN IMMEDIATE; {added}")
+                    if version == 3:
+                        changes.start(con)
+                        merge.verify(con)
+                    con.execute(f"PRAGMA user_version = {version}")
+                    con.execute("COMMIT")
             except BaseException:
                 if con.in_transaction:
                     con.execute("ROLLBACK")
@@ -143,10 +148,12 @@ class Store:
             self._keys.set(secrets.token_hex(32))
 
         def fill(con: Any) -> None:
-            con.executemany(
-                "INSERT INTO category (kind, name) VALUES (?, ?)",
-                [(kind, name) for kind, names in DEFAULT_CATEGORIES.items() for name in names],
-            )
+            con.execute("BEGIN")
+            changes.new_device(con)
+            for kind, names in DEFAULT_CATEGORIES.items():
+                for name in names:
+                    records.add_category(con, name, kind)
+            con.execute("COMMIT")
 
         os.replace(self._build(fill), self.path)
 
@@ -176,7 +183,7 @@ class Store:
         if len(passphrase) < MIN_PASSPHRASE:
             raise UserError(f"Use a passphrase of at least {MIN_PASSPHRASE} characters.")
         with self.read() as con:
-            ledger.verify(con)
+            merge.verify(con)
             target.unlink(missing_ok=True)
             target.touch()
             con.execute("ATTACH DATABASE ? AS copy KEY ?", (str(target), passphrase))
@@ -185,6 +192,8 @@ class Store:
             ).fetchall()
             con.execute("BEGIN")
             for row in tables:
+                if row["name"] not in TABLES:
+                    continue
                 con.execute(row["sql"].replace("CREATE TABLE ", "CREATE TABLE copy.", 1))
             for table in TABLES:
                 # Names come from the fixed list above.
@@ -207,19 +216,39 @@ class Store:
             for table, since in TABLES.items():
                 if since > version:
                     continue
-                columns = ", ".join(r["name"] for r in con.execute(f"PRAGMA main.table_info({table})"))
+                kept = {r["name"] for r in con.execute(f"PRAGMA copy.table_info({table})")}
+                columns = ", ".join(r["name"] for r in con.execute(f"PRAGMA main.table_info({table})")
+                                    if r["name"] in kept)
                 con.execute(
                     f"INSERT INTO main.{table} ({columns}) SELECT {columns} FROM copy.{table}"  # nosec B608
                 )
+            if version < 3:
+                changes.start(con)
+            else:
+                changes.new_device(con)
             con.execute("COMMIT")
             con.execute("DETACH DATABASE copy")
-            ledger.verify(con)
+            merge.verify(con)
 
+        self._replace(fill, "This backup is damaged. Your current records were not changed.")
+
+    def adopt(self, everything: Iterable[changes.Change]) -> None:
+        """Replace all records with another device's. The replaced file is kept once."""
+        def fill(con: Any) -> None:
+            con.execute("BEGIN")
+            changes.new_device(con)
+            merge.bring_in(con, everything)
+            con.execute("COMMIT")
+            merge.verify(con)
+
+        self._replace(fill, "The other device's records are damaged. Nothing here was changed.")
+
+    def _replace(self, fill: Callable[[Any], None], problem: str) -> None:
         with self._lock:
             try:
                 new = self._build(fill)
             except (sql.DatabaseError, ValueError):
-                raise UserError("This backup is damaged. Your current records were not changed.") from None
+                raise UserError(problem) from None
             os.replace(self.path, self.previous)
             os.replace(new, self.path)
 

@@ -9,6 +9,7 @@ export default defineConfig({
 			use: { baseURL: "http://127.0.0.1:5199" },
 		},
 		{ name: "finance", testDir: "finance_web/e2e" },
+		{ name: "phone", testDir: "phone/e2e" },
 	],
 	webServer: {
 		command: "npx vite checks/web --host 127.0.0.1 --port 5199 --strictPort",

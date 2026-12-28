@@ -1675,3 +1675,22 @@ dd {
 		break-inside: avoid;
 	}
 }
+/* Things to check after two devices synced */
+.notice {
+	padding: 10px 14px;
+	border: 1px solid var(--coral);
+	border-radius: var(--r-control);
+	max-width: none;
+}
+.checks .glass {
+	margin-bottom: 20px;
+}
+.checks .glass .actions {
+	margin-top: 16px;
+}
+.code {
+	display: block;
+	width: min(100%, 260px);
+	border-radius: var(--r-control);
+	margin-bottom: 16px;
+}

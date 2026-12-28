@@ -1,0 +1,5 @@
+{
+	"extends": "../finance_web/tsconfig.json",
+	"compilerOptions": { "types": ["vite/client"] },
+	"include": ["src", "../finance_web/src/react.d.ts"]
+}

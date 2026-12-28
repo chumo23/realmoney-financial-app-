@@ -1,5 +1,6 @@
 """Made-up data only."""
 
+import ast
 import shutil
 import subprocess
 import sys
@@ -686,14 +687,41 @@ def test_backup_and_restore_through_the_service(client, store):
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def uses_the_app(code):
+    """Whether Python code imports the finance package. Words inside text do not count, so other checks can name it."""
+    names = []
+    for node in ast.walk(ast.parse(code)):
+        if isinstance(node, ast.Import):
+            names += [a.name for a in node.names]
+        elif isinstance(node, ast.ImportFrom) and not node.level:
+            names.append(node.module)
+        elif isinstance(node, ast.Call) and node.args and isinstance(node.args[0], ast.Constant):
+            called = getattr(node.func, "attr", getattr(node.func, "id", ""))
+            if called in ("import_module", "__import__", "run_module"):
+                names.append(str(node.args[0].value))
+    return any(name.split(".")[0] == "finance" for name in names)
+
+
 def test_nothing_outside_the_app_imports_it():
     skip = {".venv", "node_modules", "finance", ".git"}
     for path in ROOT.rglob("*.py"):
         parts = path.relative_to(ROOT).parts
         if skip & set(parts) or parts[0].startswith("."):
             continue
-        text = path.read_text(encoding="utf-8")
-        assert "import finance" not in text and "from finance" not in text, path
+        assert not uses_the_app(path.read_text(encoding="utf-8-sig")), path
+
+
+@pytest.mark.parametrize("code", [
+    "import finance", "import os, finance.store as s", "def f():\n    from finance import ledger",
+    "from finance.store import Store", "import importlib\nimportlib.import_module('finance.api')",
+    "__import__('finance')",
+])
+def test_the_import_check_notices_every_way_in(code):
+    assert uses_the_app(code)
+
+
+def test_the_import_check_ignores_words_in_text():
+    assert not uses_the_app("import financial\nassert 'import finance' not in text  # from finance")
 
 
 def test_app_uses_no_network_library():

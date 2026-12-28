@@ -905,3 +905,35 @@ Code: `run_stage6.py`. Results: `results_stage6.json`, and `results_stage6_first
 These are results of an artificial economy. They say nothing about real shares, homes or businesses.
 
 **Side effect of the second version.** Buying a very large amount of homes with cash now lowers output: about 0.7% for RM775,000 and 3.0% for RM2.2 million, over five years. In the first version the second figure was 0.7%, for more homes. The likely cause is that money put in is taken back from everyone's deposits within months, while sellers hold on to what they were paid. Y11 only tests shares, so no mark caught this.
+
+## Shop prices in the game: customers now compare (28 December 2026)
+
+**Fault.** A shop run by the player gained from very high prices. Customers picked one of the seven shops they know at random, so a price three times cost lost only part of its sales.
+
+**Evidence.** Hottman, Redding and Weinstein (2016, HOTTMAN16) model demand with a constant elasticity of substitution and report an average of 3.65 between firms for 12 product groups. DellaVigna and Gentzkow (2019, DELLAV19) find most US food store price elasticities between −1.5 and −3.
+
+**Tried first, on trial worlds 97101 to 97112.** Every customer of every shop weighing prices, at strength 3.65 and 2.25. It removed the fault but unsettled the economy: 1 of 6 long worlds stayed below 20% unemployment at 3.65, and 5 of 8 at 2.25, against 7 of 8 without it. Rejected.
+
+**Chosen.** Customers weigh prices only when one of the shops they know is run by the player (PLY-05). The other shops price by a rule near cost. Trial worlds 97201 to 97212: over three years, the middle profit at 60% above cost fell from 2.2 times the automatic shop's to half of it.
+
+**Marks, written before the final run.** Worlds 89000 to 89039 for P1 to P3, ten years each, control bought in the middle company.
+
+| Test | Pass mark |
+|---|---|
+| P1 | Prices 60% above cost, and three times cost, do not beat automatic decisions on average |
+| P2 | Below cost, and 20% more pay, are each worse than automatic, 95% interval below zero |
+| P3 | With automatic decisions the owner loses money over ten years in 10% to 60% of worlds |
+| P4 | The 40 worlds of Y14 (88600 to 88639) played again: at most 2 fewer stable with the player than the 34 without |
+| P5 | A world without a shop run by the player is identical to the version before the change |
+
+**Results, first and only final run.** Raw figures: `research_prototype/results_shop_prices.json`.
+
+| Test | Result | Met |
+|---|---|---|
+| P1 | Against automatic, 60% above cost −10.6 points a year (−26.3 to 5.1), three times cost −46.3 (−57.1 to −35.5) | Yes |
+| P2 | Below cost −46.3 (−57.1 to −35.5), 20% more pay −25.6 (−39.2 to −12.0) | Yes |
+| P3 | The owner loses money over ten years in 42% of 40 worlds | Yes |
+| P4 | 31 of 40 worlds stable with the player, 34 without. At most 2 fewer allowed | **No**, by one world |
+| P5 | One world with shares and no shop, ten years: identical to the last digit | Yes |
+
+**Reading P4.** Eight worlds lost their stable mark with the player and five gained it, so part of the difference is luck. The highest unemployment was 28% with the player and 31% without, and none was above 18% at the end. The rule was not changed after this. Prices 20% above cost were not clearly better than automatic (4.5 points, −8.1 to 17.0).

@@ -19,6 +19,7 @@ import {
 } from "./api";
 import { TrendChart } from "./charts";
 import { AccountForm, BalanceForm } from "./forms";
+import { GameSettings } from "./game-link";
 import { money, monthWords, parseSen, plain, shiftMonth } from "./money";
 import {
 	AmountInput,
@@ -1064,6 +1065,7 @@ function OnThisPc({
 	return (
 		<div>
 			<PhoneSettings onSaved={onSaved} />
+			<GameSettings onSaved={onSaved} />
 			<Backup today={today} onSaved={onSaved} />
 			<Restore onSaved={onSaved} />
 			<Erase onSaved={onSaved} />

@@ -16,7 +16,7 @@
 ```mermaid
 flowchart LR
   R[(Real ledger<br/>encrypted)] --> X[Export step<br/>in the finance app]
-  X -->|minimal signed events| I[(Sync inbox)]
+  X -->|minimal events, encrypted| I[(Sync inbox)]
   I --> V[Simulation process<br/>separate program]
   V --> L[(Virtual ledger)]
 ```
@@ -25,6 +25,8 @@ flowchart LR
 - The finance app pushes. The simulation never requests.
 - Events carry a random ID, entry version, kind (such as income, expense or refund), date, amount, the ID of the expense a refund belongs to, and the contract version. They carry no spending categories, names, descriptions or account numbers. (Category removed with the owner's approval of the finance app plan, 24 December 2026.)
 - Applying the same event twice changes nothing.
+- The inbox (`inbox.db`) is encrypted, and its encryption also detects tampering, so rows need no separate signature. It has its own key, "CapitalWorld link" in Credential Manager. The game may read that key and never the ledger's. The game reads through `real_inbox`, which opens the file read-only.
+- The link is off until turned on in Settings, and a restore turns it off. As of 28 December 2026 only made-up records can be linked. Real records wait for chumo's approval.
 - SQLite has no user accounts, so "database permissions" have to mean separate files, a key the simulation never gets, and read-only opening of the inbox. If both programs run under one Windows account, a malicious program could still read both files. A second Windows account for the simulation would close that gap and can be added later.
 
 **Tests that must pass:** the simulation fails to open the real ledger; no code path imports the real-ledger module; the real file's checksum is unchanged after a full simulation run.

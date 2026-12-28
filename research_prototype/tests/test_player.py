@@ -229,3 +229,27 @@ def test_money_paid_to_the_player_returns_to_circulation():
     e.injected += 12_000_000
     e._recycle()
     assert e.returned < 1_000_000  # taken back once the gap has closed
+
+
+def test_customers_leave_a_shop_that_asks_far_more():
+    """The same shop with the same luck sells far less at three times cost than at 20% over cost, and only then do prices matter."""
+    import copy
+
+    from capitalworld_sim.ledger import RealEvent
+    from capitalworld_sim.player import PlayerEconomy
+    e = PlayerEconomy(seed=97301).run(360)
+    e.join()
+    assert e._seller_weights() is None
+    e.sync(RealEvent("money", 1, "income", 10 ** 10))
+    on = np.flatnonzero(e.listed_companies() & (e.staff()[:100] >= 4))
+    f = int(on[np.argsort(e.share_price()[on])[on.size // 2]])
+    e.buy_business(f)
+    wanted = []
+    for price in (1.2, 3.0):
+        x = copy.deepcopy(e)
+        x.businesses[f].price = price
+        x.run(2)
+        wanted.append(int(x.demand[f]))
+        weight, run = x._seller_weights(), x.sellers == f
+        assert (weight[~run] == 1).all() and (weight[run] > 0).all()
+    assert wanted[1] < 0.3 * wanted[0]

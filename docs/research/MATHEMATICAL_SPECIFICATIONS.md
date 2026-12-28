@@ -1457,6 +1457,27 @@ Cash is left out, so pay and bills cannot move the score. The cost of loans is s
 
 **Tests required.** Y10, and that every account still balances.
 
+## PLY-05 Customers compare the price of a shop you run
+
+**Purpose.** A shop that asks far more than others must lose customers.
+
+**Research.** Hottman, Redding and Weinstein (2016) [HOTTMAN16], demand with a constant elasticity of substitution (CES). DellaVigna and Gentzkow (2019) [DELLAV19] as a check on size.
+
+**Equation.** PUBLISHED form: with equal appeal, the quantity bought from firm `i` is in proportion to `p_i^(−σ)`. ADAPTED use: when a household knows a shop that the player runs, on each trading day it goes to a seller `i` with a chance in proportion to
+```
+w_i = (usual / p_i)^σ   for a shop the player runs
+w_i = 1                 for every other shop
+```
+`usual` is the average price of the other shops that the household knows. `σ = 3.65`, the average between firms for 12 product groups in [HOTTMAN16]. If that shop is out of stock, the household tries another by the same weights.
+
+**Assumptions and limits.** Only shops run by the player are compared in this way. Applying it to every shop raised unemployment in trials, so it was rejected. The published size is for US consumer goods, UNCALIBRATED for this economy. The slower monthly search for cheaper shops (ECO rules) works on top, so the total reaction is stronger than `σ` alone.
+
+**Alternatives.** Every shop compared (rejected, see VALIDATION_REPORT.md), a price limit for the player (rejected, arbitrary).
+
+**Cost.** One weight per known seller a day, only while the player runs a shop.
+
+**Tests required.** P1 to P5.
+
 ## Change to MKT-03: investors learn from company records
 
 **Why.** Practice players who bought the cheapest shares won in every world. Investors let all profit differences fade at one speed and judged the risk of failure from debt alone.

@@ -1,0 +1,766 @@
+{
+ "prices": [
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": 13.288221262822496,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": 6.37622561990272,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 9.272989079126702,
+   "20% over cost": 5.827897316305863,
+   "60% over cost": 14.826434739417028,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -0.21444402736537915,
+   "20% over cost": -0.5034688519935937,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 1.8616896789916293,
+   "20% over cost": 12.363682004807085,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 9.669015981851615,
+   "20% over cost": 3.2131793243257656,
+   "60% over cost": 3.2816756740122965,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -0.45289906375126643,
+   "20% over cost": 5.4642535135871695,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 9.733072360926398,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 3.1030947227370875,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": -1.0980117278567958,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 0.8381089537649933
+  },
+  {
+   "automatic": 18.9870132273821,
+   "20% over cost": 28.09213942780058,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 3.2695314065149583,
+   "20% over cost": 9.995145176346721,
+   "60% over cost": 7.558732331443996,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 4.841066344252076
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": 0.3126362630211599,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 1.098220304793518
+  },
+  {
+   "automatic": 10.372778394028458,
+   "20% over cost": -3.5909005602129174,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 9.17030089963804
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": 6.3612156953550825,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 13.753894037430392,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 9.29481115596853,
+   "20% over cost": 5.390454617143048,
+   "60% over cost": -1.7679086923503617,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": 13.183255130245142,
+   "60% over cost": 10.02874621054135,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 26.00622232190597,
+   "20% over cost": 16.33810932746158,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 15.99923448449072
+  },
+  {
+   "automatic": 15.300844169447835,
+   "20% over cost": 22.615958065579456,
+   "60% over cost": 20.105900084547244,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 12.10090878221759,
+   "20% over cost": 1.8257891724999586,
+   "60% over cost": 6.701093303874561,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 15.063184076384406
+  },
+  {
+   "automatic": 13.655670519083785,
+   "20% over cost": -2.3080601414225854,
+   "60% over cost": 9.12291070546254,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 13.764951565766893,
+   "20% over cost": 12.611666166976132,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 7.047249669202138
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": 10.038252243103486,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 22.361349463410928,
+   "20% over cost": 16.649048912907727,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 8.386495979904174
+  },
+  {
+   "automatic": 12.683319697578899,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 17.72239869552006,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": 4.31730294488244,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": 5.0393047505731925,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 17.23818117866427,
+   "20% over cost": 13.48835493907552,
+   "60% over cost": 7.487745659014,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": -60.189282944650266,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 14.092237224660554,
+   "20% over cost": 20.170375074035363,
+   "60% over cost": 5.143851767941543,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": 6.953239200349781,
+   "20% over cost": -0.43623240256869256,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 10.653956976120948
+  },
+  {
+   "automatic": -1.1261902624711828,
+   "20% over cost": 7.111162947032934,
+   "60% over cost": 17.644345448607133,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": 2.1750918918412188,
+   "60% over cost": 5.773658062048503,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 14.253450319651817
+  },
+  {
+   "automatic": 19.56930631154703,
+   "20% over cost": 20.658586814418854,
+   "60% over cost": 13.20481858262399,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": 6.3342032156770145,
+   "60% over cost": 3.8940863935768455,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": 18.924436039756245,
+   "60% over cost": 0.5878063270172929,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 14.132068165603705
+  },
+  {
+   "automatic": 9.02062117397977,
+   "20% over cost": 24.351788219512184,
+   "60% over cost": -60.189282944650266,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": 6.638078274573411
+  },
+  {
+   "automatic": -60.189282944650266,
+   "20% over cost": 13.898896994749688,
+   "60% over cost": 9.30171471018404,
+   "three times cost": -60.189282944650266,
+   "below cost": -60.189282944650266,
+   "pays 20% more": -60.189282944650266
+  }
+ ],
+ "pairs": [
+  {
+   "stable": true,
+   "most_unemployment": 0.17300000000000004,
+   "unemployment_end": 0.009833333333333341,
+   "longest_slump": 21,
+   "growth": 1.9220846665016578,
+   "real_wage_growth": 1.771035044863456,
+   "richest_share": 0.5348172438533751,
+   "homes": 10,
+   "worth": 104789827.1449
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15000000000000002,
+   "unemployment_end": 0.07458333333333333,
+   "longest_slump": 1,
+   "growth": 1.8066719180374278,
+   "real_wage_growth": 1.7438854121539327,
+   "richest_share": 0.8019647387504227,
+   "homes": 10,
+   "worth": 58583136.269777775
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.278,
+   "unemployment_end": 0.0469166666666667,
+   "longest_slump": 28,
+   "growth": 1.8621860357472702,
+   "real_wage_growth": 1.513298666668818,
+   "richest_share": 0.523668265057122,
+   "homes": 10,
+   "worth": 94380312.57181817
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.19099999999999995,
+   "unemployment_end": 0.09299999999999997,
+   "longest_slump": 8,
+   "growth": 1.7124542548087125,
+   "real_wage_growth": 1.4440763880817706,
+   "richest_share": 0.45215224595497344,
+   "homes": 10,
+   "worth": 154178916.11662114
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18200000000000005,
+   "unemployment_end": 0.10191666666666666,
+   "longest_slump": 18,
+   "growth": 2.2372763417216306,
+   "real_wage_growth": 2.047309411258111,
+   "richest_share": 0.5600682333461962,
+   "homes": 10,
+   "worth": 104021189.58713415
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18100000000000005,
+   "unemployment_end": 0.09383333333333331,
+   "longest_slump": 4,
+   "growth": 1.649726402071925,
+   "real_wage_growth": 1.414608286285934,
+   "richest_share": 0.5659012333923228,
+   "homes": 10,
+   "worth": 86051737.77829413
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.235,
+   "unemployment_end": 0.06291666666666666,
+   "longest_slump": 15,
+   "growth": 2.0317891243413984,
+   "real_wage_growth": 1.8627354100162135,
+   "richest_share": 0.7330940864524566,
+   "homes": 10,
+   "worth": 135092231.18652996
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18999999999999995,
+   "unemployment_end": 0.04791666666666671,
+   "longest_slump": 5,
+   "growth": 1.8987372476536122,
+   "real_wage_growth": 1.7483176467723947,
+   "richest_share": 0.9353495488221258,
+   "homes": 10,
+   "worth": 131824035.545
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16200000000000003,
+   "unemployment_end": 0.01816666666666668,
+   "longest_slump": 5,
+   "growth": 1.644259307351051,
+   "real_wage_growth": 1.4707303335858921,
+   "richest_share": 1.022748247929641,
+   "homes": 10,
+   "worth": 99207432.83604999
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16600000000000004,
+   "unemployment_end": 0.0863333333333333,
+   "longest_slump": 4,
+   "growth": 2.0776409166941927,
+   "real_wage_growth": 2.077572720335042,
+   "richest_share": 1.313582856354577,
+   "homes": 10,
+   "worth": 97885169.27619047
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16500000000000004,
+   "unemployment_end": 0.001833333333333335,
+   "longest_slump": 6,
+   "growth": 1.6915853450551082,
+   "real_wage_growth": 1.4805113074101655,
+   "richest_share": 0.7874997186501788,
+   "homes": 10,
+   "worth": 139711808.90120482
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.19499999999999995,
+   "unemployment_end": 0.008750000000000008,
+   "longest_slump": 9,
+   "growth": 1.6618538384215829,
+   "real_wage_growth": 1.4951126445769463,
+   "richest_share": 1.494786663295198,
+   "homes": 10,
+   "worth": 108245721.71940522
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14100000000000001,
+   "unemployment_end": 0.06999999999999999,
+   "longest_slump": 0,
+   "growth": 1.4251779147995844,
+   "real_wage_growth": 1.3691910358664061,
+   "richest_share": 0.9106070650336778,
+   "homes": 10,
+   "worth": 106859736.43774039
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18799999999999994,
+   "unemployment_end": 0.02841666666666669,
+   "longest_slump": 19,
+   "growth": 1.9588088212279444,
+   "real_wage_growth": 1.7364103774010697,
+   "richest_share": 0.959794671394601,
+   "homes": 10,
+   "worth": 168356178.88845325
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17600000000000005,
+   "unemployment_end": 0.052666666666666674,
+   "longest_slump": 8,
+   "growth": 1.7303255730678373,
+   "real_wage_growth": 1.4398921141368508,
+   "richest_share": 1.1161084599807813,
+   "homes": 10,
+   "worth": 119254806.65727869
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.27,
+   "unemployment_end": 0.11958333333333333,
+   "longest_slump": 20,
+   "growth": 1.7364161517077505,
+   "real_wage_growth": 1.4193958755833982,
+   "richest_share": 1.0213316314104344,
+   "homes": 10,
+   "worth": 138187094.80244756
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17000000000000004,
+   "unemployment_end": 0.07208333333333332,
+   "longest_slump": 8,
+   "growth": 1.411524263768265,
+   "real_wage_growth": 1.2318602051743668,
+   "richest_share": 1.0377869025274795,
+   "homes": 10,
+   "worth": 96373950.77347402
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18799999999999994,
+   "unemployment_end": 0.009333333333333341,
+   "longest_slump": 6,
+   "growth": 1.5508277492583284,
+   "real_wage_growth": 1.4249379573754188,
+   "richest_share": 0.47459089711850777,
+   "homes": 10,
+   "worth": 110726572.80418183
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16900000000000004,
+   "unemployment_end": 0.09166666666666667,
+   "longest_slump": 8,
+   "growth": 1.768526437900359,
+   "real_wage_growth": 1.5558335288627252,
+   "richest_share": 0.8682900900722235,
+   "homes": 10,
+   "worth": 77682263.83146417
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17200000000000004,
+   "unemployment_end": 0.08375,
+   "longest_slump": 4,
+   "growth": 1.9730675993776576,
+   "real_wage_growth": 1.6958235651009248,
+   "richest_share": 1.0847517506284166,
+   "homes": 10,
+   "worth": 120490971.55275862
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16400000000000003,
+   "unemployment_end": 0.07591666666666662,
+   "longest_slump": 9,
+   "growth": 2.0589099289528354,
+   "real_wage_growth": 1.8731677076433062,
+   "richest_share": 0.5609628119107727,
+   "homes": 10,
+   "worth": 164168293.17432058
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.238,
+   "unemployment_end": 0.0030000000000000027,
+   "longest_slump": 11,
+   "growth": 1.4752339778185395,
+   "real_wage_growth": 1.2577611522435996,
+   "richest_share": 0.4625499884226194,
+   "homes": 10,
+   "worth": 118585389.57235916
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14500000000000002,
+   "unemployment_end": 0.038000000000000034,
+   "longest_slump": 0,
+   "growth": 1.8344166699748663,
+   "real_wage_growth": 1.7257658754685818,
+   "richest_share": 0.5595897325304103,
+   "homes": 10,
+   "worth": 144688012.36081082
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14400000000000002,
+   "unemployment_end": 0.05358333333333337,
+   "longest_slump": 0,
+   "growth": 2.1594200547347615,
+   "real_wage_growth": 1.9399245721584362,
+   "richest_share": 1.3355791185510346,
+   "homes": 10,
+   "worth": 142159023.4277381
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16300000000000003,
+   "unemployment_end": 0.11566666666666668,
+   "longest_slump": 4,
+   "growth": 1.5408862356187538,
+   "real_wage_growth": 1.2994663851986858,
+   "richest_share": 1.0860209603668547,
+   "homes": 10,
+   "worth": 96807935.46697842
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16600000000000004,
+   "unemployment_end": 0.03083333333333334,
+   "longest_slump": 3,
+   "growth": 1.7257297969956134,
+   "real_wage_growth": 1.657461934193843,
+   "richest_share": 0.667675414728781,
+   "homes": 10,
+   "worth": 127936576.15354948
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.22999999999999998,
+   "unemployment_end": 0.17133333333333342,
+   "longest_slump": 27,
+   "growth": 1.6210345831643866,
+   "real_wage_growth": 1.2866533719830548,
+   "richest_share": 1.868139894060275,
+   "homes": 10,
+   "worth": 110910656.46847826
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17300000000000004,
+   "unemployment_end": 0.12124999999999998,
+   "longest_slump": 3,
+   "growth": 1.6626885489288181,
+   "real_wage_growth": 1.3665079185521671,
+   "richest_share": 0.6416115532914533,
+   "homes": 10,
+   "worth": 135129986.62794426
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.17300000000000004,
+   "unemployment_end": 0.15450000000000003,
+   "longest_slump": 8,
+   "growth": 2.1443273333012702,
+   "real_wage_growth": 1.9292264826329246,
+   "richest_share": 0.8155293434593657,
+   "homes": 10,
+   "worth": 98207390.72246246
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16700000000000004,
+   "unemployment_end": 0.013083333333333344,
+   "longest_slump": 2,
+   "growth": 1.4297081938316631,
+   "real_wage_growth": 1.2192533463692472,
+   "richest_share": 0.6732266685889259,
+   "homes": 10,
+   "worth": 94658055.6104399
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18700000000000006,
+   "unemployment_end": 0.10691666666666666,
+   "longest_slump": 8,
+   "growth": 1.508195879905157,
+   "real_wage_growth": 1.4158477475408047,
+   "richest_share": 1.1659612645588542,
+   "homes": 10,
+   "worth": 61218919.010733336
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.18200000000000005,
+   "unemployment_end": 0.020250000000000018,
+   "longest_slump": 6,
+   "growth": 1.3270841118940575,
+   "real_wage_growth": 1.1209703869977183,
+   "richest_share": 0.7217501376307848,
+   "homes": 10,
+   "worth": 105221714.27717313
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.22099999999999997,
+   "unemployment_end": 0.02075000000000002,
+   "longest_slump": 10,
+   "growth": 1.9538072907092396,
+   "real_wage_growth": 1.79029538906425,
+   "richest_share": 0.5412373352446833,
+   "homes": 10,
+   "worth": 143778339.64388514
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16900000000000004,
+   "unemployment_end": 0.06641666666666668,
+   "longest_slump": 7,
+   "growth": 1.7696453875824552,
+   "real_wage_growth": 1.6388590066141957,
+   "richest_share": 0.6723939401642651,
+   "homes": 10,
+   "worth": 108952012.53164087
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.25,
+   "unemployment_end": 0.05733333333333334,
+   "longest_slump": 17,
+   "growth": 1.4383615463829997,
+   "real_wage_growth": 1.1295377972140854,
+   "richest_share": 1.4463415752683653,
+   "homes": 10,
+   "worth": 76667760.7519802
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.15300000000000002,
+   "unemployment_end": 0.07291666666666662,
+   "longest_slump": 2,
+   "growth": 1.680487836091322,
+   "real_wage_growth": 1.3800394423537803,
+   "richest_share": 0.6036170233957963,
+   "homes": 10,
+   "worth": 85740530.66696166
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.246,
+   "unemployment_end": 0.03841666666666668,
+   "longest_slump": 11,
+   "growth": 1.5108864027998399,
+   "real_wage_growth": 1.351630715329441,
+   "richest_share": 0.6416915926500726,
+   "homes": 10,
+   "worth": 100457883.669375
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.14400000000000002,
+   "unemployment_end": 0.02616666666666669,
+   "longest_slump": 0,
+   "growth": 1.8385826878422638,
+   "real_wage_growth": 1.6694210100009583,
+   "richest_share": 0.6005926718223162,
+   "homes": 10,
+   "worth": 133144323.69369918
+  },
+  {
+   "stable": false,
+   "most_unemployment": 0.20199999999999996,
+   "unemployment_end": 0.09824999999999999,
+   "longest_slump": 15,
+   "growth": 1.7213354025041376,
+   "real_wage_growth": 1.6435519062850041,
+   "richest_share": 0.6147927513646353,
+   "homes": 10,
+   "worth": 125018152.76851852
+  },
+  {
+   "stable": true,
+   "most_unemployment": 0.16000000000000003,
+   "unemployment_end": 0.02716666666666669,
+   "longest_slump": 2,
+   "growth": 2.0644062694260503,
+   "real_wage_growth": 1.934743011498151,
+   "richest_share": 0.43128608757053244,
+   "homes": 10,
+   "worth": 138916016.05655172
+  }
+ ]
+}

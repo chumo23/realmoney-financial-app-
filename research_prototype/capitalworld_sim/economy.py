@@ -228,14 +228,23 @@ class Economy:
         return np.floor(want * GOOD / DAYS).astype(np.int64)
 
     # --- each day -------------------------------------------------------------------
+    def _seller_weights(self):
+        """How likely each household is to go to each seller it knows. None means all are equally likely."""
+        return None
+
     def _trade_day(self, plan):
         p, rng = self.p, self.rng
         left, cash = plan.copy(), self.accounts.households.copy()
         spent, earned = np.zeros(p.households, np.int64), np.zeros(p.firms, np.int64)
         tried = np.zeros((p.households, p.sellers), bool)
         active = rng.permutation(np.flatnonzero(left > 0))
+        weight = self._seller_weights()
         for visit in range(p.sellers):
-            if visit == 0:
+            if weight is not None:
+                # The largest log(u)/weight picks each seller with a chance in proportion to its weight.
+                draw = np.log(rng.random((active.size, p.sellers))) / weight[active]
+                slot = np.where(tried[active], -np.inf, draw).argmax(axis=1)
+            elif visit == 0:
                 slot = rng.integers(0, p.sellers, active.size)
             else:
                 slot = np.where(tried[active], -1.0, rng.random((active.size, p.sellers))).argmax(axis=1)

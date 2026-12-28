@@ -25,6 +25,8 @@ This is the owner's permanent objective (24 December 2026).
 - Never discourage necessary real-life spending. See `docs/simulation/ECONOMIC_RULEBOOK.md`.
 - Use recorded random seeds, and record failed validation tests as well as passed ones.
 
+The playable game is in `game/` (read `game/README.md`). It must never import `finance` or invent a number: every figure comes from the engine.
+
 Architecture: `docs/simulation/SIMULATION_ARCHITECTURE.md`. Equations: `docs/research/MATHEMATICAL_SPECIFICATIONS.md`. References: `docs/research/references.csv`.
 
 ## Toolkit, dependencies and security
@@ -44,4 +46,4 @@ Architecture: `docs/simulation/SIMULATION_ARCHITECTURE.md`. Equations: `docs/res
 
 - First version approved by the owner on 24 December 2026. Code: `finance/`, `finance_web/`, `tests/finance/`. Start with `finance/README.md`.
 - **Never open or read the real records, and never start the app without `--demo` in a development session.** They live in `%LOCALAPPDATA%\CapitalWorld\finance`.
-- The simulation must never import `finance`. The one-way link is built after the engine's last stage.
+- The simulation must never import `finance`. The one-way link (`finance/game_link.py`, `real_inbox/`, `game/link.py`) carries made-up records only until the owner approves real ones.

@@ -48,6 +48,7 @@ FIN-01 and FIN-02 stay `APPROVED` for the prototype until this change of role is
 | PLY-02 | Shares, homes and a business for the player | Same markets and rules as everyone; control premium [DYCZIN04] | Starting a new company | 6 | BUILT |
 | PLY-03 | Score | Time-weighted return on holdings [GIPS20] | Net worth, which reflects real income | 6 | BUILT |
 | PLY-04 | Scenarios | One cause changes, effects follow | Setting results directly, forbidden by the rulebook | 6 | BUILT, sizes hypothetical, "faster ideas" UNVALIDATED |
+| PLY-05 | Customers compare the price of a shop you run | CES demand [HOTTMAN16], for that shop only | Every shop compared, which unsettled the economy | 7 | BUILT |
 
 **Mechanisms still without a chosen rule:** supply chains between firms, imports and exchange rates, population and careers, insurance, and property vacancy.
 
@@ -93,3 +94,4 @@ The table combines source findings with properties that follow from the equation
 | 2026-12-28 | ECO-05 gets an expansion rule for sold-out small shops. Endless slumps no longer occur. Gate still missed on T14 |
 | 2026-12-28 | Stage 6 built, PLY-01 to PLY-04. MKT-03 changed from stage 6 on: investors learn from company records |
 | 2026-12-28 | PLY-01 and PLY-02 changed after the first final run: player money returns to circulation, at most 1% of homes per player. 13 of 14 marks met, gate for stage 7 met |
+| 2026-12-28 | PLY-05 added: customers compare the price of a shop the player runs. 4 of 5 marks met, long stability with a player missed by one world |

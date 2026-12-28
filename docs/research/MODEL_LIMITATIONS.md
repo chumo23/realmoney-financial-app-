@@ -82,7 +82,8 @@
 - **Single shares have more extreme days than real ones**, and the market now explains less of each share's movement. See Y12.
 - **A total loss sets the score to zero for good**, because monthly returns are multiplied. Show the score by year as well.
 - **Homes to let earn about 4% to 4.6% a year here, before inflation, well below shares.** In 16 rich countries homes earned about as much as shares. The model also leaves out upkeep and tax, which would lower the return further. Do not teach that shares beat property from this version.
-- **Charging far more than cost works too well for one shop.** Owners who priced 60% over cost did better than automatic decisions by about 5.6 points a year. Customers here compare few shops.
+- **Shop prices, repaired 28 December 2026 (PLY-05).** Prices 60% over cost used to beat automatic decisions by about 5.6 points a year. Customers now compare the price of a shop you run, and such prices no longer win. Only shops run by the player are compared in this way, because comparing every shop unsettled the economy.
+- **A player with a shop may make long worlds slightly less steady.** 31 of 40 worlds stayed stable over 85 years, against 34 without a player. The mark allowed 2 fewer. Part of this is luck.
 - **Home loans almost never fail for the player**, because a payment that real bills made impossible is put off for free. This protects real spending but softens the lesson about debt. Show the money owed clearly.
 - **A very rich player disturbs the economy.** Buying RM2.2 million of homes with cash lowers output by about 3% over five years. The rule that returns the player's money to circulation is our own, and its speed is hypothetical.
 - **One player can own only about 10 homes.** This is a game rule that keeps the economy stable, not a finding about property.

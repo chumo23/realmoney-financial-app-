@@ -27,6 +27,7 @@ class PlayerParams(GrowthParams):
     recycle_months: float = 12.0      # ADAPTED: time over which money paid to the player returns to circulation; 0 switches it off
     learn_companies: bool = True      # investors learn which profit gaps last and which companies fail
     listing_months: int = 12          # ADAPTED: a company that replaces a failed one is listed after a year of its own accounts
+    price_choice: float = 3.65        # Hottman, Redding and Weinstein (2016): average elasticity of substitution between firms, 12 product groups
 
 
 @dataclass
@@ -192,6 +193,19 @@ class PlayerEconomy(GrowingEconomy):
             if b.staff is not None:
                 room = (staff[f] + 1) * self.place[f] <= self.machines[f]
                 self.vacancy[f], self.dismiss[f] = staff[f] < b.staff and room, staff[f] > b.staff
+
+    def _seller_weights(self):
+        """ADAPTED: customers compare a shop that the player runs with the other shops they know, by the CES demand rule.
+
+        The other shops set prices by a rule that keeps them near cost, so their customers still choose at random. The player
+        can ask any price, and without this rule customers would hardly notice a very high one."""
+        if not self.joined or not self.businesses or not self.p.price_choice:
+            return None
+        ask = self.price[self.sellers].astype(float)
+        run = np.isin(self.sellers, list(self.businesses))
+        others = np.where(run, 0, ask).sum(axis=1) / np.maximum((~run).sum(axis=1), 1)
+        usual = np.where(others > 0, others, ask.mean(axis=1))[:, None]
+        return np.where(run, (usual / ask) ** self.p.price_choice, 1.0)
 
     def _owner_orders(self, want):
         if self.joined:
@@ -385,13 +399,15 @@ class PlayerEconomy(GrowingEconomy):
         self.scenarios = [x for x in self.scenarios if x[0] > self.month]
         self.check_player()
 
-    def check_player(self):
-        """The player's ledger, the economy's books and the money that crossed between them must agree exactly."""
+    def check_player(self, valued=True):
+        """The player's ledger, the economy's books and the money that crossed between them must agree exactly.
+
+        Between month ends a new purchase stands at what was paid, so its market value is checked at the month end only."""
         b, sent = self.ledger.balances, -self.ledger.balances["real_world"]
         ok = (sum(b.values()) == 0 and b["cash"] >= 0 and b["sync_owed"] <= 0 and not (b["cash"] and b["sync_owed"])
               and b["cash"] + b["sync_owed"] == sent - self.injected - self.share_money
               and -b["home_loans"] == int(self.accounts.mortgages[self.homes_held()].sum())
-              and (b["shares"], b["homes"]) == self.assets())
+              and (not valued or (b["shares"], b["homes"]) == self.assets()))
         if not ok:
             raise ArithmeticError("the player's ledger does not match the economy")
 

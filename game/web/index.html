@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapitalWorld</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div id="app">
+<nav class="rail" aria-label="Virtual economy"></nav>
+<main>
+<header class="top">
+<h1 id="clock">CapitalWorld</h1>
+<span class="mark virtual">Virtual money</span>
+<button id="link" class="quiet">From real life</button>
+<button id="menu" class="quiet">Your game</button>
+<button id="year" class="quiet">Skip a year</button>
+<button id="play" class="main go">Play one month</button>
+</header>
+<p id="note" class="summary"></p>
+<div id="view" tabindex="-1"><p>Opening your game…</p></div>
+</main>
+</div>
+<dialog id="box" aria-labelledby="box-title"></dialog>
+<p id="message" class="message" role="status"></p>
+<script src="game.js"></script>
+</body>
+</html>

@@ -15,6 +15,7 @@ import uvicorn
 from finance.api import create_app
 from finance.demo import fill
 from finance.errors import UserError
+from finance.game_link import GameLink, PracticeKeyStore
 from finance.phone import Phone
 from finance.store import MemoryKeyStore, Store, WindowsKeyStore, set_aside
 
@@ -40,7 +41,7 @@ def in_use(port: int) -> bool:
         return s.connect_ex(("127.0.0.1", port)) == 0
 
 
-def serve(store: Store, token: str, port: int, open_browser: bool) -> None:
+def serve(store: Store, token: str, port: int, open_browser: bool, game: GameLink | None = None) -> None:
     url = f"http://127.0.0.1:{port}/#token={token}"
     if open_browser:
         threading.Timer(1.0, webbrowser.open, [url]).start()
@@ -49,7 +50,9 @@ def serve(store: Store, token: str, port: int, open_browser: bool) -> None:
         print(url, flush=True)
     phone = Phone(store, port=port + 1)
     phone.open_if_paired()
-    uvicorn.run(create_app(store, token, port, WEB, phone=phone), host="127.0.0.1", port=port, access_log=False,
+    if game:
+        game.push()
+    uvicorn.run(create_app(store, token, port, WEB, phone=phone, game=game), host="127.0.0.1", port=port, access_log=False,
                 log_level="warning", server_header=False)
 
 
@@ -57,6 +60,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(prog="finance")
     parser.add_argument("--demo", action="store_true", help="made-up data in a temporary folder")
     parser.add_argument("--empty", action="store_true", help="with --demo, start with no data")
+    parser.add_argument("--link-folder", type=Path, help="with --demo, where to put the copy for the game")
     parser.add_argument("--recover", action="store_true", help="set unreadable records aside and start empty")
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--port", type=int, default=PORT)
@@ -69,7 +73,8 @@ def main() -> None:
             store = Store(Path(folder), MemoryKeyStore())
             if not args.empty:
                 fill(store)
-            serve(store, token, args.port, not args.no_browser)
+            inbox = args.link_folder or Path(folder) / "link"
+            serve(store, token, args.port, not args.no_browser, GameLink(store, inbox, PracticeKeyStore(inbox)))
         return
 
     import keyring
@@ -87,6 +92,7 @@ def main() -> None:
             set_aside(real_folder())
         else:
             raise UserError("Your records open normally, so there is nothing to recover.")
+    # Real records have no GameLink until chumo approves connecting them.
     store = Store(real_folder(), WindowsKeyStore())
     keyring.set_password(WindowsKeyStore.service, SESSION, token)
     try:

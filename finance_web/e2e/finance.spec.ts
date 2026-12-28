@@ -287,6 +287,41 @@ test("a bill can be planned, recorded, skipped and stopped, and a goal follows s
 	expect(problems).toEqual([]);
 });
 
+test("the game gets a bare copy only while sharing is on", async ({ page }) => {
+	const problems = await start(page, 5323);
+	await page.getByRole("link", { name: "Settings", exact: true }).click();
+	const card = page.locator("section", {
+		has: page.getByRole("heading", { name: "Virtual economy" }),
+	});
+	await card.getByText("See what the game would get").click();
+	await expect(card.locator("tbody tr").first()).toBeVisible();
+	await expect(card).not.toContainText("Groceries");
+	await accessible(page);
+	await fits(page, "Virtual economy");
+	const count = async () =>
+		Number(
+			/\((\d+) entr/.exec(
+				(await card.locator("summary").textContent()) ?? "",
+			)?.[1],
+		);
+	const thisMonth = await count();
+	await card.getByLabel("Share entries from").fill("2026-01-01");
+	await expect.poll(count).toBeGreaterThan(thisMonth);
+	if (process.env.SHOTS)
+		await card.screenshot({ path: `${process.env.SHOTS}/Link-off.png` });
+	await card.getByRole("button", { name: "Share with the game" }).click();
+	await expect(card).toContainText("from 1 Jan 2026 on");
+	await accessible(page);
+	if (process.env.SHOTS)
+		await card.screenshot({ path: `${process.env.SHOTS}/Link-on.png` });
+	await card.getByRole("button", { name: "Stop sharing" }).click();
+	await expect(
+		card.getByRole("button", { name: "Share with the game" }),
+	).toBeVisible();
+	await expect(card.getByLabel("Share entries from")).toHaveCount(0);
+	expect(problems).toEqual([]);
+});
+
 for (const [width, port] of [
 	[1280, 5322],
 	[390, 5325],

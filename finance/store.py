@@ -89,6 +89,7 @@ class Store:
         self.older = folder / "ledger-before-upgrade.db"
         self._keys = keys
         self._lock = threading.RLock()
+        self.on_change: Callable[[], None] = lambda: None  # told after every saved change
         folder.mkdir(parents=True, exist_ok=True)
         if not self.path.exists():
             self._create()
@@ -178,6 +179,7 @@ class Store:
                 if con.in_transaction:
                     con.execute("ROLLBACK")
                 raise
+        self.on_change()
 
     def backup(self, target: Path, passphrase: str) -> None:
         if len(passphrase) < MIN_PASSPHRASE:
@@ -251,6 +253,7 @@ class Store:
                 raise UserError(problem) from None
             os.replace(self.path, self.previous)
             os.replace(new, self.path)
+        self.on_change()
 
     def erase(self) -> None:
         """Delete every record and change the key, so any leftover copy on this PC is unreadable."""

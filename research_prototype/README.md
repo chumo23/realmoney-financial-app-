@@ -1,6 +1,6 @@
 # CapitalWorld research prototype
 
-Reference version of the eight stock and portfolio models, and stages 1 to 6 of the virtual economy. Research code, not the app engine.
+Reference version of the eight stock and portfolio models, and stages 1 to 6 of the virtual economy, with the shop price rule that the game added (`run_shop_prices.py`). Research code, not the app engine.
 
 **Every parameter in the tests is a made-up test value. Nothing here is fitted to a real market, and no output is a forecast.**
 

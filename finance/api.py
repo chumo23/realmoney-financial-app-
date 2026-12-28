@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from finance import ledger, merge, plans, records, reports
 from finance.errors import UserError
+from finance.game_link import GameLink
 from finance.phone import Phone
 from finance.store import Store
 
@@ -135,6 +136,10 @@ class Decision(Body):
     allow: bool
 
 
+class Share(Body):
+    start: str
+
+
 class Passphrase(Body):
     passphrase: Annotated[str, StringConstraints(max_length=1000)]
 
@@ -145,7 +150,7 @@ class Erase(Body):
 
 def create_app(
     store: Store, token: str, port: int, web: Path | None = None, today: Callable[[], date] = date.today,
-    phone: Phone | None = None,
+    phone: Phone | None = None, game: GameLink | None = None,
 ) -> FastAPI:
     link = phone or Phone(store)
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
@@ -346,6 +351,24 @@ def create_app(
     def remove_phone() -> None:
         link.remove()
 
+    @app.get("/api/game")
+    def game_status(start: str = "") -> dict[str, Any] | None:
+        """Nothing when this copy of the app has no link."""
+        return game.status(start or today().replace(day=1).isoformat()) if game else None
+
+    @app.put("/api/game")
+    def share(body: Share) -> None:
+        if game is None:
+            raise UserError("The virtual economy is not available here.", 404)
+        with link.lock:
+            game.turn_on(body.start, today())
+
+    @app.delete("/api/game")
+    def stop_sharing() -> None:
+        if game:
+            with link.lock:
+                game.turn_off()
+
     @app.post("/api/backup")
     def backup(body: Passphrase) -> Response:
         with tempfile.TemporaryDirectory(dir=store.folder) as folder:
@@ -384,6 +407,8 @@ def create_app(
     def erase(_: Erase) -> None:
         with link.lock:
             store.erase()
+            if game:
+                game.forget()
         link.cancel()
 
     if web is not None:

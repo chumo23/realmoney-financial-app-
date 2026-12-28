@@ -127,7 +127,7 @@ Each stage starts with full specifications and ends with a test report for your 
 | 5 (built 26 Dec 2026, endless slumps repaired 28 Dec. Gate missed: 89 of 100 long worlds stable, 95 needed) | Several banks, contagion, innovation | Rare but wide failures. Long-run growth |
 | 6 (built 28 Dec 2026. 13 of 14 marks and the gate met; long stability 86 of 100, 95 wanted) | You: portfolio, property, running a business, one-way sync, scenarios | Your real spending never affects your score. Your choices matter, without a guaranteed winning strategy |
 
-Graphics and the app interface follow once the economy is stable.
+| 7 (built 28 Dec 2026, screens and own pace approved by chumo) | The playable game in `game/`: a local service and the approved screens. Made-up pay and bills. It can read practice records from the finance app; real records are not connected | Every action balances and is saved, tests never change the game, copies never show the player's future |
 
 ## Modes
 | Mode | State |

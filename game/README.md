@@ -26,7 +26,7 @@ It needs `research_prototype/` beside it and the approved packages NumPy, SciPy,
 ## Rules worth knowing
 - Every number comes from the engine. The screens repeat its order rule only to show a cost before you agree.
 - Made-up pay and bills enter through `World._payday` and `World._real`, as `RealEvent`, at the start of each virtual month. A world made with shared records has no `_payday`. The choice is fixed when the world is made.
-- `--stop-with-input` ends the game when the program that started it ends.
+- `--stop-with PORT` ends the game when the program that started it ends. Never wait for standard input in a thread: on Windows that blocks SciPy from loading, and a new world hangs.
 - An action happens in full or not at all. After any error the last saved game is loaded.
 - Each action carries the number of the screen it was decided on. An old screen is refused.
 - Copies for tests get new luck. With the game's own luck they would show the player's future.

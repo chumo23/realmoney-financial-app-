@@ -19,11 +19,14 @@ from game.server import create_app  # noqa: E402
 PORT = 5220
 
 
-def stop_with_input(table):
-    """The finance app holds this program's input open. When that closes, for whatever reason, the game ends too."""
+def stop_with(port, table):
+    """The finance app holds a connection open. When it closes, for whatever reason, the game ends too.
+
+    Not standard input: on Windows, a thread that waits for input blocks SciPy from loading."""
     try:
-        sys.stdin.read()
-    except (OSError, ValueError):
+        with socket.create_connection(("127.0.0.1", port)) as s:
+            s.recv(1)
+    except OSError:
         pass
     table.stopped = True                                 # a running test ends after the copy in progress
     with table.lock:                                     # never in the middle of a save
@@ -39,7 +42,7 @@ def main():
     parser.add_argument("--practice-link", metavar="FOLDER", help="take made-up records from the finance app's --demo --link-folder")
     parser.add_argument("--link", action="store_true", help="take the records that the finance app shares, if the owner has turned sharing on")
     parser.add_argument("--shown-by", metavar="ORIGIN", help="the one page that may show the game in a frame")
-    parser.add_argument("--stop-with-input", action="store_true", help="stop when the program that started the game ends")
+    parser.add_argument("--stop-with", type=int, metavar="PORT", help="stop when the program listening on this port ends")
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     with socket.socket() as s:
@@ -55,8 +58,8 @@ def main():
     else:
         threading.Timer(1.0, webbrowser.open, [url]).start()
         print("CapitalWorld is open in your browser. Close this window to stop it. Your game is saved after every action.", flush=True)
-    if args.stop_with_input:
-        threading.Thread(target=stop_with_input, args=(app.state.table,), daemon=True).start()
+    if args.stop_with:
+        threading.Thread(target=stop_with, args=(args.stop_with, app.state.table), daemon=True).start()
     uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False, log_level="warning", server_header=False)
 
 

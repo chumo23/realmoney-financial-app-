@@ -1,7 +1,7 @@
 """One app out of two programs: the window, and the game that runs beside the records.
 
 The game is a separate process with its own files and key. It gets nothing from here but a port and the address
-of the page that may show it. When this process ends, however it ends, the game's input closes and it stops too.
+of the page that may show it. The game holds a connection to this process. When this one ends, however it ends, that closes and the game stops.
 """
 
 import asyncio
@@ -32,10 +32,11 @@ class Game:
     def __init__(self, shown_by: str, *options: str):
         self.port = free_port()
         self.origin = f"http://127.0.0.1:{self.port}"
-        self.command = [sys.executable, "-m", "game", "--no-browser", "--stop-with-input", "--port", str(self.port),
-                        "--shown-by", shown_by, *options]
+        self.command = [sys.executable, "-m", "game", "--no-browser", "--port", str(self.port), "--shown-by", shown_by,
+                        *options]
         self.url: str | None = None
         self.process: subprocess.Popen[str] | None = None
+        self.line: socket.socket | None = None
         self.lock = threading.Lock()
 
     @staticmethod
@@ -47,8 +48,11 @@ class Game:
             if self.process and self.process.poll() is None:
                 return
             self.url = None
+            self._hang_up()
+            self.line = socket.create_server(("127.0.0.1", 0))  # the game's connection waits here, never accepted
+            stop_with = ["--stop-with", str(self.line.getsockname()[1])]
             self.process = subprocess.Popen(  # nosec B603
-                self.command, cwd=PROJECT, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                [*self.command, *stop_with], cwd=PROJECT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                 stderr=subprocess.DEVNULL, text=True, creationflags=HIDDEN,
             )
             threading.Thread(target=self._wait_for_address, args=(self.process,), daemon=True).start()
@@ -62,10 +66,15 @@ class Game:
         running = self.process is not None and self.process.poll() is None
         return {"running": running, "url": self.url if running else None}
 
+    def _hang_up(self) -> None:
+        if self.line:
+            self.line.close()
+            self.line = None
+
     def stop(self) -> None:
         with self.lock:
-            if self.process and self.process.stdin:
-                self.process.stdin.close()
+            self._hang_up()
+            if self.process:
                 try:
                     self.process.wait(10)
                 except subprocess.TimeoutExpired:

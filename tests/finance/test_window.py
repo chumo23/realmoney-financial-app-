@@ -1,6 +1,7 @@
 """One app out of two programs: they start together, and stop when the last window closes."""
 
 import http.client
+import json
 import socket
 import subprocess
 import sys
@@ -70,6 +71,33 @@ def test_the_game_starts_can_be_framed_by_one_page_and_stops(game):
     assert process.poll() == 0 and not answers(game.port)
     game.start()
     assert until(lambda: game.status()["url"])
+
+
+def test_a_world_and_a_what_if_test_finish_in_the_apps_own_game(game):
+    """On Windows, the way the game waited for the app's end once stopped both."""
+    game.start()
+    assert until(lambda: game.status()["url"]) and until(lambda: answers(game.port))
+    headers = {"X-Session-Token": game.url.split("token=")[1], "Content-Type": "application/json"}
+
+    def ask(path, body=None):
+        con = http.client.HTTPConnection("127.0.0.1", game.port, timeout=60)
+        con.request("GET" if body is None else "POST", f"/api/{path}", body and json.dumps(body), headers)
+        answer = con.getresponse()
+        assert answer.status == 200
+        found = json.loads(answer.read())
+        con.close()
+        return found
+
+    ask("new", {"seed": 5})
+    assert until(lambda: ask("progress")["making"] is None, 120)
+    state = ask("game")
+    assert state["game"] and not state["failure"]
+    ask("test", {"revision": state["game"]["revision"], "kind": "cause", "cause": "supply loss"})
+    assert until(lambda: ask("progress")["testing"] is None, 180)
+    assert not ask("progress")["failure"]
+    ask("test", {"revision": state["game"]["revision"], "kind": "cause", "cause": "bank loss"})
+    game.stop()  # in the middle of a test
+    assert not answers(game.port)
 
 
 def test_the_game_ends_when_the_app_is_killed(tmp_path):

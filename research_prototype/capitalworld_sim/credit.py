@@ -259,7 +259,7 @@ class CreditEconomy(Economy):
         else:
             gap = (self.used + self._room_to_grow()) / p.target_use * dear - self.machines
             want = np.where(moves, p.adjust * gap + p.wear / p.invest_chance * self.used, 0)
-        want = np.maximum(want, 0).astype(np.int64)
+        want = self._owner_orders(np.maximum(want, 0)).astype(np.int64)
         orders = np.zeros(p.firms, np.int64)
         self.invested = 0
         if want.any():
@@ -320,8 +320,10 @@ class CreditEconomy(Economy):
         # Owners receive all spare cash, as in stage 1, unless that would leave the firm too indebted.
         safe = np.floor(self._worth() - p.min_worth / (1 - p.min_worth) * books.loans).astype(np.int64)
         dividend = np.maximum(0, np.minimum(books.firms - keep, safe))
-        share = self._to_owners(int(dividend.sum()))
-        books.post("profits", share, -dividend)
+        dividend = self._owner_payout(dividend)
+        outside = self._outside_dividend(dividend)
+        share = self._to_owners(int(dividend.sum()) - outside)
+        books.post("profits", share, -dividend, issued=-outside)
         self.dividend = dividend
         share = share + self._research_pay()
         extra = self.bank_surplus()
@@ -368,6 +370,16 @@ class CreditEconomy(Economy):
 
     def _room_to_grow(self):
         """Machines for new work places that a shop wants beyond those in use. None before stage 5."""
+        return 0
+
+    # Places where stage 6 lets the player act. They change nothing before it.
+    def _owner_orders(self, want):
+        return want
+
+    def _owner_payout(self, dividend):
+        return dividend
+
+    def _outside_dividend(self, dividend):
         return 0
 
     def trend_level(self):

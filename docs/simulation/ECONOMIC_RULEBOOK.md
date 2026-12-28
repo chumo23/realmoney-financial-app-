@@ -43,10 +43,12 @@ Each real event carries a unique ID and version, so receiving it twice has no ef
 3. Later real income clears it first.
 4. New virtual purchases wait until it is cleared.
 
+5. A home loan payment that you cannot make because of real bills is put off without interest and joins the money owed (`GAMEPLAY`). Without this, a large bill could cost you a virtual home.
+
 This can never read as "you should not have paid that bill".
 
 ## 3. Necessary spending is never discouraged
-- The investment score uses time-weighted returns (PRT-01), which real deposits and spending do not change.
+- The investment score uses time-weighted returns on what you hold (PLY-03), which real deposits and spending do not change. Cash is left out.
 - No streak, badge, ranking or message may reward spending less on food, housing, health, transport to work, education, insurance, debt payments or family support.
 - Virtual net worth is not used for ranking, because it mostly reflects real income.
 
@@ -55,7 +57,11 @@ This can never read as "you should not have paid that bill".
 - No signal predicts the market.
 - Every trade pays dated, itemised costs.
 - Interest, dividends and fees are posted when due.
-- Leverage and short selling are off until their rules are researched.
+- Borrowing to buy shares and short selling are off until their rules are researched. Home loans follow the landlords' rule of stage 4.
+- A company that replaces a failed one can be bought after a year of its own accounts.
+- Control of a company costs a premium over the share price. The owner decides price, pay, staff, machines and payout, and can lose the stake but nothing more.
+- One player can own at most 1% of all homes, about 10 here (`GAMEPLAY`).
+- Money paid to you returns to circulation over a year, so a rich player does not drain the economy (`ADAPTED`). Your own cash is not affected.
 
 ## 5. Scenario rules
 - No scenario needs real market data.

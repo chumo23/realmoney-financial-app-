@@ -1,6 +1,6 @@
 # Simulation architecture
 
-**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1. Stage 2 was approved later the same day, stage 3 on 25 December 2026 and stages 4 and 5 on 26 December 2026.** Stage 6 needs its own approval. Replaces v0.2, which was approved the same day for a narrower goal.
+**v1.0, approved by chumo on 24 December 2026, with the go-ahead for stage 1. Stage 2 was approved later the same day, stage 3 on 25 December 2026 and stages 4 and 5 on 26 December 2026.** Stage 6 was approved on 28 December 2026. Stage 7 needs its own approval. Replaces v0.2, which was approved the same day for a narrower goal.
 
 ## Objective
 > CapitalWorld's simulation is an independent artificial economy governed by research-backed real-world economic principles, not a replica or forecasting system of the actual stock market.
@@ -87,7 +87,7 @@ Westerhoff [WESTER12] finds that linking shares and the economy tends to destabi
 | Virtual quarter | Company reports, central bank decision |
 
 ## Your money
-Real income and expenses arrive through an **outside account**, shown as its own line in the accounts. This stops them being confused with money made in the economy. Large amounts could push up virtual prices, so the scale between your money and the economy must be tested. Nothing travels back.
+Real income and expenses arrive through an **outside account**, shown as its own line in the accounts. This stops them being confused with money made in the economy. RM3,000 equals the average monthly pay in the economy when you join. Money enters the economy only when you buy something, so a player who buys nothing changes nothing. Bills above your cash are owed without interest and never force a sale. Nothing travels back.
 
 ## Accounting rules
 - Every payment has a payer and a receiver, and every loan is someone's asset.
@@ -125,7 +125,7 @@ Each stage starts with full specifications and ends with a test report for your 
 | 3 (built 25 Dec 2026, gate met) | Share market built on company accounts | Prices follow company value loosely. Heavy tails and lasting turbulence. No free money |
 | 4 (built and repaired 26 Dec 2026, gate met) | Homes, rent and mortgages | Prices respond to supply, lending and rates. Cycles fade when price expectations are switched off |
 | 5 (built 26 Dec 2026, endless slumps repaired 28 Dec. Gate missed: 89 of 100 long worlds stable, 95 needed) | Several banks, contagion, innovation | Rare but wide failures. Long-run growth |
-| 6 | You: portfolio, property, running a business, one-way sync, scenarios | Your real spending never affects your score. Your choices matter, without a guaranteed winning strategy |
+| 6 (built 28 Dec 2026. 13 of 14 marks and the gate met; long stability 86 of 100, 95 wanted) | You: portfolio, property, running a business, one-way sync, scenarios | Your real spending never affects your score. Your choices matter, without a guaranteed winning strategy |
 
 Graphics and the app interface follow once the economy is stable.
 

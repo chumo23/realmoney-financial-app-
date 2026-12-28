@@ -111,8 +111,8 @@ class BankBooks(HomeAccounts):
             v = np.sign(equity) * split(abs(equity), np.abs(self.by))
         self._credit(name, equity, v)
 
-    def home(self, name, cash=0, savings=0, mortgages=0, equity=0):
-        super().home(name, cash, savings, mortgages, equity)
+    def home(self, name, cash=0, savings=0, mortgages=0, equity=0, issued=0):
+        super().home(name, cash, savings, mortgages, equity, issued)
         if not equity:
             return
         if name == "mortgage payments":
@@ -122,7 +122,7 @@ class BankBooks(HomeAccounts):
         elif name == "home sale":
             v = np.zeros(self.count, np.int64)
             v[self.of_home[self.home_sold]] = equity
-        elif name == "bank closing":
+        elif name in ("bank closing", "player home loan"):
             v = self.due
         else:
             v = np.sign(equity) * split(abs(equity), np.abs(self.by))

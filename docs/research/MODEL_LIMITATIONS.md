@@ -75,10 +75,26 @@
 - No bank runs, no fire sales, no loans to share investors, and no foreign banks.
 - Home price momentum changes with the length of the test: 0.23 over 40 years, 0.18 over 85 and 0.15 over 150. The mark is 0.2 or more.
 
+## Found by stage 6, you as the player
+- **The market index of stages 3 to 5 was too high.** It counted the jump in shares of companies that had just replaced a failed one, which nobody could have bought fairly. Stage 6 uses an index of listed companies only. Results of those stages that compare strategies with the index are not reliable.
+- **How investors value companies changed.** They now learn from company records. The learning rule is our own and UNVALIDATED. It reached its form after twelve versions on practice worlds.
+- **An equal split beats the market weighted by size** by about 3 points a year here, in about 80% of worlds. Real studies also find such a gap, but we have not compared the size. Do not present it as advice.
+- **Single shares have more extreme days than real ones**, and the market now explains less of each share's movement. See Y12.
+- **A total loss sets the score to zero for good**, because monthly returns are multiplied. Show the score by year as well.
+- **Homes to let earn about 4% to 4.6% a year here, before inflation, well below shares.** In 16 rich countries homes earned about as much as shares. The model also leaves out upkeep and tax, which would lower the return further. Do not teach that shares beat property from this version.
+- **Charging far more than cost works too well for one shop.** Owners who priced 60% over cost did better than automatic decisions by about 5.6 points a year. Customers here compare few shops.
+- **Home loans almost never fail for the player**, because a payment that real bills made impossible is put off for free. This protects real spending but softens the lesson about debt. Show the money owed clearly.
+- **A very rich player disturbs the economy.** Buying RM2.2 million of homes with cash lowers output by about 3% over five years. The rule that returns the player's money to circulation is our own, and its speed is hypothetical.
+- **One player can own only about 10 homes.** This is a game rule that keeps the economy stable, not a finding about property.
+- **A supply loss lowers unemployment a little**, because shops need more workers to make the same goods. Real supply shocks often do the opposite. Do not teach this.
+- **Scenario sizes are hypothetical.** Only their direction was tested.
+- Idle virtual cash earns no interest. There are no taxes, funds or pensions for the player.
+- The link to the real finance app is not connected. Only invented events were used.
+
 ## State of the research
 - The review is targeted and used web search, so relevant papers may be missing.
-- 81 of 99 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
-- 59 were read in text or substantial extract, through an automated page reader. 25 were read as an abstract or record page. 15 were read only through another source, only located, or are still to be looked up.
+- 92 of 124 references were matched to a Crossref or OpenAlex record. The rest are mostly working papers, theses and institutional pages without one.
+- 71 were read in text or substantial extract, through an automated page reader. 38 were read as an abstract or record page. 15 were read only through another source, only located, or are still to be looked up.
 - Several Malaysian papers could not be opened.
 
 ## Mechanisms marked UNVALIDATED

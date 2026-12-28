@@ -1344,3 +1344,129 @@ wanted machines = (machines in use + one work place if sold out and full) / 0.85
 - **Government, tested and switched off:** a debt-financed payment to every household when the policy rate is at zero and unemployment is above 10% (`support`, in average pay). Evidence is mixed: [MIYAMOTO18] find larger effects of public spending at the zero bound in Japan, [RAMZUB18] do not in long US data.
 - With several banks and research switched off, every stage 4 result is unchanged.
 
+
+# Stage 6: you as the player
+
+Code: `capitalworld_sim/player.py`, `ledger.py`, and the investors' rules in `equity.py`. Tests: `tests/test_player.py`, `run_stage6.py`.
+
+## PLY-01 The player's account and one-way link
+
+**Simulation purpose.** Let copies of real income and bills change virtual cash, and nothing else.
+
+**Original research.** None needed. This is ACCOUNTING, with three GAMEPLAY choices marked below.
+
+**Equations.**
+```
+unit             u = average monthly pay in the economy when you join / RM3,000          (GAMEPLAY, fixed afterwards)
+virtual cash     cash + owed = u · (real income − real bills) − money put into the economy + money received
+low cash         bills above the cash at hand become "owed": no interest, no penalty, no forced sale. Later money clears it first
+put off          d = min(payment due − cash, max(cash − owed + all real bills so far, 0))      (GAMEPLAY)
+circulation      g = money the player took out − money put in − money already returned;  g / 12 a month goes to all households equally,
+                 or, if negative, is taken from deposits in proportion, at most 10% a month                (ADAPTED)
+```
+`d` is the part of a home loan payment that you could have made if no real bill had ever arrived. It is paid for you and joins the money owed, so loans, homes and scores are the same with and without the bill.
+
+**Variables.** All money is whole units of the economy's currency. One real sen is `u` units.
+
+**Parameters and units.** RM3,000 a month as the reference pay: GAMEPLAY and hypothetical, not an estimate of Malaysian pay. It sets how far your money goes.
+
+**Estimation and data.** None. Tests use invented events only. Real records were never read.
+
+**Initial and boundary conditions.** You join after shares, homes and banks have opened. Cash is never negative. While money is owed, new purchases wait.
+
+**Assumptions.** Money enters the economy only when you buy, and leaves when you are paid. Idle virtual cash earns no interest.
+
+**What an event must carry.** ID, version, kind, amount in sen, refund reference, settled or not. The receiving side does not need the category or a description.
+
+**Why money returns to circulation.** Rent and dividends paid to a player who never spends them drained the economy: in the first final run, 39 of 40 worlds of 85 years fell into mass unemployment. The rule stands for a state that borrows idle savings and spends them. The speed, 12 months, is hypothetical. It never changes the player's own cash.
+
+**Known limitations.** Late payment is free for amounts put off because of real bills. A home loan can therefore not fail for a player with large real bills, even if they borrowed too much.
+
+**Complexity.** One pass over past events when cash is short.
+
+**Alternatives considered.** Excusing missed payments for 12 months after a bill: failed in practice, because large bills took longer to clear. Adding unpaid interest to the loan: changed the economy slightly, so scores differed.
+
+**Pseudocode.** ```
+event arrives: skip if pending or an old version; undo the earlier version; add the new amount; note any shortfall as owed
+```
+
+**Tests required.** Y1 to Y4.
+
+## PLY-02 Trading shares, owning homes, running a business
+
+**Simulation purpose.** Give the player the same markets as everyone else.
+
+**Original research.** Control premium: Dyck and Zingales (2004) [DYCZIN04]. Price effect of orders: MKT-02. Home loans: HOU-02.
+
+**Equations.**
+```
+share order      price effect m = 5 · shares traded / shares in the company · strain of the dealer        (as MKT-02)
+                 paid = number · price · exp(m / 2),  fee = 0.5% of the value                              (fee UNCALIBRATED)
+control          just over half the shares, at the market price · 1.14                                     (PUBLISHED average)
+home             price = max(asking price, usual price of its quality);  loan ≤ the landlords' limit        (ADAPTED)
+                 at most 1% of all homes, about 10 here                                                     (GAMEPLAY)
+business         price = your markup · unit cost;  pay = your level · average pay;  staff, machines and payout as you set them
+```
+Any decision you leave open follows the rule every other shop uses. An owner with half the shares or less loses control. If the company fails, the stake is lost and nothing else.
+
+**Parameters and units.** PUBLISHED: 14%, the mean of 412 control sales in 39 countries, range −4% to 65%. `UNCALIBRATED`: 0.5% trading cost. A company that replaces a failed one can be bought after 12 months of its own accounts (ADAPTED).
+
+**Assumptions.** The player's orders fill at once if the dealer has the shares. No short selling and no loans to buy shares.
+
+**Empirical evidence.** Owners of private companies do not earn more than holders of public shares, although their wealth is concentrated [MOSVIS02]. So a business should not be an easy win.
+
+**Known limitations.** Homes have no upkeep, tax or agent fee, so letting looks better than it should, all else equal. Net returns on homes in 16 rich countries were about 7% a year after inflation [JORDA17]. You cannot start a company from nothing.
+
+**Alternatives considered.** Buying a whole company; starting a new shop. Both need rules for raising money that the economy does not have yet.
+
+**Pseudocode.** ```
+your orders → month runs → dividends, rent and loan payments → holdings revalued → books checked to the last unit
+```
+
+**Tests required.** Y2, Y5 to Y9, Y11.
+
+## PLY-03 The score
+
+**Simulation purpose.** Judge investment choices, not real income or spending.
+
+**Original research.** Time-weighted return as in the Global Investment Performance Standards [GIPS20], already used in PRT-01.
+
+**Equations.**
+```
+month's return   r = (dividends + rent + price changes − trading costs) / (value of holdings at the start + purchases)
+score            Π(1 + r) − 1, shown next to the whole listed market and an equal split of all shares
+```
+Cash is left out, so pay and bills cannot move the score. The cost of loans is shown as its own line.
+
+**Known limitations.** The score ignores how much was invested, so a tiny holding can score well. Show the amount beside it. It leaves out loan costs, so borrowing never improves the score. Virtual net worth is shown but never ranked.
+
+**Tests required.** Y3.
+
+## PLY-04 Scenarios
+
+**Simulation purpose.** Change one cause and let prices, jobs and output follow.
+
+| Scenario | The cause that changes | Standard size, all hypothetical |
+|---|---|---|
+| Dearer money | Central bank rate, which then follows its rule again | +2 points |
+| Supply loss | Output per worker | −10% for 24 months |
+| Bank loss | Capital of the largest bank, plus part of its assets | all capital and 10% of assets |
+| Wary investors | Return that investors ask for | +2 points for 24 months |
+| Money handed out | Deposits of all households | +10% |
+| Faster ideas | Success rate of research | 3 times for 24 months. **UNVALIDATED** as a picture of a real breakthrough |
+
+**Tests required.** Y10, and that every account still balances.
+
+## Change to MKT-03: investors learn from company records
+
+**Why.** Practice players who bought the cheapest shares won in every world. Investors let all profit differences fade at one speed and judged the risk of failure from debt alone.
+
+**Rule (ADAPTED).** Once a year investors look at 15 years of accounts and learn, by weighted least squares, how much of a company's profit gap to the average is left within a year (`n`) and four to five years on (`l`), from its last month, quarter, year and up to five years. By logistic regression they learn the chance of failure within a year (`q`) and in later years (`q'`).
+```
+value = average profit · [ (1 + l) / (r + q') + (n − l) / (1 + r + q' − persistence) ] · (1 − max(q − q', 0))
+```
+`r` is the real rate less expected growth plus the risk premium. Each month they move only part of the way to a new estimate. The part is the one that would have come closest to their estimates a year later. The level of the whole market follows at once.
+
+**Evidence.** Fama and French (2000) [FAMFRE00] find that profitability returns to the average by about 38% a year. The learning rule itself is our own and **UNVALIDATED** as a description of real investors.
+
+**Effect on earlier stages.** Off by default in stages 3 to 5, so their results can be repeated. On from stage 6.

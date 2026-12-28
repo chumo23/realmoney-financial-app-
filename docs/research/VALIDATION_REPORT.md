@@ -817,3 +817,91 @@ New seeds: 84000 to 86039. Marks T1 to T14 and R7 are unchanged. New marks:
 **Followed further (not a planned test).** The one world that missed U1 (86038) was in a recession when the test ended, with 16% unemployment. We ran it and six others that ended with raised unemployment for 15 more years. All seven came back below 10% within 31 months of the test's end. So no world was found that stays down, but U1 stays a miss.
 
 This was the third version put through the final tests.
+
+## Stage 6: you as the player
+
+Pass marks written on 28 December 2026, before the final run. Final worlds use seeds 87000 to 87699, never used before. The settings were chosen on practice worlds 95001 to 95411 and are now fixed.
+
+### Known from practice, before the final run
+
+- **A real bill could cost a virtual home.** The first version excused missed loan payments for 12 months after a bill. A very large bill took longer to clear, and the bank then took 8 to 16 homes. Now a payment that real bills made impossible is put off without interest and joins the money owed. The limit is the cash the player would have had without any real bill, so the virtual result is exactly the same with and without the bill.
+- **Shares of companies that replaced a failed one always rose**, by more than 100% within a few months. Investors still valued them on the losses of the old company. They can now be bought only after a year of their own accounts. The index of stages 3 to 5 includes this rise, so it overstates the market's return. Stage 6 uses its own index of listed companies.
+- **The cheapest shares beat the market in every practice world**, by about 9 points a year. Investors expected high profits to fade too fast and did not see that loss-making companies fail more often. The stage 3 test missed this because its index was too high. Investors now learn from 15 years of accounts which profits last and who fails. It took twelve versions, all on practice worlds, to reach a fair market without making recent winners or recent losers a sure win instead.
+- An equal split of all shares still beat the market index in most practice worlds, by about 4 points a year, because the largest companies tend to shrink. The equal split is the approved standard to beat, so other rules are compared with it.
+- In practice worlds the change to investors left the wider economy as it was.
+
+### Marks
+
+| ID | Question | Mark |
+|---|---|---|
+| Y1 | A player who only receives real money changes nothing | 8 of 8 worlds identical to the same world without a player, every series |
+| Y2 | Accounts | 40 worlds, 240 months of random actions, bills, corrections and scenarios. No error, every ledger balanced |
+| Y3 | A real bill never touches the score | 20 worlds, one bill of RM5,000,000, players with shares, homes, a business and home loans. Score and assets identical in all 80 pairs |
+| Y4 | One-way link | Unit tests: events count once, corrections and refunds are right, pending events wait, nothing is written back |
+| Y5 | No sure win with shares | No other share rule beats the yearly equal split in more than 80% of 48 worlds over ten years |
+| Y6 | No large easy gain | No other share rule is ahead of the equal split by more than 4.4 points a year on average, the limit used in stage 3 |
+| Y7 | Decisions in a business matter | Selling below cost, and paying 20% more, each leave the owner worse off than automatic decisions, 95% interval below zero |
+| Y8 | Business is risky | The owner loses money over ten years in 10% to 60% of worlds with automatic decisions |
+| Y9 | Borrowing adds risk | Net worth of landlords with loans varies more between worlds than without |
+| Y10 | Scenarios act through causes | 40 worlds. Dearer money lowers investment, a supply loss raises prices and lowers output, a bank loss lowers output, wary investors lower share prices, money handed out raises prices, faster ideas raise productivity. Every 95% interval on the right side of zero |
+| Y11 | A normal player does not move the economy | RM100,000 in shares moves share prices by less than 1% on average, and 95% intervals for output and unemployment over five years include zero |
+| Y12 | The share market stays realistic | 40 worlds. Fat tails and turbulence that fades in at least 90% of worlds, no link between one day and the next in at least 90%, prices within half to double the value at least 90% of the time |
+| Y13 | Long stability, the mark missed three times before | At least 95 of 100 worlds of 85 years stable |
+| Y14 | An active player does not upset the economy | 40 of those worlds with an active player: at most 2 fewer stable than without |
+
+**Gate for stage 7:** Y1 to Y6 and Y14. Y13 is reported, because chumo accepted the miss before this stage.
+
+### First version: Y14 failed (28 December 2026)
+
+Worlds 87000 to 87699. Every short test passed. Y13 was missed (86 of 100 stable). **Y14 failed badly: only 1 of 40 worlds stayed stable with an active player, against 33 of the same 40 without.** Unemployment peaked between 76% and 89%. The player owned about 412 of 950 homes after 85 years.
+
+**Cause:** rent and dividends left the economy for the player's account and hardly any came back, so other households had less and less to spend. Owning half of all homes made this much worse.
+
+**Two changes, chosen on practice worlds 95501 to 95512:**
+
+1. Money the player takes out returns to circulation over 12 months, paid equally to all households. Money the player puts in is taken back at the same speed, in proportion to deposits (ADAPTED). It stands for a state that borrows idle savings and spends them.
+2. One player can own at most 1% of all homes, about 10 here (GAMEPLAY). With money returning alone, two practice worlds improved but one still reached 38% unemployment. With a limit of 5% as well, 5 of 8 worlds were stable; at 1%, 10 of 12.
+
+**Second final run.** The marks stay the same. Everything that a player's money can change is run again on new worlds, 88000 to 88699: Y1 to Y3, Y5 to Y9, Y11 and Y14. Y10, Y12 and Y13 keep their first results, because the changes do nothing in worlds without an active player. Two of the 100 long worlds were run again with the new code and were identical.
+
+### Results, second version
+
+Code: `run_stage6.py`. Results: `results_stage6.json`, and `results_stage6_first.json` for the first version. Two unit tests were added for the two changes.
+
+| ID | Result | Passed |
+|---|---|---|
+| Y1 | 8 of 8 worlds identical | Yes |
+| Y2 | 40 of 40 worlds, no error, 105,684 entries and 220 scenarios, every ledger balanced | Yes |
+| Y3 | 80 of 80 pairs identical, score and assets | Yes |
+| Y4 | All unit tests pass | Yes |
+| Y5 | Best rival, monthly equal split or cheapest shares, beats the yearly equal split in 37.5% of 48 worlds | Yes |
+| Y6 | No rule is ahead of the equal split on average. The closest is 0.6 points a year behind | Yes |
+| Y7 | Against automatic decisions, below cost −19.1 points a year (−21.8 to −16.4), 20% more pay −10.6 (−14.2 to −6.9) | Yes |
+| Y8 | The owner loses money over ten years in 31% of worlds and loses control in 27% | Yes |
+| Y9 | Spread of net worth growth 3.7 points with loans, 2.2 without. Borrowers lost 0.1 homes on average | Yes |
+| Y10 | All six directions right, first run | Yes |
+| Y11 | RM100,000 moves share prices by 0.57%. Output +0.19% (−0.41 to 0.79), unemployment −0.06 points (−0.62 to 0.50) | Yes |
+| Y12 | All four in 100% of worlds, first run | Yes |
+| Y13 | 86 of 100 stable, highest unemployment 24%, none above 15% in the final year, first run | **No**, fourth miss |
+| Y14 | 35 of 40 worlds stable with an active player, 34 of the same 40 without. Highest unemployment 26% with, 31% without | Yes |
+
+**13 of 14 marks met. The gate for stage 7 is met.** This was the second version put through the final tests. The active player ended with 10 homes. The 40 worlds without a player include one that reached 31% unemployment, higher than any of the 100 worlds of Y13.
+
+**Yearly returns before inflation, 48 worlds of ten years, simulated**
+
+| Choice | Score | Net worth growth | Worlds where the owner lost money |
+|---|---|---|---|
+| Whole market | 10.5% | 9.7% | 0% |
+| Equal split, yearly | 13.6% | 12.8% | 0% |
+| Cheapest on earnings | 13.1% | 10.3% | 0% |
+| Recent winners | 11.1% | 10.7% | 2% |
+| Recent losers | 0.8% | −0.1% | 42% |
+| One middle company | −8.8%, pulled down by total losses | 1.3% | 40% |
+| Homes to let | 3.9% | 3.3% | 6% |
+| Homes to let, with loans | 3.5% | 2.4% | 31% |
+| Business, automatic | −7.7%, pulled down by total losses | 3.0% | 31% |
+| Business, price 60% over cost | 8.2% | 8.6% | 8% |
+
+These are results of an artificial economy. They say nothing about real shares, homes or businesses.
+
+**Side effect of the second version.** Buying a very large amount of homes with cash now lowers output: about 0.7% for RM775,000 and 3.0% for RM2.2 million, over five years. In the first version the second figure was 0.7%, for more homes. The likely cause is that money put in is taken back from everyone's deposits within months, while sellers hold on to what they were paid. Y11 only tests shares, so no mark caught this.

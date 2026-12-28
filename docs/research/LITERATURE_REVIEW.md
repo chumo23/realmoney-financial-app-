@@ -108,3 +108,17 @@ Merton's jump model [MERTON76] adds rare sudden drops. Later work found strong e
 - **Budget rules that force cuts in a slump** raise unemployment and crises sharply in a related model [DOSI15]. Our taxes already pause in slumps.
 - **Public spending at a zero interest rate.** In Japan the first-quarter effect on output was 1.5 for each unit spent, against 0.6 in normal times [MIYAMOTO18]. Over a century of US data there is no clear difference [RAMZUB18]. The evidence is mixed.
 - **What the evidence meant here.** The slumps in our economy came from shops that could not expand, not from weak spending, so the repair is in the investment rule. All four sources except [BENBISZHU11] and [DOSI15] were read as abstracts only.
+
+## You as the player (added 28 December 2026)
+
+| Question | What was found | Use |
+|---|---|---|
+| Do owners of a private business earn more than share investors? | No higher returns than public equity, although their wealth is very concentrated [MOSVIS02] | A business must not be an easy win |
+| What does control of a company cost? | 14% on average over 412 sales in 39 countries, from −4% to 65% [DYCZIN04] | Premium for buying control |
+| What do homes return? | About 7% a year after inflation in 16 rich countries from 1870 to 2015, close to shares and much steadier. Rent is counted after upkeep [JORDA17] | Benchmark. Upkeep is missing here |
+| How should a fair score treat money coming in and out? | Time-weighted return removes it [GIPS20] | The score |
+| Do active traders win? | Households that traded most earned less than the market [BARODE00] | Every trade costs money |
+| Do profit differences last? | They fade by about 38% a year [FAMFRE00] | How investors value companies |
+| Does an equal split beat a market weighted by size? | Yes, with monthly rebalancing and at higher risk [PLYUPP12] | The same appears here, so the equal split stays the standard to beat |
+
+All were read as abstracts or extracts. The research on takeover offers was searched but no usable average premium was found in the source we could open.
